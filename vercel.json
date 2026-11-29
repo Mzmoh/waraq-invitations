@@ -19,6 +19,18 @@
   },
   "headers": [
     {
+      "source": "/admin/:path*",
+      "headers": [{"key": "Link", "value": "</control-center.css>; rel=preload; as=style"}]
+    },
+    {
+      "source": "/dashboard/:path*",
+      "headers": [{"key": "Link", "value": "</control-center.css>; rel=preload; as=style"}]
+    },
+    {
+      "source": "/create/:path*",
+      "headers": [{"key": "Link", "value": "</control-center.css>; rel=preload; as=style"}]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {

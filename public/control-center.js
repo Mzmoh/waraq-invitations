@@ -54,6 +54,7 @@ export async function rentalPanel(inv,config){
 }
 export async function renderControlCenter(root,config,{admin=false}={}){
  const me=await controlAPI('/me');if(!me.user){location.assign('/auth?next='+encodeURIComponent(location.pathname+location.search));return;}if(admin&&me.user.role!=='admin'){root.replaceChildren(panel(el('h1','','هذه الصفحة لمسؤول المنصة.')));return;}
+ document.body.classList.add('control-center-page');
  const params=new URLSearchParams(location.search),view=params.get('view')||'overview',page=Math.max(1,Number(params.get('page'))||1),q=params.get('q')||'',sort=params.get('sort')||(view==='accounts'?'name':'newest'),statusFilter=params.get('status')||'all';
  const names=admin?{overview:'نظرة عامة',accounts:'الحسابات',invitations:'كل الدعوات',requests:'طلبات النشر',templates:'التصاميم والإصدارات',notifications:'التنبيهات',settings:'إعدادات المنصة',audit:'سجل النشاط'}:{overview:'نظرة عامة',invitations:'دعواتي',requests:'طلباتي',notifications:'الإشعارات'};
  const active=names[view]?view:'overview',shell=el('section','cc'),aside=el('aside'),main=el('div','cc-main'),nav=el('nav'),out=status();shell.lang='ar';shell.dir='rtl';nav.setAttribute('aria-label',admin?'إدارة المنصة':'لوحة العميل');

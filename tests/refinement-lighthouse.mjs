@@ -16,7 +16,7 @@ try{
  const cookie=(await context.cookies()).map(c=>c.name+'='+c.value).join('; ');
  for(const width of [1440,390])for(let sample=0;sample<3;sample++)for(const warm of [false,true]){
   const {lhr}=await lighthouse(base+'/admin',{port,output:'json',logLevel:'error',onlyCategories:['performance'],disableStorageReset:warm,extraHeaders:{Cookie:cookie},formFactor:width===390?'mobile':'desktop',screenEmulation:{mobile:width===390,width,height:900,deviceScaleFactor:1,disabled:false},throttlingMethod:'devtools',throttling:{rttMs:150,throughputKbps:1638.4,downloadThroughputKbps:1638.4,uploadThroughputKbps:768,cpuSlowdownMultiplier:4}});
-  if(lhr.runtimeError)throw Error(lhr.runtimeError.message);
+  if(lhr.runtimeError)throw Error(lhr.runtimeError.message);if(lhr.configSettings.extraHeaders)lhr.configSettings.extraHeaders={Cookie:'[REDACTED ephemeral synthetic session]'};
   const metrics=Object.fromEntries(['largest-contentful-paint','cumulative-layout-shift','total-blocking-time','first-contentful-paint','speed-index'].map(k=>[k,lhr.audits[k].numericValue]));
   results.push({width,sample,warm,metrics,warnings:lhr.runWarnings});await writeFile(`${dir}/lighthouse-${width}-${sample}-${warm?'warm':'cold'}.json`,JSON.stringify(lhr,null,2));console.log(label,width,sample,warm?'warm':'cold',JSON.stringify(metrics));
  }

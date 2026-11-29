@@ -46,6 +46,7 @@ export async function createApp({database=process.env.DATABASE_PATH||resolve(roo
     try {
       const appOrigin=origin?new URL(origin).origin:'http://'+req.headers.host
       const url=new URL(req.url,'http://localhost')
+      if(/^\/(?:admin|dashboard|create)(?:\/|$)/.test(url.pathname))res.setHeader('Link','</control-center.css>; rel=preload; as=style')
       if(/^\/(?:auth|login|register|dashboard|admin|create)(?:\/|$)/.test(url.pathname))res.setHeader('X-Robots-Tag','noindex, nofollow')
       let path
       try {path=decodeURIComponent(url.pathname)} catch {fail(400,'BAD_PATH','رابط غير صالح.')}

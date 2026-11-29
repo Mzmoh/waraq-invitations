@@ -35,6 +35,8 @@ async function request(path,method='GET',data,authenticated=true) {
 }
 const home=await request('/');
 assert.equal(home.status,200);
+assert.equal(home.headers.get('link'),null);
+assert.equal((await request('/admin')).headers.get('link'),'</control-center.css>; rel=preload; as=style');
 assert.match(await home.text(),/main.js/);
 const auth=await request('/api/auth/register','POST',{email:'worker@qa.test',password:'test-worker-password'});
 assert.equal(auth.status,200);

@@ -24,6 +24,8 @@ test('stable keyset pages, private responsive media and cache isolation',async t
  await request('/api/invitations/'+inv.id+'/publish',{method:'POST',cookie:a.cookie,data:{}}).then(r=>assert.equal(r.status,400)); // Missing startAt is still validated.
  const foreign=await request('/api/assets',{method:'POST',cookie:b.cookie,data:{dataUrl:tiny}});const attach=await request('/api/invitations',{method:'POST',cookie:a.cookie,data:{templateId:template,data:{images:[{src:tiny,width:1000,variants:[{src:foreign.json.url,width:480}]}]}}});assert.equal(attach.status,400);
  const staticResponse=await fetch(base+'/main.js');assert.equal(staticResponse.headers.get('content-encoding'),'gzip');const etag=staticResponse.headers.get('etag');assert.equal((await fetch(base+'/main.js',{headers:{'if-none-match':etag}})).status,304);
+ for(const path of ['/admin','/dashboard','/dashboard/invitations/synthetic','/create/royal-navy-wax-seal'])assert.equal((await fetch(base+path)).headers.get('link'),'</control-center.css>; rel=preload; as=style');
+ for(const path of ['/','/occasions','/api/catalog','/main.js'])assert.equal((await fetch(base+path)).headers.get('link'),null);
 });
 test('gzip negotiation and optimistic rollback keep safe semantics',async()=>{
  const bytes=Buffer.from('hello '.repeat(1000));assert.equal(publicRepresentation('/public/test.js',bytes,'gzip;q=0').encoding,null);assert.equal(publicRepresentation('/public/test.js',bytes,'br, gzip').encoding,'gzip');

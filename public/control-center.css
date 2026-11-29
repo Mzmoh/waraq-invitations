@@ -8,8 +8,8 @@
  color:#fff5f1;font-family:'Noto Kufi Arabic',Tahoma,sans-serif;
  font-size:15px;line-height:1.8;min-width:0;font-variant-numeric:tabular-nums;
 }
-body:has(#app > .cc){background:#171522}
-body:has(#app > .cc) .header-cta{background:transparent;color:#fff5f1;border-color:#fff5f140}
+body.control-center-page{background:#171522}
+body.control-center-page .header-cta{background:transparent;color:#fff5f1;border-color:#fff5f140}
 .cc *{box-sizing:border-box}
 .cc aside{align-self:start;position:sticky;top:24px;padding:20px 12px;border-inline-end:1px solid var(--cc-border)}
 .cc aside .cc-brand{color:#fff5f1;font-size:17px;font-weight:600;margin:0 12px 4px}
@@ -32,7 +32,7 @@ body:has(#app > .cc) .header-cta{background:transparent;color:#fff5f1;border-col
 .cc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:28px;border-block:1px solid var(--cc-border);padding-block:20px}
 .cc-stat{padding:4px 24px;border-inline-end:1px solid var(--cc-border);min-width:0}
 .cc-stat:last-child{border:0}
-.cc-stat strong{font-family:'Noto Naskh Arabic',Tahoma,sans-serif;display:block;font-size:36px;line-height:1.4;margin-top:8px;font-weight:500}
+.cc-stat strong{font-family:Tahoma,sans-serif;display:block;font-size:36px;line-height:1.4;margin-top:8px;font-weight:500}
 .cc-stat small{font-size:13px;color:var(--cc-muted)}
 .cc-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:24px}
 .cc label{display:grid;gap:8px;font-size:14px}
