@@ -1,0 +1,686 @@
+{
+  "label": "after-modal-check",
+  "motion": "reduce",
+  "chrome": "158.0.8127.37",
+  "node": "v26.13.0",
+  "network": "Slow 4G: 150ms, 1.6Mbps down/.75Mbps up",
+  "cpu": 4,
+  "samples": 3,
+  "results": [
+    {
+      "route": "/admin",
+      "width": 390,
+      "warm": false,
+      "sample": 0,
+      "lcp": 1628,
+      "cls": 0.0014871082621082622,
+      "longTasks": [
+        {
+          "start": 982.9000000003725,
+          "duration": 94
+        }
+      ],
+      "resources": [
+        {
+          "name": "/control-center.css",
+          "initiator": "link",
+          "bytes": 2903,
+          "transfer": 3203,
+          "duration": 241.40000000037253
+        },
+        {
+          "name": "/fonts/notokufiarabic.woff",
+          "initiator": "link",
+          "bytes": 216132,
+          "transfer": 216432,
+          "duration": 2950.300000000745
+        },
+        {
+          "name": "/navigation-motion.js",
+          "initiator": "script",
+          "bytes": 2617,
+          "transfer": 2917,
+          "duration": 251.5
+        },
+        {
+          "name": "/studio.css",
+          "initiator": "link",
+          "bytes": 2705,
+          "transfer": 3005,
+          "duration": 259.19999999925494
+        },
+        {
+          "name": "/invitation.css",
+          "initiator": "link",
+          "bytes": 3646,
+          "transfer": 3946,
+          "duration": 264.20000000018626
+        },
+        {
+          "name": "/dashboard.css",
+          "initiator": "link",
+          "bytes": 2118,
+          "transfer": 2418,
+          "duration": 221.90000000037253
+        },
+        {
+          "name": "/fonts.css",
+          "initiator": "link",
+          "bytes": 702,
+          "transfer": 1002,
+          "duration": 386.3999999994412
+        },
+        {
+          "name": "/cinematic.css",
+          "initiator": "link",
+          "bytes": 4060,
+          "transfer": 4360,
+          "duration": 493.30000000074506
+        },
+        {
+          "name": "/main.js",
+          "initiator": "script",
+          "bytes": 6537,
+          "transfer": 6837,
+          "duration": 527.5999999996275
+        },
+        {
+          "name": "/templates/catalog.js",
+          "initiator": "other",
+          "bytes": 3104,
+          "transfer": 3404,
+          "duration": 506.20000000018626
+        },
+        {
+          "name": "/home-cinematic.js",
+          "initiator": "other",
+          "bytes": 2005,
+          "transfer": 2305,
+          "duration": 478.29999999981374
+        },
+        {
+          "name": "/cinematic-motion.js",
+          "initiator": "other",
+          "bytes": 1436,
+          "transfer": 1736,
+          "duration": 563
+        },
+        {
+          "name": "/cinematic-ui.js",
+          "initiator": "other",
+          "bytes": 2514,
+          "transfer": 2814,
+          "duration": 691
+        },
+        {
+          "name": "/glass-motion.js",
+          "initiator": "other",
+          "bytes": 1240,
+          "transfer": 1540,
+          "duration": 683.4000000003725
+        },
+        {
+          "name": "/fonts/notonaskharabic.woff",
+          "initiator": "link",
+          "bytes": 158952,
+          "transfer": 159252,
+          "duration": 2999.7999999998137
+        },
+        {
+          "name": "/fonts/amiri.woff",
+          "initiator": "link",
+          "bytes": 211884,
+          "transfer": 212184,
+          "duration": 3292.899999999441
+        },
+        {
+          "name": "/control-center.js",
+          "initiator": "script",
+          "bytes": 8758,
+          "transfer": 9058,
+          "duration": 556
+        },
+        {
+          "name": "/async-ui.js",
+          "initiator": "script",
+          "bytes": 707,
+          "transfer": 1007,
+          "duration": 448.20000000018626
+        },
+        {
+          "name": "/api/control/config",
+          "initiator": "fetch",
+          "bytes": 432,
+          "transfer": 732,
+          "duration": 178
+        },
+        {
+          "name": "/api/me",
+          "initiator": "fetch",
+          "bytes": 102,
+          "transfer": 402,
+          "duration": 175.79999999981374
+        },
+        {
+          "name": "/api/control/admin/overview",
+          "initiator": "fetch",
+          "bytes": 281,
+          "transfer": 581,
+          "duration": 180.79999999981374
+        },
+        {
+          "name": "/favicon.svg",
+          "initiator": "other",
+          "bytes": 206,
+          "transfer": 506,
+          "duration": 154.5
+        }
+      ],
+      "navigation": {
+        "name": "http://127.0.0.1:57697/admin",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 3487.800000000745,
+        "navigationId": 4829,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.40000000037252903,
+        "domainLookupStart": 0.40000000037252903,
+        "domainLookupEnd": 0.40000000037252903,
+        "connectStart": 0.40000000037252903,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.40000000037252903,
+        "requestStart": 1.2000000001862645,
+        "responseStart": 151.40000000037253,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 151.40000000037253,
+        "responseEnd": 167.30000000074506,
+        "transferSize": 2252,
+        "encodedBodySize": 1952,
+        "decodedBodySize": 1952,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 447.30000000074506,
+        "domContentLoadedEventStart": 883.6000000005588,
+        "domContentLoadedEventEnd": 883.8000000007451,
+        "domComplete": 3487.4000000003725,
+        "loadEventStart": 3487.800000000745,
+        "loadEventEnd": 3487.800000000745,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      }
+    },
+    {
+      "route": "/admin",
+      "width": 390,
+      "warm": false,
+      "sample": 1,
+      "lcp": 1544,
+      "cls": 0.0014871082621082622,
+      "longTasks": [
+        {
+          "start": 976.3000000007451,
+          "duration": 94
+        }
+      ],
+      "resources": [
+        {
+          "name": "/control-center.css",
+          "initiator": "link",
+          "bytes": 2903,
+          "transfer": 3203,
+          "duration": 243.40000000037253
+        },
+        {
+          "name": "/fonts/notokufiarabic.woff",
+          "initiator": "link",
+          "bytes": 216132,
+          "transfer": 216432,
+          "duration": 2954.2999999998137
+        },
+        {
+          "name": "/navigation-motion.js",
+          "initiator": "script",
+          "bytes": 2617,
+          "transfer": 2917,
+          "duration": 261.5
+        },
+        {
+          "name": "/studio.css",
+          "initiator": "link",
+          "bytes": 2705,
+          "transfer": 3005,
+          "duration": 254.5
+        },
+        {
+          "name": "/invitation.css",
+          "initiator": "link",
+          "bytes": 3646,
+          "transfer": 3946,
+          "duration": 268
+        },
+        {
+          "name": "/dashboard.css",
+          "initiator": "link",
+          "bytes": 2118,
+          "transfer": 2418,
+          "duration": 232.1000000005588
+        },
+        {
+          "name": "/fonts.css",
+          "initiator": "link",
+          "bytes": 702,
+          "transfer": 1002,
+          "duration": 388.79999999981374
+        },
+        {
+          "name": "/cinematic.css",
+          "initiator": "link",
+          "bytes": 4060,
+          "transfer": 4360,
+          "duration": 487.40000000037253
+        },
+        {
+          "name": "/main.js",
+          "initiator": "script",
+          "bytes": 6537,
+          "transfer": 6837,
+          "duration": 529.5999999996275
+        },
+        {
+          "name": "/templates/catalog.js",
+          "initiator": "other",
+          "bytes": 3104,
+          "transfer": 3404,
+          "duration": 500.5
+        },
+        {
+          "name": "/home-cinematic.js",
+          "initiator": "other",
+          "bytes": 2005,
+          "transfer": 2305,
+          "duration": 480.3999999994412
+        },
+        {
+          "name": "/cinematic-motion.js",
+          "initiator": "other",
+          "bytes": 1436,
+          "transfer": 1736,
+          "duration": 564.6000000005588
+        },
+        {
+          "name": "/cinematic-ui.js",
+          "initiator": "other",
+          "bytes": 2514,
+          "transfer": 2814,
+          "duration": 693.6999999992549
+        },
+        {
+          "name": "/glass-motion.js",
+          "initiator": "other",
+          "bytes": 1240,
+          "transfer": 1540,
+          "duration": 678.7999999998137
+        },
+        {
+          "name": "/fonts/notonaskharabic.woff",
+          "initiator": "link",
+          "bytes": 158952,
+          "transfer": 159252,
+          "duration": 3002.399999999441
+        },
+        {
+          "name": "/fonts/amiri.woff",
+          "initiator": "link",
+          "bytes": 211884,
+          "transfer": 212184,
+          "duration": 3295.7999999998137
+        },
+        {
+          "name": "/control-center.js",
+          "initiator": "script",
+          "bytes": 8758,
+          "transfer": 9058,
+          "duration": 544.7999999998137
+        },
+        {
+          "name": "/async-ui.js",
+          "initiator": "script",
+          "bytes": 707,
+          "transfer": 1007,
+          "duration": 443.09999999962747
+        },
+        {
+          "name": "/api/control/config",
+          "initiator": "fetch",
+          "bytes": 432,
+          "transfer": 732,
+          "duration": 175.40000000037253
+        },
+        {
+          "name": "/api/me",
+          "initiator": "fetch",
+          "bytes": 102,
+          "transfer": 402,
+          "duration": 179.29999999981374
+        },
+        {
+          "name": "/api/control/admin/overview",
+          "initiator": "fetch",
+          "bytes": 281,
+          "transfer": 581,
+          "duration": 172.79999999981374
+        },
+        {
+          "name": "/favicon.svg",
+          "initiator": "other",
+          "bytes": 206,
+          "transfer": 506,
+          "duration": 157.29999999981374
+        }
+      ],
+      "navigation": {
+        "name": "http://127.0.0.1:57697/admin",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 3480.4000000003725,
+        "navigationId": 9904,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.20000000018626451,
+        "domainLookupStart": 0.20000000018626451,
+        "domainLookupEnd": 0.20000000018626451,
+        "connectStart": 0.20000000018626451,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.20000000018626451,
+        "requestStart": 0.900000000372529,
+        "responseStart": 150.90000000037253,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 150.90000000037253,
+        "responseEnd": 162.20000000018626,
+        "transferSize": 2252,
+        "encodedBodySize": 1952,
+        "decodedBodySize": 1952,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 444.5,
+        "domContentLoadedEventStart": 879.9000000003725,
+        "domContentLoadedEventEnd": 880.1000000005588,
+        "domComplete": 3480.2000000001863,
+        "loadEventStart": 3480.4000000003725,
+        "loadEventEnd": 3480.4000000003725,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      }
+    },
+    {
+      "route": "/admin",
+      "width": 390,
+      "warm": false,
+      "sample": 2,
+      "lcp": 1508,
+      "cls": 0.0014871082621082622,
+      "longTasks": [
+        {
+          "start": 958.7999999998137,
+          "duration": 94
+        }
+      ],
+      "resources": [
+        {
+          "name": "/control-center.css",
+          "initiator": "link",
+          "bytes": 2903,
+          "transfer": 3203,
+          "duration": 243.1000000005588
+        },
+        {
+          "name": "/fonts/notokufiarabic.woff",
+          "initiator": "link",
+          "bytes": 216132,
+          "transfer": 216432,
+          "duration": 2975
+        },
+        {
+          "name": "/navigation-motion.js",
+          "initiator": "script",
+          "bytes": 2617,
+          "transfer": 2917,
+          "duration": 254.79999999981374
+        },
+        {
+          "name": "/studio.css",
+          "initiator": "link",
+          "bytes": 2705,
+          "transfer": 3005,
+          "duration": 261.79999999981374
+        },
+        {
+          "name": "/invitation.css",
+          "initiator": "link",
+          "bytes": 3646,
+          "transfer": 3946,
+          "duration": 268.20000000018626
+        },
+        {
+          "name": "/dashboard.css",
+          "initiator": "link",
+          "bytes": 2118,
+          "transfer": 2418,
+          "duration": 224.09999999962747
+        },
+        {
+          "name": "/fonts.css",
+          "initiator": "link",
+          "bytes": 702,
+          "transfer": 1002,
+          "duration": 381.3999999994412
+        },
+        {
+          "name": "/cinematic.css",
+          "initiator": "link",
+          "bytes": 4060,
+          "transfer": 4360,
+          "duration": 467.1000000005588
+        },
+        {
+          "name": "/main.js",
+          "initiator": "script",
+          "bytes": 6537,
+          "transfer": 6837,
+          "duration": 530.5999999996275
+        },
+        {
+          "name": "/home-cinematic.js",
+          "initiator": "other",
+          "bytes": 2005,
+          "transfer": 2305,
+          "duration": 480.59999999962747
+        },
+        {
+          "name": "/templates/catalog.js",
+          "initiator": "other",
+          "bytes": 3104,
+          "transfer": 3404,
+          "duration": 501.09999999962747
+        },
+        {
+          "name": "/cinematic-motion.js",
+          "initiator": "other",
+          "bytes": 1436,
+          "transfer": 1736,
+          "duration": 558.5
+        },
+        {
+          "name": "/cinematic-ui.js",
+          "initiator": "other",
+          "bytes": 2514,
+          "transfer": 2814,
+          "duration": 666.3999999994412
+        },
+        {
+          "name": "/glass-motion.js",
+          "initiator": "other",
+          "bytes": 1240,
+          "transfer": 1540,
+          "duration": 679.5999999996275
+        },
+        {
+          "name": "/fonts/notonaskharabic.woff",
+          "initiator": "link",
+          "bytes": 158952,
+          "transfer": 159252,
+          "duration": 3011.5999999996275
+        },
+        {
+          "name": "/fonts/amiri.woff",
+          "initiator": "link",
+          "bytes": 211884,
+          "transfer": 212184,
+          "duration": 3297.4000000003725
+        },
+        {
+          "name": "/control-center.js",
+          "initiator": "script",
+          "bytes": 8758,
+          "transfer": 9058,
+          "duration": 544.6000000005588
+        },
+        {
+          "name": "/async-ui.js",
+          "initiator": "script",
+          "bytes": 707,
+          "transfer": 1007,
+          "duration": 442.5
+        },
+        {
+          "name": "/api/control/config",
+          "initiator": "fetch",
+          "bytes": 432,
+          "transfer": 732,
+          "duration": 177.5
+        },
+        {
+          "name": "/api/me",
+          "initiator": "fetch",
+          "bytes": 102,
+          "transfer": 402,
+          "duration": 177.6000000005588
+        },
+        {
+          "name": "/api/control/admin/overview",
+          "initiator": "fetch",
+          "bytes": 281,
+          "transfer": 581,
+          "duration": 177.6000000005588
+        },
+        {
+          "name": "/favicon.svg",
+          "initiator": "other",
+          "bytes": 206,
+          "transfer": 506,
+          "duration": 154.90000000037253
+        }
+      ],
+      "navigation": {
+        "name": "http://127.0.0.1:57697/admin",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 3480.5999999996275,
+        "navigationId": 2962,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.2999999998137355,
+        "domainLookupStart": 0.2999999998137355,
+        "domainLookupEnd": 0.2999999998137355,
+        "connectStart": 0.2999999998137355,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.2999999998137355,
+        "requestStart": 0.7999999998137355,
+        "responseStart": 150.8999999994412,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 150.8999999994412,
+        "responseEnd": 161.5,
+        "transferSize": 2252,
+        "encodedBodySize": 1952,
+        "decodedBodySize": 1952,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 439.3999999994412,
+        "domContentLoadedEventStart": 864.5,
+        "domContentLoadedEventEnd": 864.7999999998137,
+        "domComplete": 3480.399999999441,
+        "loadEventStart": 3480.5999999996275,
+        "loadEventEnd": 3480.5999999996275,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      }
+    }
+  ]
+}

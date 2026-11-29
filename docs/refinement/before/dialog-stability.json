@@ -1,0 +1,15 @@
+{
+  "label": "before",
+  "injectedNetworkHold": true,
+  "before": {
+    "top": 356.71875,
+    "height": 186.5625,
+    "viewport": 900
+  },
+  "after": {
+    "top": 45,
+    "height": 810,
+    "viewport": 900
+  },
+  "topShift": 311.71875
+}

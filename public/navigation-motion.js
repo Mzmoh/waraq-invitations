@@ -1,3 +1,11 @@
+// Load administration styles early, only on routes that can render its panels.
+if(/^\/(?:admin|dashboard)\/?$/.test(location.pathname))document.documentElement.classList.add('control-center-page');
+if(/^\/(?:admin|dashboard|create)(?:\/|$)/.test(location.pathname)){
+ const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='/control-center.css';sheet.setAttribute('blocking','render');document.head.append(sheet);
+}
+if(/^\/(?:admin|dashboard)(?:\/|$)/.test(location.pathname)){
+ for(const href of ['/control-center.js','/async-ui.js']){const module=document.createElement('link');module.rel='modulepreload';module.href=href;document.head.append(module);}
+}
 // Only public cover metadata crosses the native full-document navigation.
 const previewRoute=/^\/templates\/[a-z0-9-]+$/;
 let transitionFinished=Promise.resolve();

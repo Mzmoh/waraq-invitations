@@ -1,0 +1,957 @@
+{
+  "measurementRevision": "b4f7a8359b3fe12bdca43b85f202bb3f1aee24f5",
+  "cohorts": [
+    {
+      "file": "after-font/benchmark.json",
+      "routes": [
+        "/admin",
+        "/dashboard"
+      ],
+      "samples": 24,
+      "note": "Remeasured after critical font preload"
+    },
+    {
+      "file": "experiment-module-preload-before-font.json",
+      "routes": [
+        "/",
+        "/occasions"
+      ],
+      "samples": 24,
+      "note": "Public response/assets unchanged by the private font hint"
+    }
+  ],
+  "environment": {
+    "chrome": "158.0.8127.37",
+    "node": "v26.13.0",
+    "os": "Windows 11 Pro 10.0.26300",
+    "cpu": "Intel Core i5-12400F, 12 logical processors",
+    "ramGiB": 15.8,
+    "gpu": "NVIDIA RTX 3050 / ANGLE Direct3D11",
+    "network": "Slow 4G: 150ms, 1.6Mbps down/.75Mbps up",
+    "cpuThrottle": 4,
+    "coreMotion": "reduce"
+  },
+  "pages": [
+    {
+      "route": "/admin",
+      "width": 1440,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1700,
+          "min": 1668,
+          "max": 1844,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.001354496541173697,
+          "min": 0.001354496541173697,
+          "max": 0.001354496541173697,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1392,
+          "min": 1384,
+          "max": 1408,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.0013408404901030949,
+          "min": 0.0013408404901030949,
+          "max": 0.0013408404901030949,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/admin",
+      "width": 1440,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 1316,
+          "min": 1304,
+          "max": 1332,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.0012052704903978053,
+          "min": 0.0002776406035665295,
+          "max": 0.0012052704903978053,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 996,
+          "min": 988,
+          "max": 996,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/admin",
+      "width": 390,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1668,
+          "min": 1644,
+          "max": 1668,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.003281634615384615,
+          "min": 0.003281634615384615,
+          "max": 0.003281634615384615,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1536,
+          "min": 1520,
+          "max": 1624,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.0014871082621082622,
+          "min": 0.0014871082621082622,
+          "max": 0.0014871082621082622,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/admin",
+      "width": 390,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 1316,
+          "min": 1316,
+          "max": 1320,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.003188208689458689,
+          "min": 0.003188208689458689,
+          "max": 0.003188208689458689,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1152,
+          "min": 1148,
+          "max": 1160,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/dashboard",
+      "width": 1440,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1664,
+          "min": 1660,
+          "max": 1672,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.0013940053931970164,
+          "min": 0.0013940053931970164,
+          "max": 0.0013940053931970164,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1376,
+          "min": 1352,
+          "max": 1388,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.0014455147867503645,
+          "min": 0.0014455147867503645,
+          "max": 0.002565869559247471,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/dashboard",
+      "width": 1440,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 1308,
+          "min": 1308,
+          "max": 1316,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.0012447793424211248,
+          "min": 0.0012447793424211248,
+          "max": 0.0012447793424211248,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 988,
+          "min": 988,
+          "max": 996,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/dashboard",
+      "width": 390,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1668,
+          "min": 1656,
+          "max": 1680,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.002150576923076923,
+          "min": 0.002150576923076923,
+          "max": 0.002150576923076923,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1540,
+          "min": 1528,
+          "max": 1556,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.0014821035137701805,
+          "min": 0.0014821035137701805,
+          "max": 0.0014821035137701805,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/dashboard",
+      "width": 390,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 1320,
+          "min": 1300,
+          "max": 1320,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.002057150997150997,
+          "min": 0.002057150997150997,
+          "max": 0.002057150997150997,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1148,
+          "min": 1144,
+          "max": 1152,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1184,
+          "min": 1180,
+          "max": 1260,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.007230350639856074,
+          "min": 0.007230350639856074,
+          "max": 0.007230350639856074,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1128,
+          "min": 1108,
+          "max": 1428,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.007230350639856074,
+          "min": 0.007230350639856074,
+          "max": 0.007230350639856074,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 916,
+          "min": 912,
+          "max": 924,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 784,
+          "min": 776,
+          "max": 796,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.00001752829218106996,
+          "min": 0.00001752829218106996,
+          "max": 0.00001752829218106996,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1208,
+          "min": 1192,
+          "max": 1244,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.03032075978355492,
+          "min": 0.03032075978355492,
+          "max": 0.03032075978355492,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1132,
+          "min": 1132,
+          "max": 1144,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.03032075978355492,
+          "min": 0.03032075978355492,
+          "max": 0.03032075978355492,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 908,
+          "min": 896,
+          "max": 916,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 800,
+          "min": 780,
+          "max": 804,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.000012806267806267807,
+          "min": 0.000012806267806267807,
+          "max": 0.000012806267806267807,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/occasions",
+      "width": 1440,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1184,
+          "min": 1180,
+          "max": 1476,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.0038408407496490268,
+          "min": 0.0038408407496490268,
+          "max": 0.0038408407496490268,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1120,
+          "min": 1100,
+          "max": 1344,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.0038408407496490268,
+          "min": 0.0038408407496490268,
+          "max": 0.0038408407496490268,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/occasions",
+      "width": 1440,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 1024,
+          "min": 1020,
+          "max": 1040,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 916,
+          "min": 912,
+          "max": 924,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.00001752829218106996,
+          "min": 0.00001752829218106996,
+          "max": 0.00001752829218106996,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/occasions",
+      "width": 390,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1380,
+          "min": 1364,
+          "max": 1384,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.0024901238524849636,
+          "min": 0.0024901238524849636,
+          "max": 0.0024901238524849636,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1292,
+          "min": 1280,
+          "max": 1296,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.0024901238524849636,
+          "min": 0.0024901238524849636,
+          "max": 0.0024901238524849636,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "route": "/occasions",
+      "width": 390,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 1056,
+          "min": 1048,
+          "max": 1056,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 952,
+          "min": 928,
+          "max": 956,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.000012806267806267807,
+          "min": 0.000012806267806267807,
+          "max": 0.000012806267806267807,
+          "samples": 3
+        }
+      }
+    }
+  ],
+  "normal": [
+    {
+      "width": 1440,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1236,
+          "min": 1224,
+          "max": 1640,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.007230350639856074,
+          "min": 0.007230350639856074,
+          "max": 0.007360120415916495,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1124,
+          "min": 1120,
+          "max": 1536,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.007230350639856074,
+          "min": 0.007230350639856074,
+          "max": 0.007360120415916495,
+          "samples": 3
+        }
+      },
+      "renderers": [
+        "webgl"
+      ]
+    },
+    {
+      "width": 1440,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 916,
+          "min": 908,
+          "max": 920,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 784,
+          "min": 780,
+          "max": 792,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.00001752829218106996,
+          "min": 0.00001752829218106996,
+          "max": 0.00001752829218106996,
+          "samples": 3
+        }
+      },
+      "renderers": [
+        "webgl"
+      ]
+    },
+    {
+      "width": 390,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1216,
+          "min": 1208,
+          "max": 1244,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.03032075978355492,
+          "min": 0.03032075978355492,
+          "max": 0.03032075978355492,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1128,
+          "min": 1128,
+          "max": 1148,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.03032075978355492,
+          "min": 0.03032075978355492,
+          "max": 0.03032075978355492,
+          "samples": 3
+        }
+      },
+      "renderers": [
+        "webgl"
+      ]
+    },
+    {
+      "width": 390,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 908,
+          "min": 904,
+          "max": 912,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 784,
+          "min": 768,
+          "max": 784,
+          "samples": 3
+        },
+        "cls": {
+          "median": 0.000012806267806267807,
+          "min": 0.000012806267806267807,
+          "max": 0.000012806267806267807,
+          "samples": 3
+        }
+      },
+      "renderers": [
+        "webgl"
+      ]
+    }
+  ],
+  "lighthouse": [
+    {
+      "width": 1440,
+      "warm": false,
+      "before": {
+        "tbt": {
+          "median": 6.507999999999811,
+          "min": 5.3659999999999854,
+          "max": 12.72900000000027,
+          "samples": 3
+        },
+        "lcp": {
+          "median": 4928.467,
+          "min": 4890.598,
+          "max": 5066.502,
+          "samples": 3
+        }
+      },
+      "after": {
+        "tbt": {
+          "median": 0,
+          "min": 0,
+          "max": 14.557999999999993,
+          "samples": 3
+        },
+        "lcp": {
+          "median": 4338.516,
+          "min": 4337.187,
+          "max": 4342.313,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "warm": true,
+      "before": {
+        "tbt": {
+          "median": 3.4369999995237777,
+          "min": 0.5380000000000109,
+          "max": 11.741999999999734,
+          "samples": 3
+        },
+        "lcp": {
+          "median": 4699.104,
+          "min": 4677.527,
+          "max": 4707.214,
+          "samples": 3
+        }
+      },
+      "after": {
+        "tbt": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        },
+        "lcp": {
+          "median": 3536.501,
+          "min": 3514.537,
+          "max": 3554.195,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "width": 390,
+      "warm": false,
+      "before": {
+        "tbt": {
+          "median": 14.156999999523578,
+          "min": 13.578999999523148,
+          "max": 18.53899999999976,
+          "samples": 3
+        },
+        "lcp": {
+          "median": 4901.543,
+          "min": 4899.342,
+          "max": 4903.355,
+          "samples": 3
+        }
+      },
+      "after": {
+        "tbt": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        },
+        "lcp": {
+          "median": 4320.377,
+          "min": 4310.419,
+          "max": 4339.194,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "width": 390,
+      "warm": true,
+      "before": {
+        "tbt": {
+          "median": 12.5300000000002,
+          "min": 12.23700000000008,
+          "max": 12.864000000000033,
+          "samples": 3
+        },
+        "lcp": {
+          "median": 4705.042,
+          "min": 4693.06,
+          "max": 4716.163,
+          "samples": 3
+        }
+      },
+      "after": {
+        "tbt": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "samples": 3
+        },
+        "lcp": {
+          "median": 4110.626,
+          "min": 4109.45,
+          "max": 4112.814,
+          "samples": 3
+        }
+      }
+    }
+  ],
+  "sql": {
+    "before": {
+      "api": {
+        "median": 0.9698000000000064,
+        "min": 0.8199999999999932,
+        "max": 1.694500000000005,
+        "samples": 50
+      },
+      "sql": {
+        "median": 0.28999999999999204,
+        "min": 0.26319999999998345,
+        "max": 0.48989999999997735,
+        "samples": 50
+      },
+      "queries": [
+        5
+      ],
+      "bytes": [
+        3041
+      ]
+    },
+    "after": {
+      "api": {
+        "median": 0.9660499999999956,
+        "min": 0.7771999999999935,
+        "max": 1.6828000000000145,
+        "samples": 50
+      },
+      "sql": {
+        "median": 0.2931999999999846,
+        "min": 0.25389999999998736,
+        "max": 0.6268000000000313,
+        "samples": 50
+      },
+      "queries": [
+        5
+      ],
+      "bytes": [
+        3041
+      ]
+    }
+  },
+  "motion": [
+    {
+      "width": 1440,
+      "before": {
+        "raf": {
+          "median": 59.792230350402534,
+          "min": 58.463991496146676,
+          "max": 59.79470484669303,
+          "samples": 3
+        },
+        "render": {
+          "median": 59.99200106651701,
+          "min": 58.75323640709749,
+          "max": 60.069029603094634,
+          "samples": 3
+        }
+      },
+      "after": {
+        "raf": {
+          "median": 59.792718575604546,
+          "min": 58.46204949343963,
+          "max": 59.792718575604574,
+          "samples": 3
+        },
+        "render": {
+          "median": 59.987405958973646,
+          "min": 58.77664873480046,
+          "max": 60.0132625994695,
+          "samples": 3
+        }
+      }
+    },
+    {
+      "width": 390,
+      "before": {
+        "raf": {
+          "median": 59.79073243647234,
+          "min": 59.79073243647234,
+          "max": 59.792718575604574,
+          "samples": 3
+        },
+        "render": {
+          "median": 60.02719464066965,
+          "min": 59.99933702389659,
+          "max": 60.04312489633438,
+          "samples": 3
+        }
+      },
+      "after": {
+        "raf": {
+          "median": 59.792718575604574,
+          "min": 59.792718575604574,
+          "max": 59.79422768572955,
+          "samples": 3
+        },
+        "render": {
+          "median": 60.03117641206672,
+          "min": 59.99400059994373,
+          "max": 60.057070807622004,
+          "samples": 3
+        }
+      }
+    }
+  ],
+  "modalFollowup": {
+    "samples": 3,
+    "lcp": {
+      "median": 1544,
+      "min": 1508,
+      "max": 1628,
+      "samples": 3
+    },
+    "cls": {
+      "median": 0.0014871082621082622,
+      "min": 0.0014871082621082622,
+      "max": 0.0014871082621082622,
+      "samples": 3
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "steps": [
+    "Delayed skeleton appears only during a held request and clears on completion",
+    "Keyboard toggles all eight mobile sections with expanded state",
+    "Mobile search and sorting fields do not overlap",
+    "Low-risk optimistic notification restores on 503 and commits after successful retry",
+    "Dialog Escape closes and restores keyboard focus",
+    "Approval waits for server confirmation without speculative success",
+    "Reduced Motion disables new dialog animations",
+    "Public home does not request administration CSS",
+    "Arabic control content retains its language and RTL inside an English shell"
+  ]
+}

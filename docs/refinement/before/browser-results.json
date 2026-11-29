@@ -1,0 +1,42 @@
+{
+  "steps": [
+    "Customer registered through existing UI and opened real Control Center",
+    "Private preview and rental request submitted through UI; guest denied",
+    "Owner reviewed exact private snapshot and approved; customer now has a live leased link",
+    "Safe custom template created, previewed and published through real UI",
+    "Eight admin screens and customer dashboard verified at 1440/390 RTL; tables use real server data"
+  ],
+  "errors": [],
+  "a11y": [
+    {
+      "view": "overview",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "view": "requests",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "view": "settings",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "view": "overview",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "view": "requests",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "view": "settings",
+      "width": 390,
+      "violations": []
+    }
+  ]
+}

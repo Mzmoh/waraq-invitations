@@ -1,0 +1,82 @@
+[
+  {
+    "name": "before-unit",
+    "code": 0
+  },
+  {
+    "name": "before-trial",
+    "code": 0
+  },
+  {
+    "name": "before-ui",
+    "code": 0
+  },
+  {
+    "name": "after-ui",
+    "code": 0
+  },
+  {
+    "name": "interactions",
+    "code": 0
+  },
+  {
+    "name": "independent-postgres",
+    "code": 0
+  },
+  {
+    "name": "after-unit",
+    "code": 0
+  },
+  {
+    "name": "after-trial",
+    "code": 0
+  },
+  {
+    "name": "build",
+    "code": 0
+  },
+  {
+    "name": "build-trial",
+    "code": 0
+  },
+  {
+    "name": "build-worker",
+    "code": 0
+  },
+  {
+    "name": "worker-contract",
+    "code": 0
+  },
+  {
+    "name": "browser",
+    "code": 0
+  },
+  {
+    "name": "dashboard-browser",
+    "code": 0
+  },
+  {
+    "name": "finishing-browser",
+    "code": 0
+  },
+  {
+    "name": "release-browser",
+    "code": 0
+  },
+  {
+    "name": "cinematic-browser",
+    "code": 0
+  },
+  {
+    "name": "photo-browser",
+    "code": 0
+  },
+  {
+    "name": "performance-browser",
+    "code": 0
+  },
+  {
+    "name": "cinematic-kit-browser",
+    "code": 0
+  }
+]

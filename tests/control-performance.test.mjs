@@ -6,5 +6,9 @@ test('Control tables remain paged and use constant query counts with 400 synthet
   const original=db.prepare.bind(db),queries=[];db.prepare=s=>{queries.push(s);return original(s);};
   const r=await fetch(base+'/api/control/admin/invitations',{headers:{cookie}}),text=await r.text(),data=JSON.parse(text);assert.equal(r.status,200);assert.equal(data.items.length,20);assert.equal(data.total,400);assert.ok(data.hasMore);assert.ok(Buffer.byteLength(text)<12000);assert.ok(queries.length<=7,'bounded SQL statement count: '+queries.length);assert.ok(!text.includes('snapshot'));assert.ok(!queries.some(s=>/SELECT i\.\*/.test(s)));
   console.log('Control page: '+queries.length+' SQL statements, '+Buffer.byteLength(text)+' bytes, 20/400 rows; loopback test, not a field-performance score.');
+  // Identical titles must retain a unique tiebreaker between adjacent pages.
+  db.prepare('UPDATE invitations SET data=?').run(JSON.stringify({title:'نفس الاسم'}));
+  const pages=await Promise.all([1,2].map(async page=>(await(await fetch(base+'/api/control/admin/invitations?sort=name&page='+page,{headers:{cookie}})).json()).items.map(i=>i.id)));
+  assert.equal(new Set(pages.flat()).size,40);assert.deepEqual(pages.flat(),[...pages.flat()].sort());
  }finally{await new Promise(r=>{server.close(r);server.closeAllConnections();});}
 });

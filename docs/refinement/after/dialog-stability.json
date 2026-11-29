@@ -1,0 +1,16 @@
+{
+  "label": "after",
+  "injectedNetworkHold": true,
+  "before": {
+    "top": 45,
+    "height": 138.796875,
+    "viewport": 900
+  },
+  "after": {
+    "top": 45,
+    "height": 810,
+    "viewport": 900
+  },
+  "topShift": 0,
+  "axeViolations": []
+}
