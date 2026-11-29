@@ -1,0 +1,13 @@
+{
+  "version": "18.3",
+  "independentConnections": 4,
+  "statuses": [
+    200,
+    409,
+    409,
+    409
+  ],
+  "leases": 1,
+  "audit": 1,
+  "notifications": 1
+}

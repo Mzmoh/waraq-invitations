@@ -50,6 +50,8 @@ N/A: لا توجد ميزة AI فعلية في هذا المنتج، ولم يُ
 
 LCP وCLS عبر PerformanceObserver وCDP، والأحجام والطلبات ووقت API عبر Resource Timing. تسجيل long tasks لا يُقدَّم على أنه TBT؛ TBT من Lighthouse مستقل لمسار `/admin`؛ يحتفظ preset DevTools فيه بـrequestLatencyMs=562.5ms مع rttMs=150 وCPU ×4. هذه سلسلة مستقلة متطابقة قبل/بعد، ولا نخلط LCP الخاص بها مع سلسلة CDP ذات latency=150ms. INP ميداني N/A لعدم وجود عينة مستخدمين؛ لا نخمنه من LCP أو FPS. قياس الحركة يفصل إيقاع المتصفح عن عدد إطارات WebGL؛ لا ادعاء GPU هاتف حقيقي من Chrome مكتبي.
 
-القيم النهائية والوسيط والمدى تُضاف بعد اكتمال المقارنة، وأي تفاوت أو تراجع يُذكر صراحة.
+القيم النهائية والوسيط والمدى في MEASUREMENTS_AR.md؛ التفاوت والزيادات الصغيرة مذكورة صراحة في REVIEW_AR.md.
 
 مرجع التلميح المبكر: [MDN Link](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Link)، وصيغة قواعد الاستجابة في [وثائق Vercel](https://vercel.com/docs/project-configuration/vercel-json#headers). هذه التغييرات مقترحة في PR فقط ولا تتضمن نشرًا أو تغييرًا للمشروع العام.
+
+أُصلح أيضًا تطبيق q/sort في الإشعارات وسجل النشاط مع نفس شرط المستلم/صلاحية المدير، وتطابق COUNT مع WHERE. اختُبر ذلك على SQLite وPostgreSQL/PGlite وعلى PostgreSQL المستقل. لا تغيير لهجرات أو أدوار أو سياسات. خطط PostgreSQL الأصلية في postgres-plans.json لعينة صغيرة وبصلاحية مدير اختبار، وليست benchmark لـRLS.

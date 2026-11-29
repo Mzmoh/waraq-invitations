@@ -14,7 +14,7 @@ export async function trialDatabase({performanceMigration=true}={}){
   for(const c of new Set(templates.map(t=>t.category)))await pg.query('INSERT INTO categories VALUES($1,1)',[c]);
   for(const t of templates)await pg.query('INSERT INTO templates VALUES($1,$2,1)',[t.id,t.category]);
   const clients=await Promise.all(Array.from({length:4},()=>pool.connect()));
-  try{const pids=await Promise.all(clients.map(c=>c.query('SELECT pg_backend_pid() AS pid')));if(new Set(pids.map(r=>r.rows[0].pid)).size!==4)throw Error('Independent PostgreSQL connections were not established');console.log('Verified four independent PostgreSQL backend PIDs');}finally{clients.forEach(c=>c.release());}
+  try{const pids=await Promise.all(clients.map(c=>c.query('SELECT pg_backend_pid() AS pid')));const count=new Set(pids.map(r=>r.rows[0].pid)).size;if(count!==4)throw Error('Independent PostgreSQL connections were not established');console.log('Verified four independent PostgreSQL backend PIDs');console.log('WARAQ_CONNECTION_PROOF '+JSON.stringify({independentConnections:count}));}finally{clients.forEach(c=>c.release());}
   return {pg,pool};
   }catch(error){await pg.close();throw error;}
  }

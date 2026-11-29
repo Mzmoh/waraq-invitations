@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {trialDatabase,memoryStorage} from './helpers.mjs';import {createTrialHandler} from '../../server/trial/handler.mjs';
 test('PostgreSQL Control Center: real migrations, lease authority and restrictive RLS',async t=>{
  const {pg,pool}=await trialDatabase(),storage=memoryStorage();
@@ -25,6 +25,7 @@ test('PostgreSQL Control Center: real migrations, lease authority and restrictiv
    assert.equal(Number((await pg.query("SELECT count(*) AS n FROM admin_audit_events WHERE action='request_approved' AND target=$1",[request.id])).rows[0].n),1);
    assert.equal(Number((await pg.query('SELECT count(*) AS n FROM notifications WHERE recipient=$1 AND request_id=$2',[owner.body.user.id,request.id])).rows[0].n),1);
    const leases=await pg.query('SELECT * FROM waraq_private.invitation_leases');assert.equal(leases.rows.length,1);lease=leases.rows[0];assert.equal(Number(lease.ends_at)-Number(lease.starts_at),7*86400000);
+   if(process.env.WARAQ_TEST_POSTGRES)console.log('WARAQ_APPROVAL_PROOF '+JSON.stringify({statuses:approvals.map(r=>r.status).sort(),leases:leases.rows.length,audit:Number((await pg.query("SELECT count(*) AS n FROM admin_audit_events WHERE action='request_approved' AND target=$1",[request.id])).rows[0].n),notifications:Number((await pg.query('SELECT count(*) AS n FROM notifications WHERE recipient=$1 AND request_id=$2',[owner.body.user.id,request.id])).rows[0].n)}));
    assert.equal((await call('/public/'+inv.slug)).status,401);const unlock=await call('/public/'+inv.slug+'/unlock','POST',{pin:'5842'});assert.equal(unlock.status,200,JSON.stringify(unlock.body));guest=unlock.cookie;
    assert.equal((await call(asset.replace('/api',''),'GET',undefined,guest)).status,200);assert.equal((await call('/public/'+inv.slug+'/rsvp','POST',{name:'SQL guest',attending:true,count:1},guest)).status,200);
   });
@@ -40,6 +41,8 @@ test('PostgreSQL Control Center: real migrations, lease authority and restrictiv
    assert.equal((await b('/control/admin/leases/'+lease.id+'/extend','POST',{days:1,version:1,reason:'bypass'})).status,403);
    const settings=(await a('/control/admin/settings')).body.settings;assert.equal((await a('/control/admin/settings','PATCH',{...settings,instagram:'https://instagram.com/waraq'})).status,200);
    assert.equal((await a('/control/admin/accounts')).body.items.length,3);assert.ok((await a('/control/admin/audit')).body.items.length>=2);
+   assert.equal((await a('/control/admin/audit?q=missing-filter-result')).body.total,0);assert.equal((await a('/control/admin/audit?q=settings_updated')).body.total,1);assert.equal((await a('/control/admin/notifications?q=missing-filter-result')).body.total,0);assert.equal((await a('/control/admin/notifications?q='+encodeURIComponent('طلب'))).body.total,1);
+   if(process.env.WARAQ_TEST_POSTGRES){const plans=[];for(const[label,sql,args]of [['accounts',"SELECT u.id,u.email,u.role,(SELECT count(*) FROM invitations i WHERE i.owner=u.id) AS invitation_count FROM users u WHERE u.email LIKE $1 ORDER BY u.email ASC LIMIT 20 OFFSET 0",['%control.test%']],['lease_metadata',"SELECT id,status,starts_at,ends_at,version FROM invitation_leases WHERE invitation=$1 AND status IN ('active','revoked') ORDER BY created_at DESC,id DESC LIMIT 1",[inv.id]]])plans.push({label,sql,plan:(await pg.query('EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) '+sql,args)).rows[0]['QUERY PLAN']});await mkdir('test-results/unslop',{recursive:true});await writeFile('test-results/unslop/postgres-plans.json',JSON.stringify({role:'local test administrator; structural plans, not an RLS latency benchmark',fixture:{users:3,invitations:1},plans},null,2));}
   });
  }finally{await pg.close();}
 });

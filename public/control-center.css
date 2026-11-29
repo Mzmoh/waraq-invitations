@@ -70,7 +70,7 @@ html.control-center-page body .header-cta{background:transparent;color:#fff5f1;b
 .cc-bar i{display:block;width:min(100%,44px);background:#9989f7;border-radius:3px 3px 0 0;min-height:2px}
 .cc-bar strong{font-size:14px;font-weight:500}
 .cc-bar span{font-size:13px;color:var(--cc-muted)}
-.cc-drawer{color:#fff5f1;background:#201d2d;border:1px solid #fff5f140;border-radius:8px;width:min(720px,calc(100vw - 24px));max-height:90svh;padding:24px;overflow:auto;margin:auto;box-shadow:0 24px 80px #0006;animation:cc-drawer-in .18s ease-out}
+.cc-drawer{color:#fff5f1;background:#201d2d;border:1px solid #fff5f140;border-radius:8px;width:min(720px,calc(100vw - 24px));max-height:90svh;padding:24px;overflow:auto;margin:auto;margin-block:0;inset-block-start:5svh;inset-block-end:auto;box-shadow:0 24px 80px #0006;animation:cc-drawer-in .18s ease-out}
 .cc-drawer::backdrop{background:#0e0a24bd}
 .cc-drawer .cc-top{position:sticky;top:-24px;background:#201d2d;padding-block:16px;z-index:2}
 .cc-drawer[data-closing]{animation:cc-drawer-out .14s ease-in both;pointer-events:none}

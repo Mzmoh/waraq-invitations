@@ -8,10 +8,10 @@ const {server,db}=await createApp({database:':memory:',controlCenter:true});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port,dir='test-results/unslop/'+label;
 await mkdir(dir,{recursive:true});
-const motion=process.env.AUDIT_MOTION==='normal'?'no-preference':'reduce',routes=process.env.AUDIT_HOME_ONLY==='1'?['/']:['/admin','/dashboard','/','/occasions'];const browser=await chromium.launch({channel:'chrome',...(motion==='no-preference'?{args:['--enable-unsafe-swiftshader']}:{})}),results=[];
+const motion=process.env.AUDIT_MOTION==='normal'?'no-preference':'reduce',routes=process.env.AUDIT_SMOKE==='1'?['/admin']:process.env.AUDIT_HOME_ONLY==='1'?['/']:process.env.AUDIT_CONTROL_ONLY==='1'?['/admin','/dashboard']:['/admin','/dashboard','/','/occasions'],widths=process.env.AUDIT_SMOKE==='1'?[390]:[1440,390],caches=process.env.AUDIT_SMOKE==='1'?[false]:[false,true];const browser=await chromium.launch({channel:'chrome',...(motion==='no-preference'?{args:['--enable-unsafe-swiftshader']}:{})}),results=[];
 try{
  const auth=await browser.newContext();const registered=await auth.request.post(base+'/api/auth/register',{data:{email:'benchmark@example.test',password:'synthetic-benchmark-password'}});const user=(await registered.json()).user;db.prepare("UPDATE users SET role='admin' WHERE id=?").run(user.id);const storageState=await auth.storageState();await auth.close();
- for(const width of [1440,390])for(const route of routes)for(const warm of [false,true])for(let sample=0;sample<3;sample++){
+ for(const width of widths)for(const route of routes)for(const warm of caches)for(let sample=0;sample<3;sample++){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:motion,storageState});
   const p=await context.newPage(),cdp=await context.newCDPSession(p);
   await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:1.6*1024*1024/8,uploadThroughput:.75*1024*1024/8});
