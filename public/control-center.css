@@ -36,7 +36,7 @@ html.control-center-page body .header-cta{background:transparent;color:#fff5f1;b
 .cc-stat small{font-size:13px;color:var(--cc-muted)}
 .cc-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:24px}
 .cc label{display:grid;gap:8px;font-size:14px}
-.cc input,.cc select,.cc textarea{border:1px solid #fff5f140;border-radius:6px;min-height:44px;background:#171522;color:#fff5f1;padding:8px 12px;font:inherit;max-width:100%}
+.cc input,.cc select,.cc textarea{width:100%;min-width:0;border:1px solid #fff5f140;border-radius:6px;min-height:44px;background:#171522;color:#fff5f1;padding:8px 12px;font:inherit;max-width:100%}
 .cc textarea{min-height:100px;resize:vertical}
 .cc select option{background:#171522}
 .cc :is(input,select,textarea,a,button):focus-visible{outline:2px solid #ffbc66;outline-offset:4px}

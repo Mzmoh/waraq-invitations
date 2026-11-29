@@ -2,9 +2,10 @@ import {chromium} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
 const label=process.env.AUDIT_LABEL||'after',root=resolve(process.env.AUDIT_ROOT||'.'),dir='test-results/unslop/'+label;
 const {createApp}=await import(pathToFileURL(resolve(root,'server/index.mjs'))),{server}=await createApp({database:':memory:',controlCenter:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']}),results=[];await mkdir(dir,{recursive:true});
+const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']}),results=[];let contextLoss;await mkdir(dir,{recursive:true});
 try{
  for(const width of [1440,390]){
   const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'no-preference'}),page=await context.newPage(),cdp=await context.newCDPSession(page);
@@ -19,4 +20,12 @@ try{
    });results.push({width,sample,...result});console.log(label,width,sample,result.renderer,result.rafFps,result.renderFps);
   }await context.close();
  }
-}finally{await browser.close();await new Promise(r=>{server.close(r);server.closeAllConnections();});await writeFile(dir+'/motion.json',JSON.stringify({label,chrome:browser.version(),cpu:4,network:'150ms,1.6/.75Mbps',results},null,2));}
+ // Video capture is separate from FPS sampling so its encoder cannot skew FPS.
+ const proof=await browser.newContext({viewport:{width:390,height:900},recordVideo:{dir:dir+'/context-loss-video',size:{width:390,height:900}}}),p=await proof.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ try{
+  await p.goto(base+'/motion.html');const stage=p.locator('.glass-stage');await p.waitForFunction(()=>document.querySelector('.glass-stage')?.glassController?.inspect().renderer==='webgl');await stage.evaluate(h=>h.glassController.seek(3));
+  const actual=await stage.evaluate(h=>{const gl=h.querySelector('canvas').getContext('webgl2'),extension=gl.getExtension('WEBGL_lose_context');if(!extension)return false;extension.loseContext();return true;});assert.equal(actual,true,'actual WebGL loss extension required');
+  await p.locator('.glass-stage[data-renderer=light]').waitFor();await p.locator('[data-glass-replay]').click();await p.locator('.glass-config summary').click();await p.locator('[name=title]').fill('دعوة تبقى واضحة بعد فقدان الزجاج');assert.equal(await p.locator('[data-glass-title]').textContent(),'دعوة تبقى واضحة بعد فقدان الزجاج');await stage.screenshot({path:dir+'/context-loss.png'});
+  await p.goto(base+'/occasions');await p.locator('.occasion-tile').first().waitFor();assert.deepEqual(errors,[]);contextLoss={actualExtension:true,fallback:'light',titleEditable:true,replayUsable:true,catalogUsable:true,errors};console.log(label,'PASS real WEBGL_lose_context, readable CSS fallback and working navigation');
+ }finally{const video=p.video();await proof.close();await video.saveAs(dir+'/context-loss.webm');}
+}finally{await browser.close();await new Promise(r=>{server.close(r);server.closeAllConnections();});await writeFile(dir+'/motion.json',JSON.stringify({label,chrome:browser.version(),cpu:4,network:'150ms,1.6/.75Mbps',results,contextLoss},null,2));}
