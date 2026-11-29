@@ -20,7 +20,10 @@ test('PostgreSQL Control Center: real migrations, lease authority and restrictiv
   await t.test('pending snapshot is private and concurrent approval is a single atomic decision',async()=>{
    const r=await o('/control/requests','POST',{invitationId:inv.id,days:7,note:'طلب اختبار',termsAccepted:true});assert.equal(r.status,200,JSON.stringify(r.body));request=r.body;
    assert.equal((await b('/control/requests/'+request.id+'/cancel','POST',{version:1})).status,404);
-   const approvals=await Promise.all([a('/control/admin/requests/'+request.id+'/approve','POST',{version:1,reviewed:true}),a('/control/admin/requests/'+request.id+'/approve','POST',{version:1,reviewed:true})]);assert.deepEqual(approvals.map(x=>x.status).sort(),[200,409],JSON.stringify(approvals));
+   const competing=process.env.WARAQ_TEST_POSTGRES?4:2;
+   const approvals=await Promise.all(Array.from({length:competing},()=>a('/control/admin/requests/'+request.id+'/approve','POST',{version:1,reviewed:true})));assert.deepEqual(approvals.map(x=>x.status).sort(),[200,...Array(competing-1).fill(409)],JSON.stringify(approvals));
+   assert.equal(Number((await pg.query("SELECT count(*) AS n FROM admin_audit_events WHERE action='approve' AND target=$1",[request.id])).rows[0].n),1);
+   assert.equal(Number((await pg.query('SELECT count(*) AS n FROM notifications WHERE recipient=$1 AND request_id=$2',[owner.body.user.id,request.id])).rows[0].n),1);
    const leases=await pg.query('SELECT * FROM waraq_private.invitation_leases');assert.equal(leases.rows.length,1);lease=leases.rows[0];assert.equal(Number(lease.ends_at)-Number(lease.starts_at),7*86400000);
    assert.equal((await call('/public/'+inv.slug)).status,401);const unlock=await call('/public/'+inv.slug+'/unlock','POST',{pin:'5842'});assert.equal(unlock.status,200,JSON.stringify(unlock.body));guest=unlock.cookie;
    assert.equal((await call(asset.replace('/api',''),'GET',undefined,guest)).status,200);assert.equal((await call('/public/'+inv.slug+'/rsvp','POST',{name:'SQL guest',attending:true,count:1},guest)).status,200);
