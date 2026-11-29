@@ -22,7 +22,7 @@ export default {
     const headers=new Headers(security);
     const requestId=randomUUID();headers.set('X-Request-ID',requestId);
     const url=new URL(request.url);
-    if(/^\/(?:admin|dashboard|create)(?:\/|$)/.test(url.pathname))headers.set('Link','</control-center.css>; rel=preload; as=style');
+    if(/^\/(?:admin|dashboard|create)(?:\/|$)/.test(url.pathname))headers.set('Link','</control-center.css>; rel=preload; as=style'+(/^\/(?:admin|dashboard)(?:\/|$)/.test(url.pathname)?', </fonts/notokufiarabic.woff>; rel=preload; as=font; type="font/woff"; crossorigin=anonymous':''));
     if(/^\/(?:auth|login|register|dashboard|admin|create)(?:\/|$)/.test(url.pathname))headers.set('X-Robots-Tag','noindex, nofollow');
     let binary;
     const res={

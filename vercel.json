@@ -20,11 +20,11 @@
   "headers": [
     {
       "source": "/admin/:path*",
-      "headers": [{"key": "Link", "value": "</control-center.css>; rel=preload; as=style"}]
+      "headers": [{"key": "Link", "value": "</control-center.css>; rel=preload; as=style, </fonts/notokufiarabic.woff>; rel=preload; as=font; type=\"font/woff\"; crossorigin=anonymous"}]
     },
     {
       "source": "/dashboard/:path*",
-      "headers": [{"key": "Link", "value": "</control-center.css>; rel=preload; as=style"}]
+      "headers": [{"key": "Link", "value": "</control-center.css>; rel=preload; as=style, </fonts/notokufiarabic.woff>; rel=preload; as=font; type=\"font/woff\"; crossorigin=anonymous"}]
     },
     {
       "source": "/create/:path*",
