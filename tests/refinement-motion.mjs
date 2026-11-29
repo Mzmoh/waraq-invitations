@@ -7,7 +7,7 @@ const label=process.env.AUDIT_LABEL||'after',root=resolve(process.env.AUDIT_ROOT
 const {createApp}=await import(pathToFileURL(resolve(root,'server/index.mjs'))),{server}=await createApp({database:':memory:',controlCenter:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']}),results=[];let contextLoss;await mkdir(dir,{recursive:true});
 try{
- for(const width of [1440,390]){
+ if(process.env.AUDIT_CONTEXT_ONLY!=='1')for(const width of [1440,390]){
   const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'no-preference'}),page=await context.newPage(),cdp=await context.newCDPSession(page);
   await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:1.6*1024*1024/8,uploadThroughput:.75*1024*1024/8});await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
   await page.goto(base);await page.waitForFunction(()=>document.querySelector('.glass-stage')?.glassController);await page.locator('.brand-intro').waitFor({state:'detached'});await page.locator('.glass-stage').scrollIntoViewIfNeeded();
@@ -28,4 +28,4 @@ try{
   await p.locator('.glass-stage[data-renderer=light]').waitFor();await p.locator('[data-glass-replay]').click();await p.locator('.glass-config summary').click();await p.locator('[name=title]').fill('دعوة تبقى واضحة بعد فقدان الزجاج');assert.equal(await p.locator('[data-glass-title]').textContent(),'دعوة تبقى واضحة بعد فقدان الزجاج');await stage.screenshot({path:dir+'/context-loss.png'});
   await p.goto(base+'/occasions');await p.locator('.occasion-tile').first().waitFor();assert.deepEqual(errors,[]);contextLoss={actualExtension:true,fallback:'light',titleEditable:true,replayUsable:true,catalogUsable:true,errors};console.log(label,'PASS real WEBGL_lose_context, readable CSS fallback and working navigation');
  }finally{const video=p.video();await proof.close();await video.saveAs(dir+'/context-loss.webm');}
-}finally{await browser.close();await new Promise(r=>{server.close(r);server.closeAllConnections();});await writeFile(dir+'/motion.json',JSON.stringify({label,chrome:browser.version(),cpu:4,network:'150ms,1.6/.75Mbps',results,contextLoss},null,2));}
+}finally{await browser.close();await new Promise(r=>{server.close(r);server.closeAllConnections();});await writeFile(dir+(process.env.AUDIT_CONTEXT_ONLY==='1'?'/context-loss.json':'/motion.json'),JSON.stringify({label,chrome:browser.version(),cpu:4,network:'150ms,1.6/.75Mbps',results,contextLoss},null,2));}
