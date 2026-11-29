@@ -26,11 +26,12 @@ async function readBody(req) {
   if (!plain(parsed)) fail(400,'INVALID_JSON','البيانات غير صالحة.')
   return parsed
 }
-export async function createApp({database=process.env.DATABASE_PATH||resolve(root,'var/invitations.sqlite'),templates,publicDir=resolve(root,'public'),origin=process.env.PUBLIC_ORIGIN,mail}={}) {
+export async function createApp({database=process.env.DATABASE_PATH||resolve(root,'var/invitations.sqlite'),templates,publicDir=resolve(root,'public'),origin=process.env.PUBLIC_ORIGIN,mail,controlCenter=process.env.WARAQ_CONTROL_CENTER==='true'}={}) {
   validateProduction(process.env,{database,publicDir})
   const proxies=trustedProxies(process.env.TRUSTED_PROXY_IPS)
   templates??=(await import('../public/templates/index.js')).templates
   const db=openStore(database,templates)
+  if(controlCenter)db.prepare('UPDATE control_policy SET enabled=1 WHERE id=1').run()
   await bootstrap(db)
   const {route,published}=await apiHandler(db,mail)
   const publicPath=await realpath(publicDir)

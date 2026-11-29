@@ -260,20 +260,23 @@ function repliesPanel(responses,summary) {
     box('db-metrics',line(t('الردود','Replies'),n(summary?.total??responses.length)),line(t('الحاضرون','Attendees'),n(summary?.people??people)),line(t('الاعتذارات','Declines'),n(summary?.declined??declined))),
     responses.length?rows:el('p','db-sub',t('تظهر ردود ضيوفك هنا بعد إرسالها.','Guest replies will appear here as they arrive.')));
 }
-async function displayDetail(root,page,inv,responses,replyState={}) {
+async function displayDetail(root,page,inv,responses,replyState={},controlConfig) {
   const out=message(), design=template(inv.templateId);
-  const url=guestLink(inv), live=inv.status==='published', shareable=live && inv.linkActive!==false;
+  const rental=controlConfig?.enabled?await (await import('./control-center.js')).controlAPI('/control/invitations/'+inv.id):null;
+  const url=guestLink(inv), live=inv.status==='published', shareable=rental?rental.state==='active':live && inv.linkActive!==false;
   const top=box('db-top',heading(title(inv),templateName(design)),guestState(inv));
   const edit=link(t('تعديل الدعوة والخصوصية','Edit invitation and privacy'),editPath(inv),'db-btn db-primary');
   const changing=act(live?t('أرشفة وإيقاف الرابط','Archive and disable link'):t('نشر الدعوة','Publish invitation'),async()=>{
-    if(live && !window.confirm(t('سيُغلق رابط الضيوف حتى تعيد نشر الدعوة. متابعة؟','The guest link will close until you publish again. Continue?'))) return;
+    if(live && !window.confirm(controlConfig?.enabled?t('سيُوقف الرابط. إعادة تفعيله تتطلب طلبًا وموافقة إدارية جديدة. متابعة؟','The link will close. Reactivation requires a new approved request. Continue?'):t('سيُغلق رابط الضيوف حتى تعيد نشر الدعوة. متابعة؟','The guest link will close until you publish again. Continue?'))) return;
     await api('/invitations/'+encodeURIComponent(inv.id)+(live?'/archive':'/publish'),'POST');
-    await renderDashboard(root,inv.id);
+    await renderDashboard(root,inv.id,controlConfig);
   },out);
+  if(rental&&!live)changing.hidden=true;
   const manage=panel(el('h2','',t('إعدادات الدعوة','Invitation settings')),
-    line(t('حالة الرابط','Link status'),shareable?t('متاح للضيوف','Open to guests'):live?t('القالب موقوف من إدارة المنصة','Template disabled by an administrator'):t('متوقف','Inactive')),
+    line(t('حالة الرابط','Link status'),shareable?t('متاح للضيوف','Open to guests'):rental?t('غير متاح؛ راجع حالة الإيجار أدناه','Unavailable; see rental status below'):live?t('القالب موقوف من إدارة المنصة','Template disabled by an administrator'):t('متوقف','Inactive')),
     line(t('الخصوصية','Privacy'),inv.settings?.privacy==='pin'?t('رمز دخول','PIN protected'):inv.settings?.privacy==='public'?t('عامة','Public'):t('غير مدرجة','Unlisted')),line(t('آخر تحديث','Last update'),prettyDate(inv.updatedAt)),box('db-actions',edit,changing));
   page.replaceChildren(link(t('العودة إلى دعواتي','Back to my invitations'),'/dashboard','db-text-btn'),top,out,manage);
+  if(rental)page.append(await (await import('./control-center.js')).rentalPanel(inv,controlConfig));
   if(shareable) {
     const shareOut=message(), q=el('div','db-qr');
     const {showQR,downloadShareCard}=await import('./invitation-share.js');
@@ -304,15 +307,15 @@ async function displayDetail(root,page,inv,responses,replyState={}) {
     },out)
   )));
 }
-export async function renderDashboard(root,id) {
+export async function renderDashboard(root,id,controlConfig) {
   const page=start(root);
   try {
     if(!id){const [{user},state]=await Promise.all([api('/me'),api('/invitations')]);if(!user){notice(page,{status:401});return;}displayList(page,user,state.invitations,state);return;}
     const {user}=await api('/me');if(!user){notice(page,{status:401});return;}
     const path='/invitations/'+encodeURIComponent(id);
     const [{invitation},replyState]=await Promise.all([api(path),api(path+'/responses')]);
-    await displayDetail(root,page,invitation,replyState.responses,replyState);
-  } catch(error){notice(page,error,()=>renderDashboard(root,id));}
+    await displayDetail(root,page,invitation,replyState.responses,replyState,controlConfig);
+  } catch(error){notice(page,error,()=>renderDashboard(root,id,controlConfig));}
 }
 export async function renderAdmin(root) {
   const page=start(root);

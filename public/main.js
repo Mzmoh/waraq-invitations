@@ -28,6 +28,8 @@ const title = template => t(template.titleAr,template.titleEn);
 const active = name => page === name ? ' aria-current="page"' : '';
 let gallery = templates;
 let occasions = categories;
+let controlConfig;
+let templateDefinitions=[];
 
 function siteChrome() {
   header.innerHTML = `<a class="jump" href="#app">${t('انتقل إلى المحتوى','Skip to content')}</a>
@@ -48,9 +50,11 @@ function siteChrome() {
 async function getCatalog() {
   const response = await fetch('/api/catalog');
   if (!response.ok) throw new Error('Catalog unavailable');
-  const {hiddenTemplates = [],hiddenCategories = []} = await response.json();
+  const {hiddenTemplates = [],hiddenCategories = [],control} = await response.json();
+  if(control?.enabled){controlConfig=control;templateDefinitions=control.templateDefinitions||[];for(const d of templateDefinitions){const found=templates.findIndex(t=>t.id===d.id);if(found>=0)templates[found]=d;else templates.push(d);}}
   occasions = categories.filter(c => !hiddenCategories.includes(c[0]));
   gallery = templates.filter(template => !hiddenTemplates.includes(template.id) && occasions.some(c=>c[0]===template.category));
+  if(control?.templateOrder)gallery.sort((a,b)=>control.templateOrder.indexOf(a.id)-control.templateOrder.indexOf(b.id));
 }
 
 function occasionTiles(eager=false) {
@@ -140,18 +144,23 @@ async function boot() {
     return renderGuest(app,id);
   }
   siteChrome();
+  if(['admin','dashboard','create'].includes(page)){
+    const response=await fetch('/api/control/config');if(response.ok){const value=await response.json();if(value.enabled)controlConfig=value;}
+  }
   if (page === 'dashboard' || page === 'admin' || page === 'auth' || page === 'login') {
+    if(controlConfig?.enabled&&(page==='admin'||(page==='dashboard'&&!id))){const {renderControlCenter}=await import('./control-center.js');return renderControlCenter(app,controlConfig,{admin:page==='admin'});}
     const {renderDashboard,renderAdmin,renderAuth} = await import('./dashboard.js');
-    if (page === 'dashboard') return renderDashboard(app,page === 'dashboard' && id === 'invitations' ? item : undefined);
+    if (page === 'dashboard') return renderDashboard(app,page === 'dashboard' && id === 'invitations' ? item : undefined,controlConfig);
     if (page === 'admin') return renderAdmin(app);
     return renderAuth(app);
   }
   if (page === 'create' && new URLSearchParams(location.search).has('id')) {
     const {templates:full}=await import('./templates/index.js');
-    const existing = full.find(x=>x.id===id);
+    let existing = full.find(x=>x.id===id);
+    if(controlConfig?.enabled){const response=await fetch('/api/invitations/'+encodeURIComponent(new URLSearchParams(location.search).get('id')));if(response.ok)existing=(await response.json()).invitation.templateDefinition||existing;}
     if (!existing) return missing();
     const {renderEditor} = await import('./editor.js');
-    return renderEditor(app,existing);
+    return renderEditor(app,existing,undefined,controlConfig);
   }
   await getCatalog();
   if (!page) {
@@ -171,12 +180,12 @@ async function boot() {
   }
   if (page === 'occasions') return browse();
   let template = gallery.find(x=>x.id===id);
-  if(template&&['templates','create'].includes(page)){const {templates:full}=await import('./templates/index.js');template=full.find(x=>x.id===id);}
+  if(template&&['templates','create'].includes(page)){const {templates:full}=await import('./templates/index.js');template=templateDefinitions.find(x=>x.id===id)||full.find(x=>x.id===id);}
   if (!template) return missing();
   if (page === 'templates') return preview(template);
   if (page === 'create') {
     const {renderEditor} = await import('./editor.js');
-    return renderEditor(app,template);
+    return renderEditor(app,template,undefined,controlConfig);
   }
   return missing();
 }

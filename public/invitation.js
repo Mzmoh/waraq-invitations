@@ -237,6 +237,7 @@ export async function renderGuest(root,slug) {
   const en=document.documentElement.lang==='en', t=textPair(en);
   const path='/api/public/'+encodeURIComponent(slug);
   const controller=new AbortController();
+  let leaseTimer;
   const active=()=>root.isConnected && !controller.signal.aborted && root.contains(panel);
   const panel=document.createElement('div');panel.className='inv-gate';panel.dir=en?'ltr':'rtl';root.replaceChildren(panel);
   panel.textContent=t('جارٍ فتح الدعوة…','Opening invitation…');
@@ -250,16 +251,19 @@ export async function renderGuest(root,slug) {
         if(pin!==undefined)panel.querySelector('[role=status]').textContent=t('تعذر فتح الدعوة بهذا الرمز.','The code did not open the invitation.');
         panel.querySelector('form').onsubmit=event=>{event.preventDefault();const form=event.currentTarget;form.querySelector('button').disabled=true;load(form.elements.pin.value);};return;
       }
-      if(!response.ok)throw new Error(response.status===404?t('هذه الدعوة غير متاحة حاليًا.','This invitation is currently unavailable.'):response.status===429?t('انتظر قليلًا قبل إعادة المحاولة.','Please wait before trying again.'):t('تعذر تحميل الدعوة.','Could not load this invitation.'));
+      if(!response.ok)throw new Error(response.status===410?(json.error?.message||(typeof json.error==='string'?json.error:t('انتهت صلاحية رابط هذه الدعوة. تواصل مع المنظّم.','This invitation link has expired. Contact the host.'))):response.status===404?t('هذه الدعوة غير متاحة حاليًا.','This invitation is currently unavailable.'):response.status===429?t('انتظر قليلًا قبل إعادة المحاولة.','Please wait before trying again.'):t('تعذر تحميل الدعوة.','Could not load this invitation.'));
       const invitation=json.invitation;
-      const template=templates.find(item=>item.id===invitation.templateId);
+      const template=invitation.templateDefinition||templates.find(item=>item.id===invitation.templateId);
       if(!template)throw new Error(t('قالب الدعوة غير متاح.','Invitation design unavailable.'));
       document.title=invitation.data.title || template.titleAr;
-      renderInvitation(root,template,{...invitation.data,...invitation.settings},{slug});
+      const cleanup=renderInvitation(root,template,{...invitation.data,...invitation.settings},{slug});
+      if(invitation.leaseExpiresAt){
+        const expire=()=>{if(controller.signal.aborted||!root.isConnected)return;const left=invitation.leaseExpiresAt-Date.now();if(left>0){leaseTimer=setTimeout(expire,Math.min(left,60000));return;}cleanup?.();const message=document.createElement('p');message.className='inv-gate';message.role='status';message.textContent=t('انتهت مدة نشر هذه الدعوة. تواصل مع المنظّم للتجديد.','This invitation rental has expired. Contact the host to renew.');root.replaceChildren(message);};expire();
+      }
     }catch(error){if(active()) {panel.replaceChildren();const p=document.createElement('p');p.textContent=error.message;panel.append(p);const retry=document.createElement('button');retry.className='inv-btn';retry.textContent=t('أعد المحاولة','Try again');retry.onclick=()=>load();panel.append(retry);}}
   }
   await load();
-  return ()=>{controller.abort();sessions.get(root)?.();};
+  return ()=>{controller.abort();clearTimeout(leaseTimer);sessions.get(root)?.();};
 }
 
 

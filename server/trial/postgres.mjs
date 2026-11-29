@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {fail} from '../validation.mjs';
 const names={userid:'userId',templateid:'templateId',updatedat:'updatedAt',createdat:'createdAt',pinhash:'pinHash',responsecount:'responseCount',linkactive:'linkActive',verifiedat:'verifiedAt'};
 export function normalizeRow(row){return row&&Object.fromEntries(Object.entries(row).map(([k,v])=>[names[k]||k,['responsecount','hits'].includes(k)?Number(v):v]))}
 export function postgresSQL(sql){
@@ -7,6 +8,7 @@ export function postgresSQL(sql){
  if(/INSERT OR IGNORE INTO/i.test(sql))s+=' ON CONFLICT DO NOTHING';
  s=s.replace(/json_object\('title',json_extract\(i\.data,'\$\.title'\)\)/g,"jsonb_build_object('title',i.data::jsonb->>'title')::text");
  s=s.replace('SET hits=hits+1','SET hits=limits.hits+1');
+ s=s.replace(/json_extract\(([\w.]+),'\$\.([\w.]+)'\)/g,(_,column,path)=>"("+column+"::jsonb#>>'{"+path.split('.').join(',')+"}')");
  if(/^INSERT INTO assets VALUES/i.test(s))s=s.replace('INSERT INTO assets VALUES','INSERT INTO assets(id,owner,mime,bytes) VALUES');
  let quoted=false,index=0,result='';
  for(let i=0;i<s.length;i++){const c=s[i];if(c==="'"){result+=c;if(quoted&&s[i+1]==="'"){result+=s[++i];continue;}quoted=!quoted;}else result+=c==='?'&&!quoted?'$'+(++index):c;}
@@ -16,7 +18,7 @@ function context(req){
  const cookies=Object.fromEntries((req.headers.cookie||'').split(';').map(x=>x.trim()).filter(x=>x.includes('=')).map(x=>[x.slice(0,x.indexOf('=')),x.slice(x.indexOf('=')+1)]));
  return {session:createHash('sha256').update(cookies.invite_session||'').digest('hex'),pins:Object.fromEntries(Object.entries(cookies).filter(([k])=>/^invite_pin_[\w-]+$/.test(k)))};
 }
-export function postgresDatabase(client,req,{storage}={}){
+export function postgresDatabase(client,req,{storage,controlRequired=false}={}){
  const who=context(req);let grant={};
  async function transaction(statements){
   await client.query('BEGIN');
@@ -45,6 +47,11 @@ export function postgresDatabase(client,req,{storage}={}){
  const all=async(sql,...args)=>((await calls([[sql,...args]]))[0].rows||[]).map(normalizeRow);
  const run=async(sql,...args)=>{const r=(await calls([[sql,...args]]))[0];return {changes:Number(r.rowCount??r.affectedRows??0)}};
  return {one,all,run,adminReportSQL:({cursor,limit})=>['SELECT * FROM waraq_private.admin_report_page(?,?,?)',cursor?.[0]??null,cursor?.[1]??null,limit+1],authSecret:async token=>{const results=await transaction([["INSERT OR IGNORE INTO secrets(name,value) VALUES ('hmac',?)",token],["SELECT value FROM secrets WHERE name='hmac'"]]);return results[1].rows[0].value;},readMany:async statements=>(await transaction(statements)).map(r=>(r.rows||[]).map(normalizeRow)),batch:async statements=>(await calls(statements)).map(r=>({changes:Number(r.rowCount??r.affectedRows??0)})),
+  async controlEnabled(){const exists=(await one("SELECT to_regclass('waraq_private.control_policy') AS table_name"))?.table_name;if(!exists){if(controlRequired)throw Error('Control Center migration required');return false;}const flag=!!(await one('SELECT enabled FROM control_policy WHERE id=1'))?.enabled;if(controlRequired&&!flag)throw Error('Control Center activation required');return flag;},
+  async controlPublished(slug){const r=await one('SELECT * FROM waraq_private.control_publication(?)',slug);if(!r)return null;return{...r,templateDefinition:r.templatedefinition?JSON.parse(r.templatedefinition):undefined,leaseExpiresAt:Number(r.leaseexpiresat)};},
+  async controlAssetAllowed(id){return !!(await one('SELECT waraq_private.control_asset_allowed(?) AS allowed',id))?.allowed;},
+  async controlPublicState(slug){return(await one('SELECT waraq_private.control_public_state(?) AS state',slug))?.state;},
+  async controlAction(kind,target,body){try{return(await one('SELECT waraq_private.control_action(?,?,?::jsonb) AS result',kind,target,JSON.stringify(body))).result;}catch(error){const code=error.message?.match(/CONTROL_(AUTH_REQUIRED|FORBIDDEN|DISABLED|NOT_FOUND|CONFLICT|INVALID_INPUT)/)?.[1];if(code){const status={AUTH_REQUIRED:401,FORBIDDEN:403,DISABLED:403,NOT_FOUND:404,CONFLICT:409,INVALID_INPUT:422}[code];fail(status,'CONTROL_'+code,code==='CONFLICT'?'تغيّرت الحالة. أعد تحميل البيانات.':'تعذّر تنفيذ الإجراء بهذه البيانات أو الصلاحيات.');}if(['22P02','22007','23502','23514'].includes(error.code))fail(422,'INVALID_INPUT','تحقق من الحقول المطلوبة.');throw error;}},
   async published(slug){
    const row=await one("SELECT i.id,i.slug,i.templateId,i.pinHash,i.data,i.settings FROM invitations i JOIN templates t ON t.id=i.templateId JOIN categories c ON c.id=t.category WHERE slug=? AND status='published' AND t.published=1 AND c.published=1",slug);
    return row||await one('SELECT * FROM waraq_private.guest_metadata(?)',slug);
