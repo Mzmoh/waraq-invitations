@@ -1,0 +1,42 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+import {trialDatabase,memoryStorage} from './helpers.mjs';import {createTrialHandler} from '../../server/trial/handler.mjs';
+test('PostgreSQL Control Center: real migrations, lease authority and restrictive RLS',async t=>{
+ const {pg,pool}=await trialDatabase(),storage=memoryStorage();
+ try{
+  await pg.exec("CREATE ROLE anon; CREATE ROLE authenticated;");
+  await pg.exec(await readFile(new URL('../../supabase/migrations/0007_control_center.sql',import.meta.url),'utf8'));
+  await pg.exec(await readFile(new URL('../../supabase/migrations/0008_builtin_template_versions.sql',import.meta.url),'utf8'));
+  await pg.query('UPDATE waraq_private.control_policy SET enabled=1 WHERE id=1');
+  const handler=createTrialHandler({pool,storage,env:{PUBLIC_ORIGIN:'https://control.test',WARAQ_TRIAL_ONLY:'true',COOKIE_SECURE:'true',WARAQ_CONTROL_CENTER:'true'},htmlLoader:async()=>'<html><head><title>Control</title></head></html>'});
+  const call=async(path,method='GET',data,cookie='')=>{const r=await handler(new Request('https://control.test/api'+path,{method,headers:{cookie,...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined}));const raw=await r.text();return{status:r.status,body:r.headers.get('content-type')?.includes('json')?JSON.parse(raw):raw,cookie:r.headers.getSetCookie().map(x=>x.split(';')[0]).join('; ')};};
+  const signup=async email=>{const r=await call('/auth/register','POST',{email,password:'control-isolated-test-password'});assert.equal(r.status,200,JSON.stringify(r.body));return r;};
+  const owner=await signup('owner@control.test'),admin=await signup('admin@control.test'),other=await signup('other@control.test');await pg.query("UPDATE waraq_private.users SET role='admin' WHERE id=$1",[admin.body.user.id]);
+  const o=(p,m,d)=>call(p,m,d,owner.cookie),a=(p,m,d)=>call(p,m,d,admin.cookie),b=(p,m,d)=>call(p,m,d,other.cookie);let inv,request,guest,asset,lease;
+  await t.test('admin APIs enforce role and creator cannot self-publish',async()=>{
+   assert.equal((await o('/control/admin/overview')).status,403);
+   const tiny='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==';const r=await o('/invitations','POST',{templateId:'royal-navy-wax-seal',data:{title:'SQL snapshot',startAt:'2035-01-01T12:34:56Z',images:[{src:tiny}]},settings:{privacy:'pin',pin:'5842',rsvpEnabled:true,maxGuests:4}});assert.equal(r.status,200,JSON.stringify(r.body));inv=r.body.invitation;asset=inv.data.images[0].src;
+   assert.equal((await o('/invitations/'+inv.id+'/publish','POST',{})).status,403);assert.equal((await call('/public/'+inv.slug)).status,404);assert.equal((await b('/control/invitations/'+inv.id)).status,404);
+  });
+  await t.test('pending snapshot is private and concurrent approval is a single atomic decision',async()=>{
+   const r=await o('/control/requests','POST',{invitationId:inv.id,days:7,note:'طلب اختبار',termsAccepted:true});assert.equal(r.status,200,JSON.stringify(r.body));request=r.body;
+   assert.equal((await b('/control/requests/'+request.id+'/cancel','POST',{version:1})).status,404);
+   const approvals=await Promise.all([a('/control/admin/requests/'+request.id+'/approve','POST',{version:1,reviewed:true}),a('/control/admin/requests/'+request.id+'/approve','POST',{version:1,reviewed:true})]);assert.deepEqual(approvals.map(x=>x.status).sort(),[200,409],JSON.stringify(approvals));
+   const leases=await pg.query('SELECT * FROM waraq_private.invitation_leases');assert.equal(leases.rows.length,1);lease=leases.rows[0];assert.equal(Number(lease.ends_at)-Number(lease.starts_at),7*86400000);
+   assert.equal((await call('/public/'+inv.slug)).status,401);const unlock=await call('/public/'+inv.slug+'/unlock','POST',{pin:'5842'});assert.equal(unlock.status,200,JSON.stringify(unlock.body));guest=unlock.cookie;
+   assert.equal((await call(asset.replace('/api',''),'GET',undefined,guest)).status,200);assert.equal((await call('/public/'+inv.slug+'/rsvp','POST',{name:'SQL guest',attending:true,count:1},guest)).status,200);
+  });
+  await t.test('guest sees approved snapshot, expiry blocks PIN, media and RSVP without cron',async()=>{
+   const r=await o('/invitations/'+inv.id,'PATCH',{expectedUpdatedAt:(await o('/invitations/'+inv.id)).body.invitation.updatedAt,data:{...inv.data,title:'Unapproved draft'}});assert.equal(r.status,200,JSON.stringify(r.body));assert.equal((await call('/public/'+inv.slug,'GET',undefined,guest)).body.invitation.data.title,'SQL snapshot');
+   await pg.query('UPDATE waraq_private.invitation_leases SET starts_at=$1,ends_at=$2 WHERE id=$3',[Date.now()-6000,Date.now()-1,lease.id]);
+   for(const[path,method,data]of [['/public/'+inv.slug,'GET'],['/public/'+inv.slug+'/unlock','POST',{pin:'5842'}],['/public/'+inv.slug+'/rsvp','POST',{name:'late',attending:true}], [asset.replace('/api',''),'GET']])assert.equal((await call(path,method,data,guest)).status,path.startsWith('/public/')?410:404,path);
+   assert.equal((await o('/control/invitations/'+inv.id)).body.state,'expired');
+  });
+  await t.test('RLS itself denies approval and lease tampering even below the HTTP layer',async()=>{
+   await pg.exec('BEGIN; SET LOCAL ROLE waraq_app');
+   try{assert.equal((await pg.query('SELECT * FROM waraq_private.publication_requests')).rows.length,0);await assert.rejects(()=>pg.query("UPDATE waraq_private.invitation_leases SET ends_at=9999999999999"));}finally{await pg.exec('ROLLBACK');}
+   assert.equal((await b('/control/admin/leases/'+lease.id+'/extend','POST',{days:1,version:1,reason:'bypass'})).status,403);
+   const settings=(await a('/control/admin/settings')).body.settings;assert.equal((await a('/control/admin/settings','PATCH',{...settings,instagram:'https://instagram.com/waraq'})).status,200);
+   assert.equal((await a('/control/admin/accounts')).body.items.length,3);assert.ok((await a('/control/admin/audit')).body.items.length>=2);
+  });
+ }finally{await pg.close();}
+});

@@ -44,10 +44,10 @@ export function createTrialHandler({pool,storage,env=process.env,mail,htmlLoader
    if(path==='/robots.txt'){headers.set('Content-Type','text/plain');output='User-agent: *\nDisallow: /\n';}
    else if(path==='/sitemap.xml'){headers.set('Content-Type','application/xml');output='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>';}
    else if(path.startsWith('/api/')||/^\/i\/[\w-]+$/.test(path)){
-    client=await pool.connect();const db=postgresDatabase(client,req,{storage});const auth=await createAuth(db,{secure:true});const api=portableAPI(db,auth,mail);
+    client=await pool.connect();const db=postgresDatabase(client,req,{storage,controlRequired:env.WARAQ_CONTROL_CENTER==='true'});const auth=await createAuth(db,{secure:true});const api=portableAPI(db,auth,mail);
     if(path.startsWith('/api/')){const result=await api.route(req,res,path.replace(/\/$/,''),body);if(!ended){headers.set('Content-Type','application/json; charset=utf-8');output=JSON.stringify(result);}}
     else{
-     const row=await db.published(path.slice(3));if(!row)status=404;
+     const row=await api.published(path.slice(3));if(!row)status=404;
      const data=row&&JSON.parse(row.settings).privacy==='public'?JSON.parse(row.data):{};
      const title=data.title||'WARAQ Invitation';let html=await htmlLoader();
      html=html.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+escape(title)+'</title>').replace('</head>','<meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(data.message?.slice(0,160)||'Private event invitation')+'"><meta property="og:url" content="'+escape(origin+path)+'"></head>');

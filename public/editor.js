@@ -28,7 +28,7 @@ const choices = {
   eid:[['دعوة تجمع','Family gathering'],['معايدة','Greeting']],
   hajj:[['استقبال الحجاج','Welcome home'],['تهنئة','Congratulations']]
 };
-export async function renderEditor(root,template,initialId) {
+export async function renderEditor(root,template,initialId,controlConfig) {
   if (!document.querySelector('link[href="/editor.css"]')) document.head.append(node('link',{rel:'stylesheet',href:'/editor.css'}));
   const en = document.documentElement.lang.startsWith('en');
   const t=(ar,english)=>en?english:ar;
@@ -45,6 +45,7 @@ export async function renderEditor(root,template,initialId) {
     if (id && !user) {location.assign('/auth?next='+encodeURIComponent(location.pathname+location.search)); return}
     if (id) {
       record=(await api('/invitations/'+encodeURIComponent(id))).invitation;
+      if(record.templateDefinition)template=record.templateDefinition;
       if(record.templateId!==template.id) {
         location.replace('/create/'+encodeURIComponent(record.templateId)+'?id='+encodeURIComponent(id));return;
       }
@@ -309,7 +310,7 @@ export async function renderEditor(root,template,initialId) {
     fields.append(field('rsvpEnabled','السماح بتأكيد الحضور','Accept guest responses','checkbox',{target:settings,after:draw}));
     if(settings.rsvpEnabled)fields.append(field('maxGuests','الحد الأقصى لكل رد','Maximum guests per response','number',{target:settings,attrs:{min:1,max:30}}));
     fields.append(field('rsvpUrl','رابط تأكيد حضور إضافي (اختياري)','Additional RSVP link (optional)','url'),
-      info(user?t('بعد النشر يصبح رابط الدعوة متاحًا للضيوف.','Publishing makes the invitation link available to guests.'):
+      info(controlConfig?.enabled?t('حفظ الدعوة لا يفعّل رابط الضيوف. أرسل طلب نشر وحدد المدة من صفحة الدعوة.','Saving stays private. Submit a rental request from the invitation page.'):user?t('بعد النشر يصبح رابط الدعوة متاحًا للضيوف.','Publishing makes the invitation link available to guests.'):
       t('تُحفظ المسودة على هذا الجهاز. سجّل الدخول عند النشر للحصول على رابط الضيوف.','This draft stays on your device. Sign in to publish a guest link.')));
   }
   function validate() {
@@ -335,6 +336,7 @@ export async function renderEditor(root,template,initialId) {
       }
       await save();
       if(publish){
+        if(controlConfig?.enabled){blocked=true;location.assign('/dashboard/invitations/'+encodeURIComponent(id));return;}
         const result=await api('/invitations/'+encodeURIComponent(id)+'/publish','POST',{});
         blocked=true;
         location.assign('/dashboard/invitations/'+encodeURIComponent(result.invitation.id));
@@ -366,7 +368,7 @@ export async function renderEditor(root,template,initialId) {
     }
     if(!isPublished)actions.append(button(t('حفظ المسودة','Save draft'),()=>submit(false)));
     if(step<3)actions.append(button(t('التالي','Continue'),()=>{step++;draw();formTitle.scrollIntoView({block:'nearest'})},'ed-primary'));
-    else actions.append(button(isPublished?t('نشر التغييرات','Publish changes'):t('نشر الدعوة','Publish invitation'),()=>submit(true),'ed-primary'));
+    else actions.append(button(controlConfig?.enabled?t('حفظ ومعاينة خاصة','Save and preview privately'):isPublished?t('نشر التغييرات','Publish changes'):t('نشر الدعوة','Publish invitation'),()=>submit(true),'ed-primary'));
   }
   const leave=()=>{
     clearTimeout(previewTimer);clearTimeout(saveTimer);cleanup();

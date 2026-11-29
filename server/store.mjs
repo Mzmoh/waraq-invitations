@@ -25,10 +25,15 @@ export function openStore(file,templates) {
   db.exec(readFileSync(new URL('./migrations/002.sql',import.meta.url),'utf8'))
   db.exec(readFileSync(new URL('./migrations/003.sql',import.meta.url),'utf8'))
   db.exec(readFileSync(new URL('./migrations/004.sql',import.meta.url),'utf8'))
+  db.exec(readFileSync(new URL('./migrations/005_control_center.sql',import.meta.url),'utf8'))
   const category = db.prepare('INSERT OR IGNORE INTO categories(id) VALUES (?)')
   const template = db.prepare('INSERT INTO templates(id,category) VALUES (?,?) ON CONFLICT(id) DO UPDATE SET category=excluded.category')
   transaction(db,()=>{
-    for (const t of templates) { category.run(t.category); template.run(t.id,t.category) }
+    for (const t of templates) {
+      category.run(t.category); template.run(t.id,t.category)
+      db.prepare('INSERT OR IGNORE INTO template_versions VALUES (?,?,?,?,?,NULL)').run(t.id+':1',t.id,1,JSON.stringify({...t,_builtin:true}),Date.now())
+      db.prepare("INSERT OR IGNORE INTO template_catalog VALUES (?,?,'published',0,0)").run(t.id,t.id+':1')
+    }
     db.prepare("INSERT OR IGNORE INTO secrets(name,value) VALUES ('hmac',?)").run(token())
   })
   return db
