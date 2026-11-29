@@ -8,8 +8,8 @@
  color:#fff5f1;font-family:'Noto Kufi Arabic',Tahoma,sans-serif;
  font-size:15px;line-height:1.8;min-width:0;font-variant-numeric:tabular-nums;
 }
-body.control-center-page{background:#171522}
-body.control-center-page .header-cta{background:transparent;color:#fff5f1;border-color:#fff5f140}
+html.control-center-page body{background:#171522}
+html.control-center-page body .header-cta{background:transparent;color:#fff5f1;border-color:#fff5f140}
 .cc *{box-sizing:border-box}
 .cc aside{align-self:start;position:sticky;top:24px;padding:20px 12px;border-inline-end:1px solid var(--cc-border)}
 .cc aside .cc-brand{color:#fff5f1;font-size:17px;font-weight:600;margin:0 12px 4px}

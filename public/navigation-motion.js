@@ -1,4 +1,5 @@
 // Load administration styles early, only on routes that can render its panels.
+if(/^\/(?:admin|dashboard)\/?$/.test(location.pathname))document.documentElement.classList.add('control-center-page');
 if(/^\/(?:admin|dashboard|create)(?:\/|$)/.test(location.pathname)){
  const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='/control-center.css';sheet.setAttribute('blocking','render');document.head.append(sheet);
 }
