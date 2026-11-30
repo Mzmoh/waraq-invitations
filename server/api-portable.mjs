@@ -30,7 +30,7 @@ export function portableAPI(db,auth,mail={},options={}) {
   const lookup=(id,full=true)=>one((full?invitationSQL:'SELECT i.id,i.owner,i.slug,i.updatedAt FROM invitations i')+' WHERE i.id=?',id);
   const published=async slug=>await control.enabled()?control.published(slug):db.published?db.published(slug):one("SELECT i.id,i.slug,i.templateId,i.pinHash,i.data,i.settings FROM invitations i JOIN templates t ON t.id=i.templateId JOIN categories c ON c.id=t.category WHERE slug=? AND status='published' AND t.published=1 AND c.published=1",slug);
   const templateAllowed=id=>one('SELECT t.id FROM templates t JOIN categories c ON c.id=t.category WHERE t.id=? AND t.published=1 AND c.published=1',id);
-  async function owner(req) {return await auth.user(req)||fail(401,'AUTH_REQUIRED','سجل الدخول للمتابعة.')}
+  async function owner(req) {const user=await auth.user(req)||fail(401,'AUTH_REQUIRED','سجل الدخول للمتابعة.');if(user.principal==='staff')fail(403,'FORBIDDEN','حساب الموظف منفصل عن حساب العميل.');return user;}
   function publicAccess(req,row) {
     if(!row)absent();
     if(JSON.parse(row.settings).privacy==='pin' && !auth.hasGrant(req,row))fail(401,'PIN_REQUIRED','أدخل رمز الدعوة.');

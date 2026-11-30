@@ -54,8 +54,9 @@ test('PostgreSQL Control Center: real migrations, lease authority and restrictiv
   const request=(await c('/control/requests','POST',{invitationId:invitation.id,days:7,note:'isolated RBAC',termsAccepted:true})).body.id;
   const result=await administrationScenario(call,{customerCookie:customer.cookie,invitation:invitation.id,request});
   const share=await c('/control/invitations/'+invitation.id+'/share');assert.equal(share.status,200,JSON.stringify(share.body));assert.equal(share.body.url,'https://control.test/i/'+invitation.slug);
+  await pg.query("INSERT INTO notifications(id,recipient,message,created_at) VALUES('rbac-private-notice',$1,'synthetic staff notification',$2)",[result.staffId,Date.now()]);
   const client=await pool.connect();try{await client.query('BEGIN');await client.query('SET LOCAL ROLE waraq_app');const{createHash}=await import('node:crypto');await client.query("SELECT set_config('waraq.session_hash',$1,true)",[createHash('sha256').update(result.staffCookie.split('=')[1]).digest('hex')]);
-   assert.equal((await client.query("SELECT waraq_private.has_permission('requests.approve') AS allowed")).rows[0].allowed,false);
+   assert.equal((await client.query("SELECT waraq_private.has_permission('requests.approve') AS allowed")).rows[0].allowed,false);assert.equal((await client.query("SELECT id FROM waraq_private.notifications WHERE id='rbac-private-notice'")).rows.length,0);
    await assert.rejects(()=>client.query("SELECT waraq_private.control_action('approve',$1,'{\"version\":1,\"reviewed\":true}')",[request]),/CONTROL_FORBIDDEN/);await client.query('ROLLBACK');
    await client.query('BEGIN');await client.query('SET LOCAL ROLE waraq_app');await client.query("SELECT set_config('waraq.session_hash',$1,true)",[createHash('sha256').update(result.staffCookie.split('=')[1]).digest('hex')]);await assert.rejects(()=>client.query("UPDATE waraq_private.staff_permissions SET permission='requests.approve' WHERE user_id=$1",[result.staffId]),/permission denied/);await client.query('ROLLBACK');
   }finally{client.release();}

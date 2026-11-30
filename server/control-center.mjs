@@ -34,6 +34,7 @@ export function controlCenter(db,auth,{publicOrigin}={}){
   const user=await auth.user(req);if(!user)fail(401,'AUTH_REQUIRED','سجل الدخول للمتابعة.');
   const url=new URL(req.url,'http://localhost'),pieces=path.split('/').filter(Boolean).slice(2),admin=pieces[0]==='admin';if(admin&&!isOwner(user)&&user.principal!=='staff')fail(403,'FORBIDDEN','هذه الصفحة للإدارة.');
   const [base,id,action]=admin?pieces.slice(1):pieces,method=req.method;
+  if(!admin&&user.principal==='staff')fail(403,'FORBIDDEN','حساب الموظف يستخدم واجهات الإدارة المصرح بها فقط.');
   if(admin){const permission=method==='GET'?{overview:'reports.read',accounts:'accounts.read',invitations:'invitations.read',requests:'requests.read',leases:'leases.read',templates:'templates.read',notifications:'notifications.read',settings:'pricing.read',audit:'audit.read'}[base]:base==='requests'?{approve:'requests.approve',reject:'requests.reject'}[action]:base==='leases'?{extend:'leases.extend',revoke:'leases.revoke'}[action]:base==='invitations'&&action==='archive'?'invitations.manage':base==='templates'?'templates.publish':base==='template-versions'?'templates.create':base==='settings'?'pricing.update':base==='notifications'&&action==='read'?'notifications.read':null;if(!permission)absent();requirePermission(user,permission);}
   if(admin&&base==='invitations'&&id&&action==='archive'&&method==='POST')return db.controlAction('invitation_manage',id,{},user);
 

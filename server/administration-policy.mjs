@@ -1,7 +1,7 @@
 import {fail} from './validation.mjs';
 export const permissions=Object.freeze(['accounts.read','invitations.read','invitations.manage','requests.read','requests.approve','requests.reject','leases.read','leases.extend','leases.revoke','templates.read','templates.create','templates.publish','pricing.read','pricing.update','notifications.read','audit.read','reports.read']);
 export const presets=Object.freeze({reviewer:['requests.read','requests.approve','requests.reject','invitations.read','leases.read','notifications.read'],designer:['templates.read','templates.create'],support:['accounts.read','invitations.read','requests.read','leases.read','notifications.read'],operations:['accounts.read','invitations.read','requests.read','requests.reject','leases.read','leases.extend','audit.read','reports.read']});
-export const actionPermission=Object.freeze({approve:'requests.approve',reject:'requests.reject',extend:'leases.extend',revoke:'leases.revoke',settings:'pricing.update',template_version:'templates.create',template_update:'templates.publish',invitation_manage:'invitations.manage'});
+export const actionPermission=Object.freeze({read:'notifications.read',approve:'requests.approve',reject:'requests.reject',extend:'leases.extend',revoke:'leases.revoke',settings:'pricing.update',template_version:'templates.create',template_update:'templates.publish',invitation_manage:'invitations.manage'});
 export function isOwner(user){return user?.principal==='owner'||user?.principal==='legacy-owner';}
 export function allowed(user,permission){return isOwner(user)||(user?.principal==='staff'&&user.permissions?.includes(permission));}
 export function requirePermission(user,permission){if(!allowed(user,permission))fail(403,'FORBIDDEN','لا تملك صلاحية هذا الإجراء.');}

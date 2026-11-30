@@ -14,7 +14,7 @@ export async function administrationScenario(call,{customerCookie,invitation,req
  const staffLogin=()=>call('/administration/login','POST',{username:'review.staff',password:staffPassword});let signed=await staffLogin();assert.equal(signed.status,200,JSON.stringify(signed.body));let staffCookie=signed.cookie;
  const staff=(path,method='GET',body)=>call(path,method,body,staffCookie);
  assert.equal((await staff('/me')).body.user.principal,'staff');assert.equal((await staff('/control/admin/requests')).status,200);
- for(const path of ['/administration/staff','/administration/security','/control/admin/accounts','/control/admin/audit','/admin'])assert.equal((await staff(path)).status,403,path);
+ for(const path of ['/administration/staff','/administration/security','/control/admin/accounts','/control/admin/audit','/control/admin/notifications','/control/notifications','/control/overview','/invitations','/admin'])assert.equal((await staff(path)).status,403,path);
  for(const [path,body] of [['/administration/staff/'+staffId+'/update',{version:2,name:'Escalate',permissions:['requests.approve']}],['/administration/security',{username:'hijack.owner',currentPassword:staffPassword,password:staffPassword}],['/control/admin/requests/'+request+'/approve',{version:1,reviewed:true}],['/control/admin/leases/unknown/revoke',{version:1,reason:'test reason'}],['/control/admin/template-versions',{}]])assert.equal((await staff(path,'POST',body)).status,403,path);
  assert.equal((await call('/auth/login','POST',{email:'review-staff@example.test',password:staffPassword})).status,401);
  let row=(await owner('/administration/staff')).body.items.find(i=>i.user_id===staffId);assert.equal(Number(row.version),2);assert.ok(row.last_login);

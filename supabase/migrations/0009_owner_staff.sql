@@ -102,7 +102,7 @@ BEGIN
  DELETE FROM waraq_private.sessions WHERE userid=target;RETURN '{"ok":true}';
 EXCEPTION WHEN unique_violation THEN RAISE EXCEPTION 'CONTROL_CONFLICT';END $$;
 
--- Same reviewed lease state machine as 0007; only entry authorization/locking and staff archive change.
+-- Same lease state machine as 0007; authorization/locking, staff archive and permitted notification recipients change.
 CREATE OR REPLACE FUNCTION waraq_private.control_action(kind text,target text,b jsonb) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE uid text:=waraq_private.current_uid();stamp bigint:=floor(extract(epoch FROM clock_timestamp())*1000);i waraq_private.invitations;r waraq_private.publication_requests;l waraq_private.invitation_leases;v waraq_private.template_versions;c waraq_private.template_catalog;d jsonb;cfg jsonb;price jsonb;snap jsonb;rid text;vid text;revision integer;days integer;why text;state text;ending bigint;admin_id text;affected integer;
 BEGIN
@@ -112,6 +112,7 @@ BEGIN
  IF jsonb_typeof(b)<>'object' THEN RAISE EXCEPTION 'CONTROL_INVALID_INPUT';END IF;
  IF kind NOT IN('request','cancel','archive','read') AND NOT waraq_private.has_permission(CASE kind WHEN 'approve' THEN 'requests.approve' WHEN 'reject' THEN 'requests.reject' WHEN 'extend' THEN 'leases.extend' WHEN 'revoke' THEN 'leases.revoke' WHEN 'settings' THEN 'pricing.update' WHEN 'template_version' THEN 'templates.create' WHEN 'template_update' THEN 'templates.publish' WHEN 'invitation_manage' THEN 'invitations.manage' ELSE '__deny__' END) THEN RAISE EXCEPTION 'CONTROL_FORBIDDEN';END IF;
  UPDATE waraq_private.admin_identities SET last_activity=stamp WHERE user_id=uid;
+ IF kind='read' AND EXISTS(SELECT 1 FROM waraq_private.admin_identities identity_row WHERE identity_row.user_id=uid AND identity_row.kind='staff') AND NOT waraq_private.has_permission('notifications.read') THEN RAISE EXCEPTION 'CONTROL_FORBIDDEN';END IF;
  IF kind IN('approve','reject','cancel','extend','revoke','template_update') AND (jsonb_typeof(b->'version') IS DISTINCT FROM 'number' OR coalesce(b->>'version','')!~'^[1-9][0-9]{0,6}$') THEN RAISE EXCEPTION 'CONTROL_INVALID_INPUT';END IF;
  IF kind='request' THEN
   SELECT * INTO i FROM waraq_private.invitations WHERE id=target AND owner=uid FOR UPDATE;IF NOT FOUND THEN RAISE EXCEPTION 'CONTROL_NOT_FOUND';END IF;
@@ -242,3 +243,5 @@ CREATE FUNCTION waraq_private.administrative_kinds() RETURNS jsonb LANGUAGE plpg
 END $$;
 REVOKE ALL ON FUNCTION waraq_private.administrative_kinds() FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION waraq_private.administrative_kinds() TO waraq_app;
+CREATE POLICY staff_notification_scope ON waraq_private.notifications AS RESTRICTIVE FOR SELECT TO waraq_app
+USING(NOT EXISTS(SELECT 1 FROM waraq_private.admin_identities identity_row WHERE identity_row.user_id=waraq_private.current_uid() AND identity_row.kind='staff') OR waraq_private.has_permission('notifications.read'));

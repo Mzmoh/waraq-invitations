@@ -10,7 +10,7 @@ export function localControl(db){
   controlEnabled:()=>!!one('SELECT enabled FROM control_policy WHERE id=1')?.enabled,
   controlAction:(action,target,b,user)=>transaction(db,()=>{
    const stamp=Date.now(),actor=one('SELECT id,role FROM users WHERE id=?',user.id);if(!actor)fail(401,'AUTH_REQUIRED','سجل الدخول.');
-   if(!['request','cancel','archive','read'].includes(action))localAdministration(db).requireAdministrativeAction(user.id,user._sessionHash,action);
+   if(!['request','cancel','archive','read'].includes(action)||(action==='read'&&localAdministration(db).administrativeActor(user._sessionHash)?.principal==='staff'))localAdministration(db).requireAdministrativeAction(user.id,user._sessionHash,action);
    if(!one('SELECT enabled FROM control_policy WHERE id=1').enabled)fail(403,'CONTROL_DISABLED','إدارة الإيجار غير مفعلة.');
    const audit=(kind,object,reason='',details={})=>run('INSERT INTO admin_audit_events VALUES(?,?,?,?,?,?,?)',randomUUID(),user.id,kind,object,reason,JSON.stringify(details),stamp);
    const notify=(owner,request,message)=>run('INSERT INTO notifications VALUES(?,?,?,?,?,NULL)',randomUUID(),owner,request,message,stamp);
