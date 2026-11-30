@@ -1,0 +1,760 @@
+{
+  "baseline": "4e04f46793af4e776271fefae62d5f4c578510e7",
+  "implementation": "b9c50214c83f42d608c6d917004547c68ecddce9",
+  "cohorts": {
+    "public": {
+      "revision": "112a2bda9335808dd42c6fca54fe22e25223a9da",
+      "source": "owner-after initial full cohort; public routes and their loaded assets unchanged by final staff-only fixes"
+    },
+    "private": {
+      "revision": "b9c50214c83f42d608c6d917004547c68ecddce9",
+      "source": "owner-after-final-admin; all 24 private-route cases remeasured after final navigation/authorization fixes"
+    }
+  },
+  "chrome": "158.0.8127.37",
+  "node": "v26.13.0",
+  "network": "Slow 4G: 150ms, 1.6Mbps down/.75Mbps up",
+  "cpu": 4,
+  "pages": [
+    {
+      "route": "/admin",
+      "width": 1440,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1384,
+          "min": 1380,
+          "max": 1420,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.0013409884731465406,
+          "min": 0.0013409884731465406,
+          "max": 0.0013409884731465406,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1448,
+          "min": 1436,
+          "max": 1592,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.0013409884731465406,
+          "min": 0.0013409884731465406,
+          "max": 0.0013409884731465406,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/admin",
+      "width": 1440,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 992,
+          "min": 992,
+          "max": 996,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1008,
+          "min": 1004,
+          "max": 1012,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/admin",
+      "width": 390,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1528,
+          "min": 1524,
+          "max": 1564,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.0014875830959164293,
+          "min": 0.0014875830959164293,
+          "max": 0.0014875830959164293,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1596,
+          "min": 1556,
+          "max": 1612,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.0014875830959164293,
+          "min": 0.0014875830959164293,
+          "max": 0.0014875830959164293,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/admin",
+      "width": 390,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 1144,
+          "min": 1140,
+          "max": 1148,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1168,
+          "min": 1152,
+          "max": 1172,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/dashboard",
+      "width": 1440,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1364,
+          "min": 1360,
+          "max": 1372,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.00144566276979381,
+          "min": 0.00144566276979381,
+          "max": 0.00144566276979381,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1404,
+          "min": 1400,
+          "max": 1424,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.00144566276979381,
+          "min": 0.00144566276979381,
+          "max": 0.00144566276979381,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/dashboard",
+      "width": 1440,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 992,
+          "min": 988,
+          "max": 992,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1012,
+          "min": 1008,
+          "max": 1032,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/dashboard",
+      "width": 390,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1560,
+          "min": 1520,
+          "max": 1584,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.0014821035137701805,
+          "min": 0.0014821035137701805,
+          "max": 0.0014821035137701805,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1588,
+          "min": 1564,
+          "max": 1664,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.0014821035137701805,
+          "min": 0.0014821035137701805,
+          "max": 0.0014821035137701805,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/dashboard",
+      "width": 390,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 1160,
+          "min": 1144,
+          "max": 1164,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1164,
+          "min": 1148,
+          "max": 1164,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1140,
+          "min": 1136,
+          "max": 1424,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.007230350639856074,
+          "min": 0.007230350639856074,
+          "max": 0.007230350639856074,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1116,
+          "min": 1112,
+          "max": 1372,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.007230350639856074,
+          "min": 0.007230350639856074,
+          "max": 0.007230350639856074,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 780,
+          "min": 772,
+          "max": 792,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.00001752829218106996,
+          "min": 0.00001752829218106996,
+          "max": 0.00001752829218106996,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 776,
+          "min": 772,
+          "max": 784,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.00001752829218106996,
+          "min": 0.00001752829218106996,
+          "max": 0.00001752829218106996,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1100,
+          "min": 1096,
+          "max": 1116,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.03032075978355492,
+          "min": 0.03032075978355492,
+          "max": 0.03032075978355492,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1104,
+          "min": 1096,
+          "max": 1116,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.03032075978355492,
+          "min": 0.03032075978355492,
+          "max": 0.03032075978355492,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 788,
+          "min": 776,
+          "max": 800,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.000012806267806267807,
+          "min": 0.000012806267806267807,
+          "max": 0.000012806267806267807,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 772,
+          "min": 772,
+          "max": 780,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.000012806267806267807,
+          "min": 0.000012806267806267807,
+          "max": 0.000012806267806267807,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/occasions",
+      "width": 1440,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1100,
+          "min": 1092,
+          "max": 1208,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.0038408407496490268,
+          "min": 0.0038408407496490268,
+          "max": 0.0038408407496490268,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1104,
+          "min": 1092,
+          "max": 1196,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.0038408407496490268,
+          "min": 0.0038408407496490268,
+          "max": 0.0038408407496490268,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/occasions",
+      "width": 1440,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 916,
+          "min": 908,
+          "max": 920,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.00001752829218106996,
+          "min": 0.00001752829218106996,
+          "max": 0.00001752829218106996,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 928,
+          "min": 904,
+          "max": 928,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.00001752829218106996,
+          "min": 0.00001752829218106996,
+          "max": 0.00001752829218106996,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/occasions",
+      "width": 390,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 1328,
+          "min": 1280,
+          "max": 1328,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.0024901238524849636,
+          "min": 0.0024901238524849636,
+          "max": 0.0024901238524849636,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 1296,
+          "min": 1260,
+          "max": 1296,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.0024901238524849636,
+          "min": 0.0024901238524849636,
+          "max": 0.0024901238524849636,
+          "n": 3
+        }
+      }
+    },
+    {
+      "route": "/occasions",
+      "width": 390,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 948,
+          "min": 932,
+          "max": 952,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.000012806267806267807,
+          "min": 0.000012806267806267807,
+          "max": 0.000012806267806267807,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 936,
+          "min": 932,
+          "max": 940,
+          "n": 3
+        },
+        "cls": {
+          "median": 0.000012806267806267807,
+          "min": 0.000012806267806267807,
+          "max": 0.000012806267806267807,
+          "n": 3
+        }
+      }
+    }
+  ],
+  "lighthouse": [
+    {
+      "width": 1440,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 4328.91,
+          "min": 4313.96,
+          "max": 4333.893,
+          "n": 3
+        },
+        "tbt": {
+          "median": 6.509999999523188,
+          "min": 0,
+          "max": 6.798999999999978,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 4341.204,
+          "min": 4324.575,
+          "max": 4366.802,
+          "n": 3
+        },
+        "tbt": {
+          "median": 6.552000000000135,
+          "min": 1.0050000000001091,
+          "max": 16.33699999999999,
+          "n": 3
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 3516.406,
+          "min": 3514.378,
+          "max": 3525.124,
+          "n": 3
+        },
+        "tbt": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 3529.881,
+          "min": 3524.707,
+          "max": 3559.242,
+          "n": 3
+        },
+        "tbt": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      }
+    },
+    {
+      "width": 390,
+      "warm": false,
+      "before": {
+        "lcp": {
+          "median": 4326.54,
+          "min": 4313.639,
+          "max": 4358.362,
+          "n": 3
+        },
+        "tbt": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 4359.588,
+          "min": 4320.003,
+          "max": 4359.601,
+          "n": 3
+        },
+        "tbt": {
+          "median": 0,
+          "min": 0,
+          "max": 5.235000000000127,
+          "n": 3
+        }
+      }
+    },
+    {
+      "width": 390,
+      "warm": true,
+      "before": {
+        "lcp": {
+          "median": 4085.876,
+          "min": 4068.36,
+          "max": 4098.547,
+          "n": 3
+        },
+        "tbt": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      },
+      "after": {
+        "lcp": {
+          "median": 4129.589,
+          "min": 4108.547,
+          "max": 4136.171,
+          "n": 3
+        },
+        "tbt": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        }
+      }
+    }
+  ],
+  "initialGSAPRequests": 0,
+  "lighthouseSettings": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1638.4,
+    "uploadThroughputKbps": 768,
+    "cpuSlowdownMultiplier": 4
+  },
+  "motion": [
+    {
+      "width": 1440,
+      "before": {
+        "raf": {
+          "median": 59.792718575604574,
+          "min": 58.46204949343963,
+          "max": 59.79422768572959,
+          "n": 3
+        },
+        "renders": {
+          "median": 60,
+          "min": 58.7551867219917,
+          "max": 60.05507813796264,
+          "n": 3
+        }
+      },
+      "after": {
+        "raf": {
+          "median": 59.79073243647234,
+          "min": 58.131809726282235,
+          "max": 59.79073243647234,
+          "n": 3
+        },
+        "renders": {
+          "median": 60.029185460330595,
+          "min": 58.5262037775968,
+          "max": 60.02918546033987,
+          "n": 3
+        }
+      }
+    },
+    {
+      "width": 390,
+      "before": {
+        "raf": {
+          "median": 59.792718575604546,
+          "min": 59.790732436472354,
+          "max": 59.792718575604574,
+          "n": 3
+        },
+        "renders": {
+          "median": 60.03117641206672,
+          "min": 60.023213397446526,
+          "max": 60.07501078695131,
+          "n": 3
+        }
+      },
+      "after": {
+        "raf": {
+          "median": 59.79271857560456,
+          "min": 59.79073243647234,
+          "max": 59.79422768572955,
+          "n": 3
+        },
+        "renders": {
+          "median": 60.03914153978466,
+          "min": 59.99600026665448,
+          "max": 60.07501078695131,
+          "n": 3
+        }
+      }
+    }
+  ],
+  "contextLoss": {
+    "actualExtension": true,
+    "fallback": "light",
+    "titleEditable": true,
+    "replayUsable": true,
+    "catalogUsable": true,
+    "errors": []
+  },
+  "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 (0x00002584) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

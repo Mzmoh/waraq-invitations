@@ -1,0 +1,36 @@
+{
+  "steps": [
+    "Delayed GSAP loading does not animate content after it is already visible",
+    "Owner login, show/hide, preset staff invitation, one-use acceptance and restricted mobile navigation",
+    "Authorized staff reviewed the private snapshot and approved one real lease through mobile UI",
+    "Permission change revoked an already active staff session immediately",
+    "Escape restores focus without refetching or replacing the staff list"
+  ],
+  "a11y": [
+    {
+      "label": "owner-login",
+      "violations": []
+    },
+    {
+      "label": "permission-editor",
+      "violations": []
+    },
+    {
+      "label": "staff-mobile",
+      "violations": []
+    },
+    {
+      "label": "owner-security",
+      "violations": []
+    },
+    {
+      "label": "permission-editor-mobile",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "gsapRequests": [
+    "/vendor/gsap/gsap-3.15.1.js",
+    "/vendor/gsap/gsap-3.15.1.js"
+  ]
+}

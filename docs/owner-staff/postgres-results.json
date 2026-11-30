@@ -1,0 +1,30 @@
+{
+  "version": "18.3",
+  "independentConnections": 4,
+  "legacyApprovals": {
+    "statuses": [
+      200,
+      409,
+      409,
+      409
+    ],
+    "leases": 1,
+    "audit": 1,
+    "notifications": 1
+  },
+  "rbac": {
+    "independentPostgres": true,
+    "permissionRevocation": true,
+    "parallelOwnerEdits": [
+      200,
+      409
+    ],
+    "staffApprovals": [
+      200,
+      409,
+      409,
+      409
+    ],
+    "ownerOnly": true
+  }
+}
