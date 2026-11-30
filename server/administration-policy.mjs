@@ -1,0 +1,10 @@
+import {fail} from './validation.mjs';
+export const permissions=Object.freeze(['accounts.read','invitations.read','invitations.manage','requests.read','requests.approve','requests.reject','leases.read','leases.extend','leases.revoke','templates.read','templates.create','templates.publish','pricing.read','pricing.update','notifications.read','audit.read','reports.read']);
+export const presets=Object.freeze({reviewer:['requests.read','requests.approve','requests.reject','invitations.read','leases.read','notifications.read'],designer:['templates.read','templates.create'],support:['accounts.read','invitations.read','requests.read','leases.read','notifications.read'],operations:['accounts.read','invitations.read','requests.read','requests.reject','leases.read','leases.extend','audit.read','reports.read']});
+export const actionPermission=Object.freeze({approve:'requests.approve',reject:'requests.reject',extend:'leases.extend',revoke:'leases.revoke',settings:'pricing.update',template_version:'templates.create',template_update:'templates.publish',invitation_manage:'invitations.manage'});
+export function isOwner(user){return user?.principal==='owner'||user?.principal==='legacy-owner';}
+export function allowed(user,permission){return isOwner(user)||(user?.principal==='staff'&&user.permissions?.includes(permission));}
+export function requirePermission(user,permission){if(!allowed(user,permission))fail(403,'FORBIDDEN','لا تملك صلاحية هذا الإجراء.');}
+export function cleanUsername(value){if(typeof value!=='string'||!/^[a-z][a-z0-9._-]{3,39}$/i.test(value))fail(422,'INVALID_USERNAME','استخدم اسم مستخدم من 4–40 حرفًا لاتينيًا ورقمًا، يبدأ بحرف.');return value.toLowerCase();}
+export function strongPassword(value){if(typeof value!=='string'||value.length<16||value.length>128||new Set(value).size<8)fail(422,'WEAK_PASSWORD','استخدم عبارة مرور قوية من 16–128 حرفًا متنوعة.');return value;}
+export function cleanPermissions(value){if(!Array.isArray(value)||value.some(p=>!permissions.includes(p))||new Set(value).size!==value.length)fail(422,'INVALID_PERMISSIONS','راجع الصلاحيات المختارة.');return [...value].sort();}

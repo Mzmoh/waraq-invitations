@@ -45,10 +45,8 @@ try {
   await page.getByRole('button',{name:'Publish invitation'}).click();
   await page.getByText('PIN protected').waitFor();
   await page.getByRole('button',{name:'Show QR code'}).click();
-  assert.equal(await page.locator('.db-qr svg path').count(),1);
-  const download=page.waitForEvent('download');
-  await page.getByRole('button',{name:'Download share card'}).click();
-  assert.equal((await download).suggestedFilename(),'invitation-card.png');
+  await page.getByText(/HTTPS/).waitFor();assert.equal(await page.locator('.db-qr svg path').count(),0);
+  await page.getByRole('button',{name:'Download share card'}).click();await page.getByText(/HTTPS/).waitFor(); // Actual HTTPS PNG/SVG export and scanning are covered for all 80 templates by branded-qr-browser.mjs.
 
   const guest=await browser.newContext({baseURL});
   assert.equal((await guest.request.get(publicPath)).status(),401);
@@ -84,7 +82,7 @@ try {
   await wedding.getByRole('button',{name:'Hide',exact:true}).waitFor();
   assert.equal((await guest.request.get(publicPath)).status(),200);
   assert.deepEqual(errors,[]);
-  console.log('PASS dashboard integration: signup and redirect, empty and filtered lists, publish, PIN, RSVP counts, QR, PNG, five widths, archive/re-publish, admin denial and visibility.');
+  console.log('PASS dashboard integration: signup and redirect, empty and filtered lists, publish, PIN, RSVP counts, local QR export blocked, five widths, archive/re-publish, admin denial and visibility.');
 } finally {
   if(browser) await browser.close();
   await new Promise(resolve=>server.close(resolve));

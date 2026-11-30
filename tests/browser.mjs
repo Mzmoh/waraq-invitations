@@ -148,7 +148,7 @@ try{
       await p.waitForFunction(x=>document.querySelector('[data-counter] span:last-child b').textContent!==x,prev);
       await p.locator('.inv-photos img').scrollIntoViewIfNeeded();
       await p.locator('.inv-photos img').evaluate(img=>img.decode());assert.ok(await p.locator('.inv-photos img').evaluate(img=>img.alt==='QA portrait'&&img.naturalWidth>0));
-      await p.locator('[data-qr]').click();await p.locator('.inv-qr svg,.inv-qr canvas,.inv-qr img').first().waitFor();
+      await p.locator('[data-qr]').click();await p.locator('.inv-qr').getByText(/HTTPS/).waitFor();assert.equal(await p.locator('.inv-qr svg').count(),0); // Local/private origins intentionally cannot become QR guest links.
       let file=p.waitForEvent('download');await p.locator('[data-calendar]').click();
       const download=await file;assert.match(download.suggestedFilename(),/\.ics$/);const bytes=await readFile(await download.path(),'utf8');assert.match(bytes,/DTSTART:20351021T153437Z/);
       assert.match(await p.locator('a[href*="google.com/maps"]').getAttribute('href'),/^https:/);

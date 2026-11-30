@@ -26,6 +26,7 @@ export function openStore(file,templates) {
   db.exec(readFileSync(new URL('./migrations/003.sql',import.meta.url),'utf8'))
   db.exec(readFileSync(new URL('./migrations/004.sql',import.meta.url),'utf8'))
   db.exec(readFileSync(new URL('./migrations/005_control_center.sql',import.meta.url),'utf8'))
+  db.exec(readFileSync(new URL('./migrations/006_administration.sql',import.meta.url),'utf8'))
   const category = db.prepare('INSERT OR IGNORE INTO categories(id) VALUES (?)')
   const template = db.prepare('INSERT INTO templates(id,category) VALUES (?,?) ON CONFLICT(id) DO UPDATE SET category=excluded.category')
   transaction(db,()=>{

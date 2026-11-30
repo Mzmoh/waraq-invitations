@@ -1,3 +1,4 @@
+import {administrationScenario,ownerFixture} from '../helpers/administration-scenario.mjs';import {hashPassword} from '../../server/auth.mjs';
 import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {trialDatabase,memoryStorage} from './helpers.mjs';import {createTrialHandler} from '../../server/trial/handler.mjs';
 test('PostgreSQL Control Center: real migrations, lease authority and restrictive RLS',async t=>{
@@ -44,5 +45,21 @@ test('PostgreSQL Control Center: real migrations, lease authority and restrictiv
    assert.equal((await a('/control/admin/audit?q=missing-filter-result')).body.total,0);assert.equal((await a('/control/admin/audit?q=settings_updated')).body.total,1);assert.equal((await a('/control/admin/notifications?q=missing-filter-result')).body.total,0);assert.equal((await a('/control/admin/notifications?q='+encodeURIComponent('طلب'))).body.total,1);
    if(process.env.WARAQ_TEST_POSTGRES){const plans=[];for(const[label,sql,args]of [['accounts',"SELECT u.id,u.email,u.role,(SELECT count(*) FROM invitations i WHERE i.owner=u.id) AS invitation_count FROM users u WHERE u.email LIKE $1 ORDER BY u.email ASC LIMIT 20 OFFSET 0",['%control.test%']],['lease_metadata',"SELECT id,status,starts_at,ends_at,version FROM invitation_leases WHERE invitation=$1 AND status IN ('active','revoked') ORDER BY created_at DESC,id DESC LIMIT 1",[inv.id]]])plans.push({label,sql,plan:(await pg.query('EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) '+sql,args)).rows[0]['QUERY PLAN']});await mkdir('test-results/unslop',{recursive:true});await writeFile('test-results/unslop/postgres-plans.json',JSON.stringify({role:'local test administrator; structural plans, not an RLS latency benchmark',fixture:{users:3,invitations:1},plans},null,2));}
   });
+ await t.test('owner/staff migration enforces immediate RBAC and revocation with the same real backend',async()=>{
+  await pg.exec(await readFile(new URL('../../supabase/migrations/0009_owner_staff.sql',import.meta.url),'utf8'));
+  const uid='owner-rbac-isolated';await pg.query("INSERT INTO users(id,email,password,role) VALUES($1,$2,$3,'admin')",[uid,ownerFixture.email,await hashPassword(ownerFixture.password)]);
+  await pg.query("INSERT INTO admin_identities(user_id,username,kind,name,status,created_at) VALUES($1,$2,'owner','مالك اختبار','active',$3)",[uid,ownerFixture.username,Date.now()]);
+  const customer=await signup('rbac-customer@control.test'),c=(p,m,d)=>call(p,m,d,customer.cookie);
+  const invitation=(await c('/invitations','POST',{templateId:'royal-navy-wax-seal',data:{title:'PostgreSQL RBAC',startAt:'2035-01-01T12:00:00Z'}})).body.invitation;
+  const request=(await c('/control/requests','POST',{invitationId:invitation.id,days:7,note:'isolated RBAC',termsAccepted:true})).body.id;
+  const result=await administrationScenario(call,{customerCookie:customer.cookie,invitation:invitation.id,request});
+  const share=await c('/control/invitations/'+invitation.id+'/share');assert.equal(share.status,200,JSON.stringify(share.body));assert.equal(share.body.url,'https://control.test/i/'+invitation.slug);
+  const client=await pool.connect();try{await client.query('BEGIN');await client.query('SET LOCAL ROLE waraq_app');const{createHash}=await import('node:crypto');await client.query("SELECT set_config('waraq.session_hash',$1,true)",[createHash('sha256').update(result.staffCookie.split('=')[1]).digest('hex')]);
+   assert.equal((await client.query("SELECT waraq_private.has_permission('requests.approve') AS allowed")).rows[0].allowed,false);
+   await assert.rejects(()=>client.query("SELECT waraq_private.control_action('approve',$1,'{\"version\":1,\"reviewed\":true}')",[request]),/CONTROL_FORBIDDEN/);await client.query('ROLLBACK');
+   await client.query('BEGIN');await client.query('SET LOCAL ROLE waraq_app');await client.query("SELECT set_config('waraq.session_hash',$1,true)",[createHash('sha256').update(result.staffCookie.split('=')[1]).digest('hex')]);await assert.rejects(()=>client.query("UPDATE waraq_private.staff_permissions SET permission='requests.approve' WHERE user_id=$1",[result.staffId]),/permission denied/);await client.query('ROLLBACK');
+  }finally{client.release();}
+  console.log('WARAQ_RBAC_PROOF '+JSON.stringify({independentPostgres:!!process.env.WARAQ_TEST_POSTGRES,permissionRevocation:true,parallelOwnerEdits:[200,409],ownerOnly:true}));
+ });
  }finally{await pg.close();}
 });

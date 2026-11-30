@@ -1,3 +1,5 @@
+import {canonicalInvitationURL} from '../public/qr-url.js';
+import {allowed,isOwner,requirePermission} from './administration-policy.mjs';
 import {templates as builtinTemplates} from '../public/templates/index.js';
 import {fail,str,integer,validateData} from './validation.mjs';
 const absent=()=>fail(404,'NOT_FOUND','المحتوى غير متوفر.');
@@ -10,9 +12,9 @@ export function rentalSettings(body){
  if(typeof body.currency!=='string'||!Intl.supportedValuesOf('currency').includes(body.currency))fail(422,'INVALID_INPUT','اختر رمز عملة معتمدًا.');
  return{packages,currency:body.currency,terms:str(body.terms,2000,10),instagram:social(body.instagram,['instagram.com','www.instagram.com']),tiktok:social(body.tiktok,['tiktok.com','www.tiktok.com']),whatsapp:social(body.whatsapp,['wa.me','api.whatsapp.com'])};
 }
-export function controlCenter(db,auth){
+export function controlCenter(db,auth,{publicOrigin}={}){
  const {one,all}=db,enabled=async()=>!!await db.controlEnabled?.();
- const config=async()=>({...JSON.parse((await one("SELECT value FROM platform_settings WHERE key='rental'"))?.value||'{}'),enabled:await enabled()});
+ const config=async()=>({...JSON.parse((await one("SELECT value FROM platform_settings WHERE key='rental'"))?.value||'{}'),enabled:await enabled(),shareOrigin:(()=>{try{return new URL(canonicalInvitationURL(new URL("/i/origin-check",publicOrigin).href)).origin;}catch{return null;}})()});
  const leaseState=(i,l)=>i.status==='archived'?'cancelled':!l?'private':l.status==='revoked'?'revoked':Number(l.ends_at)<=Date.now()?'expired':Number(l.starts_at)>Date.now()?'approved':'active';
  const state=async i=>{const l=await one("SELECT id,status,starts_at,ends_at,version FROM invitation_leases WHERE invitation=? AND status IN ('active','revoked') ORDER BY created_at DESC,id DESC LIMIT 1",i.id);return{state:leaseState(i,l),lease:l?{id:l.id,starts_at:Number(l.starts_at),ends_at:Number(l.ends_at),status:l.status,version:l.version}:null};};
  async function published(slug){
@@ -30,24 +32,35 @@ export function controlCenter(db,auth){
   if(path==='/api/control/config'&&req.method==='GET')return await enabled()?config():{enabled:false};
   if(!await enabled())absent();
   const user=await auth.user(req);if(!user)fail(401,'AUTH_REQUIRED','سجل الدخول للمتابعة.');
-  const url=new URL(req.url,'http://localhost'),pieces=path.split('/').filter(Boolean).slice(2),admin=pieces[0]==='admin';if(admin&&user.role!=='admin')fail(403,'FORBIDDEN','هذه الصفحة لمسؤول المنصة.');
+  const url=new URL(req.url,'http://localhost'),pieces=path.split('/').filter(Boolean).slice(2),admin=pieces[0]==='admin';if(admin&&!isOwner(user)&&user.principal!=='staff')fail(403,'FORBIDDEN','هذه الصفحة للإدارة.');
   const [base,id,action]=admin?pieces.slice(1):pieces,method=req.method;
+  if(admin){const permission=method==='GET'?{overview:'reports.read',accounts:'accounts.read',invitations:'invitations.read',requests:'requests.read',leases:'leases.read',templates:'templates.read',notifications:'notifications.read',settings:'pricing.read',audit:'audit.read'}[base]:base==='requests'?{approve:'requests.approve',reject:'requests.reject'}[action]:base==='leases'?{extend:'leases.extend',revoke:'leases.revoke'}[action]:base==='invitations'&&action==='archive'?'invitations.manage':base==='templates'?'templates.publish':base==='template-versions'?'templates.create':base==='settings'?'pricing.update':base==='notifications'&&action==='read'?'notifications.read':null;if(!permission)absent();requirePermission(user,permission);}
+  if(admin&&base==='invitations'&&id&&action==='archive'&&method==='POST')return db.controlAction('invitation_manage',id,{},user);
+
   const page=integer(Number(url.searchParams.get('page')||1),1,100000),limit=20,offset=(page-1)*limit,q=str(url.searchParams.get('q')||'',100),sort=url.searchParams.get('sort')||'newest';if(!['newest','oldest','name'].includes(sort))fail(422,'INVALID_INPUT','الترتيب غير صالح.');
   const own=admin?'1=1':'i.owner=?',ownArgs=admin?[]:[user.id],requestOwn=admin?'1=1':'r.owner=?',order=sort==='oldest'?'ASC':'DESC';
   const statusFilter=url.searchParams.get('status')||'all';if(base==='requests'&&!['all','pending','approved','rejected','cancelled'].includes(statusFilter))fail(422,'INVALID_INPUT','حالة الطلب غير صالحة.');
   const paging=(items,total)=>({items,total:Number(total),page,hasMore:offset+items.length<Number(total)});
+  if(admin&&base==='leases'&&method==='GET'){const where=' WHERE l.snapshot LIKE ?',args=['%'+q+'%'];const rows=await all("SELECT l.id AS lease_id,l.invitation,l.status,l.starts_at,l.ends_at,l.version AS lease_version,json_extract(l.snapshot,'$.data.title') AS title FROM invitation_leases l"+where+' ORDER BY '+(sort==='name'?"json_extract(l.snapshot,'$.data.title') ASC,l.id ASC":'l.created_at '+order+',l.id '+order)+' LIMIT ? OFFSET ?',...args,limit,offset);return paging(rows,(await one('SELECT count(*) AS n FROM invitation_leases l'+where,...args)).n);}
   if(base==='overview'&&method==='GET'){
+   if(admin&&db.administrativeOverview){const overview=await db.administrativeOverview();if(overview)return overview;}
    const inviteCount=Number((await one('SELECT count(*) AS n FROM invitations i WHERE '+own,...ownArgs)).n),counts={accounts:admin?Number((await one('SELECT count(*) AS n FROM users')).n):undefined,active:0,expired:0,pending:Number((await one("SELECT count(*) AS n FROM publication_requests r WHERE "+requestOwn+" AND status='pending'",...ownArgs)).n)};
    // Fixed-size aggregate queries; no invitation data or media is loaded for statistics.
    const grouped=await all("SELECT CASE WHEN l.ends_at>? THEN 'active' ELSE 'expired' END AS state,count(*) AS n FROM invitation_leases l JOIN invitations i ON i.id=l.invitation WHERE "+own+" AND i.status='published' AND l.status='active' GROUP BY CASE WHEN l.ends_at>? THEN 'active' ELSE 'expired' END",Date.now(),...ownArgs,Date.now());for(const g of grouped)counts[g.state]=Number(g.n);
    counts.invitations=inviteCount;
    const cutoff=Date.now()-7*86400000,requests=await all('SELECT r.created_at-(r.created_at%86400000) AS day_start,count(*) AS n FROM publication_requests r WHERE '+requestOwn+' AND r.created_at>=? GROUP BY r.created_at-(r.created_at%86400000)',...ownArgs,cutoff),series=Array.from({length:7},(_,n)=>{const start=new Date();start.setUTCHours(0,0,0,0);start.setUTCDate(start.getUTCDate()-6+n);const lo=start.getTime();return{day:start.toISOString().slice(5,10),count:Number(requests.find(r=>Number(r.day_start)===lo)?.n||0)};});
-   const recent=await all("SELECT r.id,r.invitation,r.status,r.days,json_extract(r.snapshot,'$.data.title') AS title FROM publication_requests r WHERE "+requestOwn+' ORDER BY r.created_at DESC,r.id DESC LIMIT 5',...ownArgs);return{counts,series,recent};
+   const recent=await all("SELECT r.id,r.invitation,r.status,r.days,json_extract(r.snapshot,'$.data.title') AS title FROM publication_requests r WHERE "+requestOwn+' ORDER BY r.created_at DESC,r.id DESC LIMIT 5',...ownArgs);return{counts,series,recent:admin&&!allowed(user,'requests.read')?[]:recent};
   }
   if(base==='accounts'&&admin&&method==='GET'){
-   const where=' WHERE u.email LIKE ?',args=['%'+q+'%'];const rows=await all('SELECT u.id,u.email,u.role,(SELECT count(*) FROM invitations i WHERE i.owner=u.id) AS invitation_count FROM users u'+where+' ORDER BY '+('u.email '+(sort==='oldest'?'DESC':'ASC'))+' LIMIT ? OFFSET ?',...args,limit,offset);return paging(rows,(await one('SELECT count(*) AS n FROM users u'+where,...args)).n);
+   const where=' WHERE u.email LIKE ?',args=['%'+q+'%'];const rows=await all('SELECT u.id,u.email,u.role,(SELECT count(*) FROM invitations i WHERE i.owner=u.id) AS invitation_count FROM users u'+where+' ORDER BY '+('u.email '+(sort==='oldest'?'DESC':'ASC'))+' LIMIT ? OFFSET ?',...args,limit,offset);const kinds=await db.administrativeKinds?.()||{};return paging(rows.map(r=>({...r,administrativeKind:kinds[r.id]||null})),(await one('SELECT count(*) AS n FROM users u'+where,...args)).n);
+  }
+  if(base==='invitations'&&id&&action==='share'&&method==='GET'){
+   const origin=(await config()).shareOrigin;if(!origin)fail(409,'PUBLIC_ORIGIN_REQUIRED','بطاقة QR تحتاج رابط HTTPS عامًا مضبوطًا؛ المعاينة المحلية ليست رابط ضيوف.');
+   const row=db.controlShare?await db.controlShare(id):await one("SELECT i.slug,l.snapshot FROM invitations i JOIN invitation_leases l ON l.invitation=i.id WHERE i.id=? AND i.status='published' AND l.status='active' AND l.starts_at<=? AND l.ends_at>? AND (i.owner=? OR ?=1)",id,Date.now(),Date.now(),user.id,admin?1:0);
+   if(!row)absent();const snapshot=typeof row.snapshot==='string'?JSON.parse(row.snapshot):row.snapshot;return{url:canonicalInvitationURL(new URL('/i/'+row.slug,origin).href),data:{title:snapshot.data.title,startAt:snapshot.data.startAt,timeZone:snapshot.data.timeZone,language:snapshot.data.language,privacy:snapshot.settings.privacy},templateDefinition:snapshot.templateDefinition};
   }
   if(base==='invitations'&&method==='GET'){
+
     if(id){const i=await one('SELECT i.* FROM invitations i WHERE i.id=? AND '+own,id,...ownArgs);if(!i)absent();const pin=await one('SELECT v.definition FROM invitation_template_versions p JOIN template_versions v ON v.id=p.version_id WHERE p.invitation=?',id),invitation={id:i.id,slug:i.slug,templateId:i.templateId,data:JSON.parse(i.data),settings:JSON.parse(i.settings),templateDefinition:pin?JSON.parse(pin.definition):undefined};if(admin)return{invitation};return{...await state(i),requests:await all('SELECT id,status,days,reason,version,created_at,decided_at,financial_status,price_amount,price_currency FROM publication_requests WHERE invitation=? ORDER BY created_at DESC,id DESC LIMIT 20',id),invitation};}
    const rows=await all("SELECT i.id,i.status,i.templateId,i.updatedAt,json_extract(i.data,'$.title') AS title,u.email FROM invitations i JOIN users u ON u.id=i.owner WHERE "+own+' AND (i.data LIKE ? OR u.email LIKE ?) ORDER BY '+(sort==='name'?"json_extract(i.data,'$.title') ASC,i.id ASC":'i.updatedAt '+order+',i.id '+order)+' LIMIT ? OFFSET ?',...ownArgs,'%'+q+'%','%'+q+'%',limit,offset),total=(await one('SELECT count(*) AS n FROM invitations i JOIN users u ON u.id=i.owner WHERE '+own+' AND (i.data LIKE ? OR u.email LIKE ?)',...ownArgs,'%'+q+'%','%'+q+'%')).n;
    const leases=rows.length?await all("SELECT id,invitation,status,version,starts_at,ends_at FROM invitation_leases WHERE invitation IN ("+rows.map(()=>'?').join(',')+") AND status IN('active','revoked') ORDER BY created_at DESC,id DESC",...rows.map(r=>r.id)):[],leaseMap=new Map();for(const l of leases)if(!leaseMap.has(l.invitation))leaseMap.set(l.invitation,l);return paging(rows.map(r=>decorate(r,leaseMap.get(r.id))),total);

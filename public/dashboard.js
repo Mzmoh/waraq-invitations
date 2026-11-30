@@ -279,17 +279,18 @@ async function displayDetail(root,page,inv,responses,replyState={},controlConfig
   if(rental)page.append(await (await import('./control-center.js')).rentalPanel(inv,controlConfig));
   if(shareable) {
     const shareOut=message(), q=el('div','db-qr');
-    const {showQR,downloadShareCard}=await import('./invitation-share.js');
-    const qrButton=button(t('إظهار رمز QR','Show QR code'),()=>{
+    let approvedShare;const sharing=async()=>{if(!rental)return {url:inv.shareUrl||'',data:{...inv.data,settings:inv.settings},templateDefinition:inv.templateDefinition||design};approvedShare??=await api('/control/invitations/'+inv.id+'/share');return approvedShare;};
+    const {showQR,downloadShareCard,openShareCard}=await import('./invitation-share.js');
+    const qrButton=button(t('إظهار رمز QR','Show QR code'),async()=>{
       if(q.childElementCount) {q.replaceChildren();qrButton.textContent=t('إظهار رمز QR','Show QR code');qrButton.setAttribute('aria-expanded','false');}
-      else {try{showQR(q,url);qrButton.textContent=t('إخفاء الرمز','Hide code');qrButton.setAttribute('aria-expanded','true');}catch(error){shareOut.textContent=error.message;}}
+      else {try{const share=await sharing();showQR(q,share.url);qrButton.textContent=t('إخفاء الرمز','Hide code');qrButton.setAttribute('aria-expanded','true');}catch(error){shareOut.textContent=error.message;}}
     });
     qrButton.setAttribute('aria-expanded','false');
     const open=link(t('فتح رابط الضيوف','Open guest link'),url); open.target='_blank';open.rel='noopener noreferrer';
     const whatsapp=link(t('مشاركة واتساب','Share on WhatsApp'),'https://wa.me/?text='+encodeURIComponent(title(inv)+'\n'+url));
     whatsapp.target='_blank'; whatsapp.rel='noopener noreferrer';
     const actions=box('db-actions',open,act(t('نسخ الرابط','Copy link'),()=>copyUrl(url,shareOut),shareOut),whatsapp,qrButton,
-      act(t('تحميل بطاقة المشاركة','Download share card'),()=>downloadShareCard({...inv.data,settings:inv.settings},url),shareOut));
+      act(t('تحميل بطاقة المشاركة','Download share card'),async()=>{const s=await sharing();return downloadShareCard(s.data,s.url,s.templateDefinition);},shareOut),act(t('معاينة بطاقة QR','Preview QR card'),async()=>{const s=await sharing();return openShareCard(s.data,s.url,s.templateDefinition);},shareOut));
     page.append(panel(el('h2','',t('مشاركة الدعوة','Share invitation')),actions,shareOut,q));
   }
   const replies=box('db-replies-page');const paintReplies=()=>{replies.replaceChildren(repliesPanel(responses,replyState.summary));if(replyState.pagination?.hasMore)replies.append(act(t('عرض ردود إضافية','Load more replies'),async()=>{const result=await api('/invitations/'+encodeURIComponent(inv.id)+'/responses?cursor='+encodeURIComponent(replyState.pagination.nextCursor));responses.push(...result.responses);replyState=result;paintReplies();},out));};paintReplies();page.append(replies);

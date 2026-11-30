@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+export const ownerFixture={username:'isolated.owner',email:'owner-rbac@example.test',password:'Isolated-Owner!Passphrase-2026'};
+export async function administrationScenario(call,{customerCookie,invitation,request}){
+ const p=ownerFixture;assert.equal((await call('/administration/login','POST',{username:p.username,password:'incorrect-test-password'})).status,401);
+ const login=await call('/administration/login','POST',p);assert.equal(login.status,200,JSON.stringify(login.body));let ownerCookie=login.cookie;
+ const owner=(path,method='GET',body)=>call(path,method,body,ownerCookie);
+ const me=await owner('/me');assert.equal(me.body.user.principal,'owner');assert.equal(me.body.user.username,p.username);assert.ok(!JSON.stringify(me.body).includes('_sessionHash'));
+ assert.equal((await call('/auth/login','POST',{email:p.email,password:p.password})).status,401);
+ assert.equal((await call('/administration/staff','GET',undefined,customerCookie)).status,403);
+ const created=await owner('/administration/staff','POST',{username:'review.staff',email:'review-staff@example.test',name:'موظف اختبار',roleLabel:'مراجع',permissions:['requests.read','invitations.read']});assert.equal(created.status,200,JSON.stringify(created.body));const staffId=created.body.id,invite=created.body.invitation.token,staffPassword='Isolated-Staff!Passphrase-2026';
+ assert.ok(invite.length>=43);assert.equal((await call('/administration/accept','POST',{token:invite,password:'1234'})).status,422);
+ assert.equal((await call('/administration/accept','POST',{token:invite,password:staffPassword})).status,200);
+ assert.ok([400,422].includes((await call('/administration/accept','POST',{token:invite,password:staffPassword})).status));
+ const staffLogin=()=>call('/administration/login','POST',{username:'review.staff',password:staffPassword});let signed=await staffLogin();assert.equal(signed.status,200,JSON.stringify(signed.body));let staffCookie=signed.cookie;
+ const staff=(path,method='GET',body)=>call(path,method,body,staffCookie);
+ assert.equal((await staff('/me')).body.user.principal,'staff');assert.equal((await staff('/control/admin/requests')).status,200);
+ for(const path of ['/administration/staff','/administration/security','/control/admin/accounts','/control/admin/audit','/admin'])assert.equal((await staff(path)).status,403,path);
+ for(const [path,body] of [['/administration/staff/'+staffId+'/update',{version:2,name:'Escalate',permissions:['requests.approve']}],['/administration/security',{username:'hijack.owner',currentPassword:staffPassword,password:staffPassword}],['/control/admin/requests/'+request+'/approve',{version:1,reviewed:true}],['/control/admin/leases/unknown/revoke',{version:1,reason:'test reason'}],['/control/admin/template-versions',{}]])assert.equal((await staff(path,'POST',body)).status,403,path);
+ assert.equal((await call('/auth/login','POST',{email:'review-staff@example.test',password:staffPassword})).status,401);
+ let row=(await owner('/administration/staff')).body.items.find(i=>i.user_id===staffId);assert.equal(Number(row.version),2);assert.ok(row.last_login);
+ const update={version:Number(row.version),name:row.name,roleLabel:'مراجع معتمد',permissions:['requests.read','requests.approve','invitations.read']};
+ const parallel=await Promise.all([owner('/administration/staff/'+staffId+'/update','POST',update),owner('/administration/staff/'+staffId+'/update','POST',update)]);assert.deepEqual(parallel.map(r=>r.status).sort(),[200,409]);
+ assert.equal((await staff('/me')).body.user,null);signed=await staffLogin();assert.equal(signed.status,200);staffCookie=signed.cookie;
+ assert.equal((await staff('/control/admin/requests/'+request+'/approve','POST',{version:1,reviewed:true})).status,200);
+ assert.equal((await staff('/control/admin/requests/'+request+'/reject','POST',{version:1,reason:'denied'})).status,403);
+ row=(await owner('/administration/staff')).body.items.find(i=>i.user_id===staffId);assert.ok(row.last_activity);
+ assert.equal((await owner('/administration/staff/'+staffId+'/status','POST',{version:Number(row.version),status:'suspended'})).status,200);
+ assert.equal((await staff('/control/admin/requests')).status,401);assert.equal((await staffLogin()).status,401);
+ row=(await owner('/administration/staff')).body.items.find(i=>i.user_id===staffId);assert.equal((await owner('/administration/staff/'+staffId+'/status','POST',{version:Number(row.version),status:'active'})).status,200);
+ assert.equal((await staff('/control/admin/requests')).status,401);signed=await staffLogin();assert.equal(signed.status,200);staffCookie=signed.cookie;
+ row=(await owner('/administration/staff')).body.items.find(i=>i.user_id===staffId);assert.equal((await owner('/administration/staff/'+staffId+'/update','POST',{version:Number(row.version),name:row.name,roleLabel:'بلا صلاحيات',permissions:[]})).status,200);
+ assert.equal((await staff('/control/admin/requests')).status,401);signed=await staffLogin();assert.equal(signed.status,200);staffCookie=signed.cookie;assert.equal((await staff('/control/admin/requests')).status,403);
+ const activity=await owner('/administration/staff/'+staffId+'/activity');assert.equal(activity.status,200);assert.ok(activity.body.items.some(a=>a.action==='request_approved'));
+ assert.equal((await owner('/administration/security','POST',{username:'owner.changed',currentPassword:'wrong-current-password',password:'Isolated-New!Owner-Passphrase'})).status,401);
+ assert.equal((await owner('/administration/security','POST',{username:'owner.changed',currentPassword:p.password,password:'Isolated-New!Owner-Passphrase'})).status,200);
+ assert.equal((await owner('/me')).body.user,null);const final=await call('/administration/login','POST',{username:'owner.changed',password:'Isolated-New!Owner-Passphrase'});assert.equal(final.status,200,JSON.stringify(final.body));ownerCookie=final.cookie;
+ return {ownerCookie,staffCookie,staffId,approvedInvitation:invitation};
+}

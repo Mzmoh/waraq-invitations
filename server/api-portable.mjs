@@ -1,3 +1,6 @@
+import {canonicalInvitationURL} from '../public/qr-url.js';
+import {administration} from './administration.mjs';
+import {isOwner,allowed} from './administration-policy.mjs';
 import {pageRequest,pageResult,invitationList,responseList} from './pagination.mjs';
 import {randomUUID,randomBytes} from 'node:crypto';
 import {recoveryHandler} from './account-recovery.mjs';
@@ -16,9 +19,12 @@ function ownerFields(row) {
   invitation.settings.hasPin=Boolean(row.pinHash);
   return {...invitation,id:row.id,status:row.status,updatedAt:row.updatedAt,responseCount:row.responseCount,linkActive:row.status==='published' && Boolean(row.linkActive)};
 }
-export function portableAPI(db,auth,mail={}) {
-  const control=controlCenter(db,auth);
+export function portableAPI(db,auth,mail={},options={}) {
+  const control=controlCenter(db,auth,options),adminAPI=administration(db,auth);
   const recover=recoveryHandler(db,auth,mail);
+  const shareURL=row=>{try{return canonicalInvitationURL(new URL('/i/'+row.slug,options.publicOrigin).href);}catch{return null;}};
+  const ownerInfo=row=>({...ownerFields(row),shareUrl:shareURL(row)});
+  const guestInfo=row=>({...publicFields(row),shareUrl:shareURL(row)});
   const {one,all,run,batch}=db;
   const reads=statements=>db.readMany?db.readMany(statements):Promise.all(statements.map(([sql,...args])=>all(sql,...args)));
   const lookup=(id,full=true)=>one((full?invitationSQL:'SELECT i.id,i.owner,i.slug,i.updatedAt FROM invitations i')+' WHERE i.id=?',id);
@@ -30,6 +36,7 @@ export function portableAPI(db,auth,mail={}) {
     if(JSON.parse(row.settings).privacy==='pin' && !auth.hasGrant(req,row))fail(401,'PIN_REQUIRED','أدخل رمز الدعوة.');
   }
   async function route(req,res,path,body) {
+    if(path.startsWith('/api/administration/'))return adminAPI(req,res,path,body);
     if(path.startsWith('/api/control/'))return control.route(req,res,path,body);
     const controlled=await control.enabled();
     const [,,base,id,action]=path.split('/');
@@ -53,7 +60,7 @@ export function portableAPI(db,auth,mail={}) {
       }
       const account=await one('SELECT id,email,role,password FROM users WHERE email=?',email);
       const valid=await auth.passwordMatches(pass,account?.password||('0'.repeat(32)+'.'+'0'.repeat(128)));
-      if(!valid||!account)fail(401,'BAD_CREDENTIALS','تحقق من البريد وكلمة المرور.');
+      if(!valid||!account||await db.adminEnrolled?.(account.id))fail(401,'BAD_CREDENTIALS','تحقق من البريد وكلمة المرور.');
       await auth.session(req,res,account.id);
       return {user:{id:account.id,email:account.email,role:account.role}};
     }
@@ -79,7 +86,7 @@ export function portableAPI(db,auth,mail={}) {
         const asset=await one('SELECT id,owner,mime,bytes FROM assets WHERE id=?',id);
         if(!asset)absent();
         const viewer=await auth.user(req);
-        if(asset.owner!==viewer?.id && !(controlled&&viewer?.role==='admin')) {
+        if(asset.owner!==viewer?.id && !(controlled&&(allowed(viewer,'invitations.read')||allowed(viewer,'requests.read')))) {
           if(controlled){if(!await control.canAsset(req,id))absent();}
           else {
           const bindings=await all("SELECT i.id,i.slug,i.pinHash,i.settings FROM invitation_assets a JOIN invitations i ON i.id=a.invitation JOIN templates t ON t.id=i.templateId JOIN categories c ON c.id=t.category WHERE a.asset=? AND i.status='published' AND t.published=1 AND c.published=1",id);
@@ -96,13 +103,13 @@ export function portableAPI(db,auth,mail={}) {
         const paging=pageRequest(req);
         const [rows,totals]=await reads([invitationList(user.id,paging),['SELECT status,count(*) AS count FROM invitations WHERE owner=? GROUP BY status',user.id]]);
         const page=pageResult(rows,paging,'updatedAt');
-        return {invitations:page.items.map(ownerFields),pagination:page.pagination,totals:Object.fromEntries(totals.map(r=>[r.status,Number(r.count)]))};
+        return {invitations:page.items.map(ownerInfo),pagination:page.pagination,totals:Object.fromEntries(totals.map(r=>[r.status,Number(r.count)]))};
       }
       const row=id?await lookup(id,!['responses','responses.csv','archive'].includes(action)&&method!=='DELETE'):null;
       if(id && (!row||row.owner!==user.id))absent();
       if(id && !action && method==='GET'){
         if(controlled){const pin=await one('SELECT v.definition FROM invitation_template_versions p JOIN template_versions v ON v.id=p.version_id WHERE p.invitation=?',id);if(pin)row.templateDefinition=JSON.parse(pin.definition);}
-        return {invitation:ownerFields(row)};
+        return {invitation:ownerInfo(row)};
       }
       if(action==='responses.csv' && method==='GET') {
         const rows=await all('SELECT name,attending,count,comment,createdAt FROM responses WHERE invitation=? ORDER BY createdAt DESC',id);
@@ -131,7 +138,7 @@ export function portableAPI(db,auth,mail={}) {
           copyPin=auth.protectPin(copy,body.pin);
         }
         await batch([['INSERT INTO invitations(id,owner,slug,templateId,data,settings,pinHash,updatedAt) VALUES (?,?,?,?,?,?,?,?)',copy,user.id,randomBytes(12).toString('base64url'),row.templateId,JSON.stringify(data),row.settings,copyPin,now()],...(controlled?[['INSERT INTO invitation_template_versions SELECT ?,COALESCE((SELECT version_id FROM invitation_template_versions WHERE invitation=?),(SELECT current_version FROM template_catalog WHERE template_id=?))',copy,row.id,row.templateId]]:[])]);
-        return {invitation:ownerFields(await lookup(copy))};
+        return {invitation:ownerInfo(await lookup(copy))};
       }
       if(action==='responses' && method==='GET'){
         const paging=pageRequest(req,50);const [rows,summary]=await reads([responseList(id,paging),['SELECT count(*) AS total,COALESCE(sum(count),0) AS people,COALESCE(sum(CASE WHEN attending=0 THEN 1 ELSE 0 END),0) AS declined FROM responses WHERE invitation=?',id]]);
@@ -140,7 +147,7 @@ export function portableAPI(db,auth,mail={}) {
       if(['publish','archive'].includes(action) && method==='POST') {
         if(controlled){
           if(action==='publish')fail(403,'RENTAL_APPROVAL_REQUIRED','أرسل طلب نشر؛ تفعيل الرابط يتطلب موافقة الإدارة.');
-          await db.controlAction('archive',id,{},user);return {invitation:ownerFields(await lookup(id))};
+          await db.controlAction('archive',id,{},user);return {invitation:ownerInfo(await lookup(id))};
         }
         if(body.expectedUpdatedAt && body.expectedUpdatedAt!==row.updatedAt)fail(409,'EDIT_CONFLICT','Reload before changing publication status.');
         await limit('status:'+user.id,60,3600);
@@ -150,7 +157,7 @@ export function portableAPI(db,auth,mail={}) {
         }
         const changed=await run('UPDATE invitations SET status=?,updatedAt=? WHERE id=? AND updatedAt=?',action==='publish'?'published':'archived',nextVersion(row),id,row.updatedAt);
         if(!changed.changes)fail(409,'EDIT_CONFLICT','تغيرت الدعوة. أعد تحميلها.');
-        return {invitation:ownerFields(await lookup(id))};
+        return {invitation:ownerInfo(await lookup(id))};
       }
       if((!id && method==='POST') || (id && !action && method==='PATCH')) {
         if(row && typeof body.expectedUpdatedAt!=='string')fail(428,'VERSION_REQUIRED','Reload the invitation before saving.');
@@ -205,7 +212,7 @@ export function portableAPI(db,auth,mail={}) {
           if(newAssets.length)await batch(newAssets.map(asset=>['DELETE FROM assets WHERE id=? AND owner=? AND NOT EXISTS (SELECT 1 FROM invitation_assets a WHERE a.asset=assets.id)',asset,user.id]));
           fail(409,'EDIT_CONFLICT','تغيرت الدعوة. أعد تحميلها.');
         }
-        return {invitation:ownerFields(await lookup(recordId))};
+        return {invitation:ownerInfo(await lookup(recordId))};
       }
     }
     if(base==='public' && id) {
@@ -220,10 +227,10 @@ export function portableAPI(db,auth,mail={}) {
           auth.unlock(res,row);
           if(db.grantPin){db.grantPin(row);row=await published(id);}
         }
-        return {invitation:publicFields(row)};
+        return {invitation:guestInfo(row)};
       }
       publicAccess(req,row);
-      if(!action && method==='GET')return {invitation:publicFields(row)};
+      if(!action && method==='GET')return {invitation:guestInfo(row)};
       if(action==='rsvp' && method==='POST') {
         if(!settings.rsvpEnabled)absent();
         if(body.website)invalid('Unable to accept this response.');
@@ -249,7 +256,7 @@ export function portableAPI(db,auth,mail={}) {
     }
     if(base==='admin') {
       const user=await owner(req);
-      if(user.role!=='admin')fail(403,'FORBIDDEN','هذه الصفحة لمسؤول المنصة.');
+      if(!isOwner(user))fail(403,'FORBIDDEN','هذه الصفحة لمسؤول المنصة.');
       if(!id && method==='GET') {
         const paging=pageRequest(req,50),cursor=paging.cursor;
         const reportQuery=db.adminReportSQL?db.adminReportSQL(paging):['SELECT r.id,i.slug,r.reason,r.status,r.createdAt FROM reports r JOIN invitations i ON i.id=r.invitation'+(cursor?' WHERE (r.createdAt<? OR (r.createdAt=? AND r.id<?))':'')+' ORDER BY r.createdAt DESC,r.id DESC LIMIT ?',...(cursor?[cursor[0],cursor[0],cursor[1]]:[]),paging.limit+1];

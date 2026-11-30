@@ -120,3 +120,14 @@ html.control-center-page body .header-cta{background:transparent;color:#fff5f1;b
  .cc-package-row{grid-template-columns:1fr 1fr}.cc-package-row button{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.cc,.cc *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.cc-login{display:block;max-width:560px;margin:48px auto;padding:24px}
+.cc-login h1{font-family:Amiri,serif;font-size:44px}
+.cc-login .cc-form{display:grid;gap:20px}
+.cc-login label{display:grid;gap:8px}.cc-login input{min-height:48px}
+.cc-permissions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;border:1px solid var(--cc-border)}
+.cc-permissions legend{padding:0 8px}.cc-permissions .cc-check{display:flex;align-items:center;gap:8px;min-height:44px}
+.cc .cc-permissions input[type=checkbox]{width:20px;min-width:20px;height:20px}
+.cc-gsap-dialog,.cc-gsap-dialog[data-closing]{animation:none}
+.cc-invitation-note{border:1px solid var(--cc-border);padding:16px}.cc-invitation-note textarea{min-height:100px;direction:ltr}
+.waraq-share-card{display:block;max-width:100%;width:360px;height:auto;margin:0 auto 24px}
+@media(max-width:600px){.cc-permissions{grid-template-columns:1fr}.cc-login{margin:24px 12px;padding:8px}}

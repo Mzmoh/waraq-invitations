@@ -1,7 +1,7 @@
 import {enhanceExperience} from './experience.js';
 import { templates, scene } from './templates/index.js';
 import { validMap } from './editor-model.js';
-import { downloadCalendar, shareInvitation, downloadShareCard, showQR } from './invitation-share.js';
+import { downloadCalendar, shareInvitation, downloadShareCard, showQR, openShareCard } from './invitation-share.js';
 export { downloadCalendar, shareInvitation, downloadShareCard, showQR };
 
 const sessions = new WeakMap();
@@ -157,6 +157,8 @@ export function renderInvitation(root, template, data={}, options={}) {
     card.querySelectorAll('svg').forEach(svg=>{try{if(motionPaused)svg.pauseAnimations?.();else svg.unpauseAnimations?.();}catch{}});
   }
   motion.onclick=()=>{motionPaused=!motionPaused;syncMotion();};syncMotion();
+  const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+  motionPreference.addEventListener('change',()=>{if(motionPreference.matches){motionPaused=true;syncMotion();card.querySelector('.inv-confetti')?.remove();}},{signal:controller.signal});
   function scrollEffects() {
     observer?.disconnect();
     if(!('IntersectionObserver' in window)) return;
@@ -195,7 +197,7 @@ export function renderInvitation(root, template, data={}, options={}) {
   tick();
   if($('[data-calendar]'))$('[data-calendar]').onclick=()=>downloadCalendar({...data,slug:options.slug});
   if($('[data-share]'))$('[data-share]').onclick=async()=>{if(await shareInvitation(location.href,heading)==='copied')$('[data-share-note]').textContent=t('تم نسخ الرابط','Link copied');};
-  if($('[data-qr]'))$('[data-qr]').onclick=()=>{const wrap=$('.inv-qr');wrap.hidden=!wrap.hidden;if(!wrap.hidden)showQR(wrap,location.href);};
+  if($('[data-qr]'))$('[data-qr]').onclick=async()=>{const wrap=$('.inv-qr');wrap.hidden=!wrap.hidden;if(!wrap.hidden)try{showQR(wrap,options.shareUrl||'');const card=document.createElement('button');card.className='inv-btn';card.textContent=t('بطاقة مشاركة PNG / SVG','PNG / SVG share card');card.onclick=()=>openShareCard(data,options.shareUrl||'',template).catch(e=>{wrap.textContent=e.message;});wrap.append(card);}catch(e){wrap.textContent=e.message;}};
   const report=$('.inv-report form');
   if(report)report.onsubmit=async event=>{
     event.preventDefault();
@@ -256,7 +258,7 @@ export async function renderGuest(root,slug) {
       const template=invitation.templateDefinition||templates.find(item=>item.id===invitation.templateId);
       if(!template)throw new Error(t('قالب الدعوة غير متاح.','Invitation design unavailable.'));
       document.title=invitation.data.title || template.titleAr;
-      const cleanup=renderInvitation(root,template,{...invitation.data,...invitation.settings},{slug});
+      const cleanup=renderInvitation(root,template,{...invitation.data,...invitation.settings},{slug,shareUrl:invitation.shareUrl});
       if(invitation.leaseExpiresAt){
         const expire=()=>{if(controller.signal.aborted||!root.isConnected)return;const left=invitation.leaseExpiresAt-Date.now();if(left>0){leaseTimer=setTimeout(expire,Math.min(left,60000));return;}cleanup?.();const message=document.createElement('p');message.className='inv-gate';message.role='status';message.textContent=t('انتهت مدة نشر هذه الدعوة. تواصل مع المنظّم للتجديد.','This invitation rental has expired. Contact the host to renew.');root.replaceChildren(message);};expire();
       }

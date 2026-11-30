@@ -44,7 +44,7 @@ export function createTrialHandler({pool,storage,env=process.env,mail,htmlLoader
    if(path==='/robots.txt'){headers.set('Content-Type','text/plain');output='User-agent: *\nDisallow: /\n';}
    else if(path==='/sitemap.xml'){headers.set('Content-Type','application/xml');output='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>';}
    else if(path.startsWith('/api/')||/^\/i\/[\w-]+$/.test(path)){
-    client=await pool.connect();const db=postgresDatabase(client,req,{storage,controlRequired:env.WARAQ_CONTROL_CENTER==='true'});const auth=await createAuth(db,{secure:true});const api=portableAPI(db,auth,mail);
+    client=await pool.connect();const db=postgresDatabase(client,req,{storage,controlRequired:env.WARAQ_CONTROL_CENTER==='true'});const auth=await createAuth(db,{secure:true});const api=portableAPI(db,auth,mail,{publicOrigin:origin});
     if(path.startsWith('/api/')){const result=await api.route(req,res,path.replace(/\/$/,''),body);if(!ended){headers.set('Content-Type','application/json; charset=utf-8');output=JSON.stringify(result);}}
     else{
      const row=await api.published(path.slice(3));if(!row)status=404;
