@@ -21,7 +21,7 @@ export async function administrationScenario(call,{customerCookie,invitation,req
  const update={version:Number(row.version),name:row.name,roleLabel:'مراجع معتمد',permissions:['requests.read','requests.approve','invitations.read']};
  const parallel=await Promise.all([owner('/administration/staff/'+staffId+'/update','POST',update),owner('/administration/staff/'+staffId+'/update','POST',update)]);assert.deepEqual(parallel.map(r=>r.status).sort(),[200,409]);
  assert.equal((await staff('/me')).body.user,null);signed=await staffLogin();assert.equal(signed.status,200);staffCookie=signed.cookie;
- assert.equal((await staff('/control/admin/requests/'+request+'/approve','POST',{version:1,reviewed:true})).status,200);
+ const staffApprovals=await Promise.all(Array.from({length:4},()=>staff('/control/admin/requests/'+request+'/approve','POST',{version:1,reviewed:true})));const approvalStatuses=staffApprovals.map(r=>r.status).sort();assert.deepEqual(approvalStatuses,[200,409,409,409],JSON.stringify(staffApprovals));
  assert.equal((await staff('/control/admin/requests/'+request+'/reject','POST',{version:1,reason:'denied'})).status,403);
  row=(await owner('/administration/staff')).body.items.find(i=>i.user_id===staffId);assert.ok(row.last_activity);
  assert.equal((await owner('/administration/staff/'+staffId+'/status','POST',{version:Number(row.version),status:'suspended'})).status,200);
@@ -34,5 +34,5 @@ export async function administrationScenario(call,{customerCookie,invitation,req
  assert.equal((await owner('/administration/security','POST',{username:'owner.changed',currentPassword:'wrong-current-password',password:'Isolated-New!Owner-Passphrase'})).status,401);
  assert.equal((await owner('/administration/security','POST',{username:'owner.changed',currentPassword:p.password,password:'Isolated-New!Owner-Passphrase'})).status,200);
  assert.equal((await owner('/me')).body.user,null);const final=await call('/administration/login','POST',{username:'owner.changed',password:'Isolated-New!Owner-Passphrase'});assert.equal(final.status,200,JSON.stringify(final.body));ownerCookie=final.cookie;
- return {ownerCookie,staffCookie,staffId,approvedInvitation:invitation};
+ return {ownerCookie,staffCookie,staffId,approvalStatuses,approvedInvitation:invitation};
 }

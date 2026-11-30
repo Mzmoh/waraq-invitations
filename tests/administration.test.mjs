@@ -11,7 +11,12 @@ test('Owner username authentication and staff least privilege are enforced durin
  assert.equal((await c('/control/invitations/'+inv.id+'/share')).status,404);
  const result=await administrationScenario(call,{customerCookie:customer.cookie,invitation:inv.id,request});
  const share=await c('/control/invitations/'+inv.id+'/share');assert.equal(share.status,200);assert.equal(share.body.url,'https://invite.waraq.example.test/i/'+inv.slug);assert.ok(!JSON.stringify(share.body).includes('pinHash'));assert.equal(share.body.templateDefinition.id,inv.templateId);
+ const record=(await c('/invitations/'+inv.id)).body.invitation;assert.equal((await c('/invitations/'+inv.id,'PATCH',{expectedUpdatedAt:record.updatedAt,data:{...record.data,title:'تعديل غير معتمد'}})).status,200);assert.equal((await c('/control/invitations/'+inv.id+'/share')).body.data.title,'طلب اختبار الصلاحيات');
  db.prepare("UPDATE invitation_leases SET ends_at=? WHERE invitation=?").run(Date.now()-1,inv.id);assert.equal((await c('/control/invitations/'+inv.id+'/share')).status,404);assert.equal((await call('/public/'+inv.slug)).status,410);
+ let lease=db.prepare('SELECT * FROM invitation_leases WHERE invitation=?').get(inv.id);const owner=(p,m,d)=>call(p,m,d,result.ownerCookie);
+ assert.equal((await owner('/control/admin/leases/'+lease.id+'/extend','POST',{version:lease.version,days:7,reason:'تجديد اختباري'})).status,200);assert.equal((await c('/control/invitations/'+inv.id+'/share')).body.url,share.body.url);
+ lease=db.prepare('SELECT * FROM invitation_leases WHERE id=?').get(lease.id);assert.equal((await owner('/control/admin/leases/'+lease.id+'/revoke','POST',{version:lease.version,reason:'تعطيل اختباري'})).status,200);assert.equal((await c('/control/invitations/'+inv.id+'/share')).status,404);assert.equal((await call('/public/'+inv.slug)).status,410);
+ const renewal=(await c('/control/requests','POST',{invitationId:inv.id,days:7,note:'مراجعة جديدة',termsAccepted:true})).body;assert.equal((await owner('/control/admin/requests/'+renewal.id+'/approve','POST',{version:1,reviewed:true})).status,200);const renewed=await c('/control/invitations/'+inv.id+'/share');assert.equal(renewed.body.url,share.body.url);assert.equal(renewed.body.data.title,'تعديل غير معتمد');
  assert.equal(db.prepare('SELECT count(*) AS n FROM staff_invites').get().n,0);
  assert.ok(result.staffId);
  }finally{await new Promise(r=>{server.close(r);server.closeAllConnections();});}

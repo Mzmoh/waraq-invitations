@@ -59,7 +59,7 @@ test('PostgreSQL Control Center: real migrations, lease authority and restrictiv
    await assert.rejects(()=>client.query("SELECT waraq_private.control_action('approve',$1,'{\"version\":1,\"reviewed\":true}')",[request]),/CONTROL_FORBIDDEN/);await client.query('ROLLBACK');
    await client.query('BEGIN');await client.query('SET LOCAL ROLE waraq_app');await client.query("SELECT set_config('waraq.session_hash',$1,true)",[createHash('sha256').update(result.staffCookie.split('=')[1]).digest('hex')]);await assert.rejects(()=>client.query("UPDATE waraq_private.staff_permissions SET permission='requests.approve' WHERE user_id=$1",[result.staffId]),/permission denied/);await client.query('ROLLBACK');
   }finally{client.release();}
-  console.log('WARAQ_RBAC_PROOF '+JSON.stringify({independentPostgres:!!process.env.WARAQ_TEST_POSTGRES,permissionRevocation:true,parallelOwnerEdits:[200,409],ownerOnly:true}));
+  console.log('WARAQ_RBAC_PROOF '+JSON.stringify({independentPostgres:!!process.env.WARAQ_TEST_POSTGRES,permissionRevocation:true,parallelOwnerEdits:[200,409],staffApprovals:result.approvalStatuses,ownerOnly:true}));
  });
  }finally{await pg.close();}
 });
