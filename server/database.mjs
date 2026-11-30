@@ -1,9 +1,11 @@
 import {transaction} from './store.mjs';
 import {localControl} from './control-local.mjs';
+import {localAdministration} from './administration-local.mjs';
 
 export function localDatabase(db) {
   return {
     ...localControl(db),
+    ...localAdministration(db),
     readMany:statements=>statements.map(([sql,...args])=>db.prepare(sql).all(...args)),
     one:(sql,...args)=>db.prepare(sql).get(...args),
     all:(sql,...args)=>db.prepare(sql).all(...args),

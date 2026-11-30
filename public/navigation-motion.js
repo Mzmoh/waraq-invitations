@@ -1,9 +1,9 @@
 // Load administration styles early, only on routes that can render its panels.
-if(/^\/(?:admin|dashboard)\/?$/.test(location.pathname))document.documentElement.classList.add('control-center-page');
-if(/^\/(?:admin|dashboard|create)(?:\/|$)/.test(location.pathname)){
+if(/^\/(?:admin|staff|dashboard)\/?$/.test(location.pathname))document.documentElement.classList.add('control-center-page');
+if(/^\/(?:admin|staff|dashboard|create)(?:\/|$)/.test(location.pathname)){
  const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='/control-center.css';sheet.setAttribute('blocking','render');document.head.append(sheet);
 }
-if(/^\/(?:admin|dashboard)(?:\/|$)/.test(location.pathname)){
+if(/^\/(?:admin|staff|dashboard)(?:\/|$)/.test(location.pathname)){
  for(const href of ['/control-center.js','/async-ui.js']){const module=document.createElement('link');module.rel='modulepreload';module.href=href;document.head.append(module);}
 }
 // Only public cover metadata crosses the native full-document navigation.
@@ -59,6 +59,7 @@ document.addEventListener('waraq:preview-ready',async()=>{
 for(const name of ['pageswap','pagereveal'])addEventListener(name,event=>{
  if(name==='pageswap')rememberScroll();
  const transition=event.viewTransition;if(!transition)return;
+ if(/^\/(?:admin|staff)(?:\/|$)/.test(location.pathname)){transition.skipTransition();return;}
  transition.ready.catch(()=>{});transitionFinished=transition.finished.catch(()=>{});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){transition.skipTransition();return;}
  if(name==='pagereveal')incomingArtwork();

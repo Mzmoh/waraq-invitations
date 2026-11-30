@@ -1,3 +1,4 @@
+import {canonicalInvitationURL} from './qr-url.js';
 import QRCode from './vendor/qr/index.js';
 
 function download(blob, filename) {
@@ -62,7 +63,7 @@ export async function shareInvitation(url, title) {
 }
 
 export function qrMatrix(url) {
-  const absolute = new URL(url);
+  const absolute = new URL(canonicalInvitationURL(url));
   if (!['http:', 'https:'].includes(absolute.protocol)) throw new Error('Invalid invitation URL');
   const qr = new QRCode(-1, 0); // Error correction M
   qr.addData(absolute.href);
@@ -91,38 +92,5 @@ export function showQR(root, url) {
   return svg;
 }
 
-export async function downloadShareCard(data, url) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 900; canvas.height = 1200;
-  const c = canvas.getContext('2d');
-  const en = data.language === 'en';
-  const privateCard = data.privacy === 'pin' || data.settings?.privacy === 'pin';
-  c.fillStyle = '#f8f2e8'; c.fillRect(0,0,900,1200);
-  c.strokeStyle = '#9b7950'; c.lineWidth = 2;
-  c.strokeRect(32,32,836,1136); c.strokeRect(44,44,812,1112);
-  c.textAlign = 'center'; c.direction = en ? 'ltr' : 'rtl';
-  function line(text,y,size,color,face='serif') {
-    c.fillStyle=color;
-    for(; size>19;size-=2) {
-      c.font=size+'px '+face;
-      if(c.measureText(text).width<=745) break;
-    }
-    c.fillText(text,450,y,745);
-  }
-  line(en?'YOU ARE INVITED':'دعوة خاصة',215,34,'#765b3b');
-  line(privateCard ? (en?'Your invitation':'دعوتكم') : data.title || (en?'An invitation':'دعوة'),405,76,'#332820');
-  if(!privateCard) {
-    if(data.startAt && Number.isFinite(Date.parse(data.startAt))) {
-      line(new Intl.DateTimeFormat(en?'en':'ar-IQ',{dateStyle:'full',timeZone:data.timeZone || 'Asia/Baghdad'}).format(new Date(data.startAt)),535,36,'#634f3e');
-    }
-    line(data.place || '',605,34,'#634f3e');
-  }
-  const matrix=qrMatrix(url), unit=Math.floor(275/(matrix.length+8)), width=unit*(matrix.length+8);
-  const x=Math.floor((900-width)/2), y=725;
-  c.fillStyle='#fff'; c.fillRect(x,y,width,width); c.fillStyle='#211c18';
-  matrix.forEach((row,r)=>row.forEach((on,k)=>{if(on)c.fillRect(x+(k+4)*unit,y+(r+4)*unit,unit,unit);}));
-  line(en?'Scan to open your invitation':'امسح الرمز لفتح الدعوة',1070,31,'#634f3e');
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-  if(!blob) throw new Error('Image export failed');
-  download(blob,'invitation-card.png');
-}
+export async function downloadShareCard(data,url,definition={}){const{shareCardSVG,shareCardPNG,saveCard}=await import('./share-card.js');saveCard(await shareCardPNG(shareCardSVG(data,url,definition)),'invitation-card.png');}
+export async function openShareCard(data,url,definition={}){return(await import('./share-card.js')).shareCardDialog(data,url,definition);}

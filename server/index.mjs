@@ -26,14 +26,14 @@ async function readBody(req) {
   if (!plain(parsed)) fail(400,'INVALID_JSON','البيانات غير صالحة.')
   return parsed
 }
-export async function createApp({database=process.env.DATABASE_PATH||resolve(root,'var/invitations.sqlite'),templates,publicDir=resolve(root,'public'),origin=process.env.PUBLIC_ORIGIN,mail,controlCenter=process.env.WARAQ_CONTROL_CENTER==='true'}={}) {
+export async function createApp({database=process.env.DATABASE_PATH||resolve(root,'var/invitations.sqlite'),templates,publicDir=resolve(root,'public'),origin=process.env.PUBLIC_ORIGIN,shareOrigin=process.env.PUBLIC_SHARE_ORIGIN||origin,mail,controlCenter=process.env.WARAQ_CONTROL_CENTER==='true'}={}) {
   validateProduction(process.env,{database,publicDir})
   const proxies=trustedProxies(process.env.TRUSTED_PROXY_IPS)
   templates??=(await import('../public/templates/index.js')).templates
   const db=openStore(database,templates)
   if(controlCenter)db.prepare('UPDATE control_policy SET enabled=1 WHERE id=1').run()
   await bootstrap(db)
-  const {route,published}=await apiHandler(db,mail)
+  const {route,published}=await apiHandler(db,mail,{publicOrigin:shareOrigin})
   const publicPath=await realpath(publicDir)
   const server=http.createServer({requestTimeout:30000,headersTimeout:15000},async(req,res)=>{
     req.clientAddress=clientAddress(req,proxies)
@@ -46,8 +46,8 @@ export async function createApp({database=process.env.DATABASE_PATH||resolve(roo
     try {
       const appOrigin=origin?new URL(origin).origin:'http://'+req.headers.host
       const url=new URL(req.url,'http://localhost')
-      if(/^\/(?:admin|dashboard|create)(?:\/|$)/.test(url.pathname))res.setHeader('Link','</control-center.css>; rel=preload; as=style'+(/^\/(?:admin|dashboard)(?:\/|$)/.test(url.pathname)?', </fonts/notokufiarabic.woff>; rel=preload; as=font; type="font/woff"; crossorigin=anonymous':''))
-      if(/^\/(?:auth|login|register|dashboard|admin|create)(?:\/|$)/.test(url.pathname))res.setHeader('X-Robots-Tag','noindex, nofollow')
+      if(/^\/(?:admin|staff|dashboard|create)(?:\/|$)/.test(url.pathname))res.setHeader('Link','</control-center.css>; rel=preload; as=style'+(/^\/(?:admin|staff|dashboard)(?:\/|$)/.test(url.pathname)?', </fonts/notokufiarabic.woff>; rel=preload; as=font; type="font/woff"; crossorigin=anonymous':''))
+      if(/^\/(?:auth|login|register|dashboard|admin|staff|create)(?:\/|$)/.test(url.pathname))res.setHeader('X-Robots-Tag','noindex, nofollow')
       let path
       try {path=decodeURIComponent(url.pathname)} catch {fail(400,'BAD_PATH','رابط غير صالح.')}
       if (path.includes('\\') || path.includes('\0') || path.split('/').includes('..')) fail(400,'BAD_PATH','رابط غير صالح.')
@@ -91,7 +91,7 @@ export async function createApp({database=process.env.DATABASE_PATH||resolve(roo
         const social='<meta property="og:type" content="website"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:url" content="'+escape(appOrigin+path)+'">'
         const cover=open?templates.find(t=>t.id===row.templateId)?.thumbnail:null
         html=html.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+escape(title)+'</title>').replace('</head>',social+(cover?'<meta property="og:image" content="'+escape(new URL(cover,appOrigin).href)+'">':'')+'</head>')
-      } else if (!/^\/(?:$|occasions(?:\/[\w-]+)?$|(?:templates|create)\/[\w-]+$|dashboard(?:\/invitations\/[\w-]+)?$|auth(?:\/[\w-]+)?$|login$|register$|admin$)/.test(path)) res.statusCode=404
+      } else if (!/^\/(?:$|occasions(?:\/[\w-]+)?$|(?:templates|create)\/[\w-]+$|dashboard(?:\/invitations\/[\w-]+)?$|auth(?:\/[\w-]+)?$|login$|register$|admin(?:\/login)?$|staff(?:\/accept)?$)/.test(path)) res.statusCode=404
       return send(mime['.html'],html)
     } catch(e) {
       if (res.writableEnded) return

@@ -1,0 +1,72 @@
+{
+  "history": [
+    {
+      "name": "browser.mjs",
+      "code": 0
+    },
+    {
+      "name": "dashboard-browser.mjs",
+      "code": 0
+    },
+    {
+      "name": "finishing-browser.mjs",
+      "code": 1
+    },
+    {
+      "name": "release-browser.mjs",
+      "code": 0
+    },
+    {
+      "name": "cinematic-browser.mjs",
+      "code": 0
+    },
+    {
+      "name": "photo-browser.mjs",
+      "code": 0
+    },
+    {
+      "name": "performance-browser.mjs",
+      "code": 0
+    },
+    {
+      "name": "cinematic-kit-browser.mjs",
+      "code": 0
+    }
+  ],
+  "final": [
+    {
+      "name": "browser.mjs",
+      "code": 0
+    },
+    {
+      "name": "dashboard-browser.mjs",
+      "code": 0
+    },
+    {
+      "name": "finishing-browser.mjs",
+      "code": 0,
+      "initialCode": 1,
+      "fix": "Synchronize motion state and remove particles on a live Reduced Motion change"
+    },
+    {
+      "name": "release-browser.mjs",
+      "code": 0
+    },
+    {
+      "name": "cinematic-browser.mjs",
+      "code": 0
+    },
+    {
+      "name": "photo-browser.mjs",
+      "code": 0
+    },
+    {
+      "name": "performance-browser.mjs",
+      "code": 0
+    },
+    {
+      "name": "cinematic-kit-browser.mjs",
+      "code": 0
+    }
+  ]
+}

@@ -1,0 +1,887 @@
+{
+  "results": [
+    {
+      "id": "minimal-signature",
+      "category": "general",
+      "decoded": "https://invite.waraq.example.test/i/minimal-signature",
+      "pngBytes": 165210,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9580
+    },
+    {
+      "id": "luxury-monogram",
+      "category": "general",
+      "decoded": "https://invite.waraq.example.test/i/luxury-monogram",
+      "pngBytes": 163878,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9850
+    },
+    {
+      "id": "midnight-glass",
+      "category": "general",
+      "decoded": "https://invite.waraq.example.test/i/midnight-glass",
+      "pngBytes": 164465,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9950
+    },
+    {
+      "id": "art-deco",
+      "category": "general",
+      "decoded": "https://invite.waraq.example.test/i/art-deco",
+      "pngBytes": 162851,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9764
+    },
+    {
+      "id": "vintage-postcard",
+      "category": "general",
+      "decoded": "https://invite.waraq.example.test/i/vintage-postcard",
+      "pngBytes": 160360,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9753
+    },
+    {
+      "id": "paper-cut",
+      "category": "general",
+      "decoded": "https://invite.waraq.example.test/i/paper-cut",
+      "pngBytes": 162093,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9796
+    },
+    {
+      "id": "botanical-scroll",
+      "category": "general",
+      "decoded": "https://invite.waraq.example.test/i/botanical-scroll",
+      "pngBytes": 162695,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10092
+    },
+    {
+      "id": "modern-neon",
+      "category": "general",
+      "decoded": "https://invite.waraq.example.test/i/modern-neon",
+      "pngBytes": 159109,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10084
+    },
+    {
+      "id": "cinema-frames",
+      "category": "general",
+      "decoded": "https://invite.waraq.example.test/i/cinema-frames",
+      "pngBytes": 163922,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9785
+    },
+    {
+      "id": "premium-ticket",
+      "category": "general",
+      "decoded": "https://invite.waraq.example.test/i/premium-ticket",
+      "pngBytes": 167774,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10062
+    },
+    {
+      "id": "golden-crescent",
+      "category": "ramadan",
+      "decoded": "https://invite.waraq.example.test/i/golden-crescent",
+      "pngBytes": 162747,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9788
+    },
+    {
+      "id": "lantern-nights",
+      "category": "ramadan",
+      "decoded": "https://invite.waraq.example.test/i/lantern-nights",
+      "pngBytes": 164902,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9884
+    },
+    {
+      "id": "starry-sky",
+      "category": "ramadan",
+      "decoded": "https://invite.waraq.example.test/i/starry-sky",
+      "pngBytes": 160977,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9876
+    },
+    {
+      "id": "mashrabiya-gate",
+      "category": "ramadan",
+      "decoded": "https://invite.waraq.example.test/i/mashrabiya-gate",
+      "pngBytes": 163364,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9517
+    },
+    {
+      "id": "emerald-velvet",
+      "category": "ramadan",
+      "decoded": "https://invite.waraq.example.test/i/emerald-velvet",
+      "pngBytes": 159651,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10088
+    },
+    {
+      "id": "moon-phases",
+      "category": "ramadan",
+      "decoded": "https://invite.waraq.example.test/i/moon-phases",
+      "pngBytes": 164709,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9703
+    },
+    {
+      "id": "blue-arabesque",
+      "category": "ramadan",
+      "decoded": "https://invite.waraq.example.test/i/blue-arabesque",
+      "pngBytes": 160106,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9737
+    },
+    {
+      "id": "iftar-gathering",
+      "category": "ramadan",
+      "decoded": "https://invite.waraq.example.test/i/iftar-gathering",
+      "pngBytes": 165599,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9932
+    },
+    {
+      "id": "pearl-ramadan",
+      "category": "ramadan",
+      "decoded": "https://invite.waraq.example.test/i/pearl-ramadan",
+      "pngBytes": 164996,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10089
+    },
+    {
+      "id": "calligraphy-reveal",
+      "category": "ramadan",
+      "decoded": "https://invite.waraq.example.test/i/calligraphy-reveal",
+      "pngBytes": 161919,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9995
+    },
+    {
+      "id": "golden-eid",
+      "category": "fitr",
+      "decoded": "https://invite.waraq.example.test/i/golden-eid",
+      "pngBytes": 160899,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9997
+    },
+    {
+      "id": "eidiyah-envelope",
+      "category": "fitr",
+      "decoded": "https://invite.waraq.example.test/i/eidiyah-envelope",
+      "pngBytes": 165964,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10115
+    },
+    {
+      "id": "festive-arch",
+      "category": "fitr",
+      "decoded": "https://invite.waraq.example.test/i/festive-arch",
+      "pngBytes": 164173,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10029
+    },
+    {
+      "id": "blush-crescent",
+      "category": "fitr",
+      "decoded": "https://invite.waraq.example.test/i/blush-crescent",
+      "pngBytes": 165446,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9743
+    },
+    {
+      "id": "eid-confetti",
+      "category": "fitr",
+      "decoded": "https://invite.waraq.example.test/i/eid-confetti",
+      "pngBytes": 166601,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9824
+    },
+    {
+      "id": "pearl-lantern",
+      "category": "fitr",
+      "decoded": "https://invite.waraq.example.test/i/pearl-lantern",
+      "pngBytes": 162906,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10001
+    },
+    {
+      "id": "pastel-balloons",
+      "category": "fitr",
+      "decoded": "https://invite.waraq.example.test/i/pastel-balloons",
+      "pngBytes": 162577,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9431
+    },
+    {
+      "id": "garden-blossoms",
+      "category": "fitr",
+      "decoded": "https://invite.waraq.example.test/i/garden-blossoms",
+      "pngBytes": 164834,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9780
+    },
+    {
+      "id": "family-greeting",
+      "category": "fitr",
+      "decoded": "https://invite.waraq.example.test/i/family-greeting",
+      "pngBytes": 164252,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9653
+    },
+    {
+      "id": "midnight-eid",
+      "category": "fitr",
+      "decoded": "https://invite.waraq.example.test/i/midnight-eid",
+      "pngBytes": 158223,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9919
+    },
+    {
+      "id": "kaaba-elegance",
+      "category": "hajj",
+      "decoded": "https://invite.waraq.example.test/i/kaaba-elegance",
+      "pngBytes": 167537,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9863
+    },
+    {
+      "id": "arafat-dawn",
+      "category": "hajj",
+      "decoded": "https://invite.waraq.example.test/i/arafat-dawn",
+      "pngBytes": 165057,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9732
+    },
+    {
+      "id": "kiswah-inspired",
+      "category": "hajj",
+      "decoded": "https://invite.waraq.example.test/i/kiswah-inspired",
+      "pngBytes": 162677,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10009
+    },
+    {
+      "id": "white-and-gold",
+      "category": "hajj",
+      "decoded": "https://invite.waraq.example.test/i/white-and-gold",
+      "pngBytes": 164357,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9959
+    },
+    {
+      "id": "hajj-mabroor-calligraphy",
+      "category": "hajj",
+      "decoded": "https://invite.waraq.example.test/i/hajj-mabroor-calligraphy",
+      "pngBytes": 161780,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9968
+    },
+    {
+      "id": "makkah-silhouette",
+      "category": "hajj",
+      "decoded": "https://invite.waraq.example.test/i/makkah-silhouette",
+      "pngBytes": 164852,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9736
+    },
+    {
+      "id": "zamzam-pearl",
+      "category": "hajj",
+      "decoded": "https://invite.waraq.example.test/i/zamzam-pearl",
+      "pngBytes": 160884,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10053
+    },
+    {
+      "id": "golden-geometry",
+      "category": "hajj",
+      "decoded": "https://invite.waraq.example.test/i/golden-geometry",
+      "pngBytes": 161351,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9817
+    },
+    {
+      "id": "pilgrim-journey",
+      "category": "hajj",
+      "decoded": "https://invite.waraq.example.test/i/pilgrim-journey",
+      "pngBytes": 158191,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9575
+    },
+    {
+      "id": "sacred-minimal",
+      "category": "hajj",
+      "decoded": "https://invite.waraq.example.test/i/sacred-minimal",
+      "pngBytes": 159284,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9891
+    },
+    {
+      "id": "golden-takbeer",
+      "category": "adha",
+      "decoded": "https://invite.waraq.example.test/i/golden-takbeer",
+      "pngBytes": 164089,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10082
+    },
+    {
+      "id": "desert-morning",
+      "category": "adha",
+      "decoded": "https://invite.waraq.example.test/i/desert-morning",
+      "pngBytes": 164417,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10002
+    },
+    {
+      "id": "emerald-eid",
+      "category": "adha",
+      "decoded": "https://invite.waraq.example.test/i/emerald-eid",
+      "pngBytes": 161429,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9757
+    },
+    {
+      "id": "baghdad-tradition",
+      "category": "adha",
+      "decoded": "https://invite.waraq.example.test/i/baghdad-tradition",
+      "pngBytes": 165000,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9653
+    },
+    {
+      "id": "family-celebration",
+      "category": "adha",
+      "decoded": "https://invite.waraq.example.test/i/family-celebration",
+      "pngBytes": 165979,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9941
+    },
+    {
+      "id": "henna-geometry",
+      "category": "adha",
+      "decoded": "https://invite.waraq.example.test/i/henna-geometry",
+      "pngBytes": 160412,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9952
+    },
+    {
+      "id": "moonlit-gathering",
+      "category": "adha",
+      "decoded": "https://invite.waraq.example.test/i/moonlit-gathering",
+      "pngBytes": 163342,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9523
+    },
+    {
+      "id": "ivory-lanterns",
+      "category": "adha",
+      "decoded": "https://invite.waraq.example.test/i/ivory-lanterns",
+      "pngBytes": 162983,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10065
+    },
+    {
+      "id": "joyful-eid",
+      "category": "adha",
+      "decoded": "https://invite.waraq.example.test/i/joyful-eid",
+      "pngBytes": 163956,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9980
+    },
+    {
+      "id": "royal-arabesque",
+      "category": "adha",
+      "decoded": "https://invite.waraq.example.test/i/royal-arabesque",
+      "pngBytes": 164936,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9555
+    },
+    {
+      "id": "royal-navy-wax-seal",
+      "category": "wedding",
+      "decoded": "https://invite.waraq.example.test/i/royal-navy-wax-seal",
+      "pngBytes": 180779,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10062
+    },
+    {
+      "id": "blush-floral-envelope",
+      "category": "wedding",
+      "decoded": "https://invite.waraq.example.test/i/blush-floral-envelope",
+      "pngBytes": 170158,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9510
+    },
+    {
+      "id": "sepia-ballroom",
+      "category": "wedding",
+      "decoded": "https://invite.waraq.example.test/i/sepia-ballroom",
+      "pngBytes": 167534,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9953
+    },
+    {
+      "id": "ivory-lace",
+      "category": "wedding",
+      "decoded": "https://invite.waraq.example.test/i/ivory-lace",
+      "pngBytes": 171255,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9934
+    },
+    {
+      "id": "botanical-wedding",
+      "category": "wedding",
+      "decoded": "https://invite.waraq.example.test/i/botanical-wedding",
+      "pngBytes": 175062,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9700
+    },
+    {
+      "id": "midnight-and-gold",
+      "category": "wedding",
+      "decoded": "https://invite.waraq.example.test/i/midnight-and-gold",
+      "pngBytes": 174537,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9850
+    },
+    {
+      "id": "modern-editorial",
+      "category": "wedding",
+      "decoded": "https://invite.waraq.example.test/i/modern-editorial",
+      "pngBytes": 171044,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9762
+    },
+    {
+      "id": "pearl-and-ribbon",
+      "category": "wedding",
+      "decoded": "https://invite.waraq.example.test/i/pearl-and-ribbon",
+      "pngBytes": 173872,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10306
+    },
+    {
+      "id": "cinematic-monogram",
+      "category": "wedding",
+      "decoded": "https://invite.waraq.example.test/i/cinematic-monogram",
+      "pngBytes": 176399,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9829
+    },
+    {
+      "id": "destination-wedding",
+      "category": "wedding",
+      "decoded": "https://invite.waraq.example.test/i/destination-wedding",
+      "pngBytes": 177452,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10155
+    },
+    {
+      "id": "clouds-and-stars",
+      "category": "baby",
+      "decoded": "https://invite.waraq.example.test/i/clouds-and-stars",
+      "pngBytes": 167840,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9999
+    },
+    {
+      "id": "baby-blue-lullaby",
+      "category": "baby",
+      "decoded": "https://invite.waraq.example.test/i/baby-blue-lullaby",
+      "pngBytes": 167215,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10147
+    },
+    {
+      "id": "rose-petals",
+      "category": "baby",
+      "decoded": "https://invite.waraq.example.test/i/rose-petals",
+      "pngBytes": 163179,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9756
+    },
+    {
+      "id": "tiny-footsteps",
+      "category": "baby",
+      "decoded": "https://invite.waraq.example.test/i/tiny-footsteps",
+      "pngBytes": 169457,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10063
+    },
+    {
+      "id": "little-safari",
+      "category": "baby",
+      "decoded": "https://invite.waraq.example.test/i/little-safari",
+      "pngBytes": 168797,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9986
+    },
+    {
+      "id": "moon-and-cradle",
+      "category": "baby",
+      "decoded": "https://invite.waraq.example.test/i/moon-and-cradle",
+      "pngBytes": 167530,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9570
+    },
+    {
+      "id": "watercolor-animals",
+      "category": "baby",
+      "decoded": "https://invite.waraq.example.test/i/watercolor-animals",
+      "pngBytes": 165011,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10276
+    },
+    {
+      "id": "pastel-rainbow",
+      "category": "baby",
+      "decoded": "https://invite.waraq.example.test/i/pastel-rainbow",
+      "pngBytes": 167082,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9952
+    },
+    {
+      "id": "elegant-birth-announcement",
+      "category": "baby",
+      "decoded": "https://invite.waraq.example.test/i/elegant-birth-announcement",
+      "pngBytes": 167922,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9693
+    },
+    {
+      "id": "baby-photo-album",
+      "category": "baby",
+      "decoded": "https://invite.waraq.example.test/i/baby-photo-album",
+      "pngBytes": 161797,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10082
+    },
+    {
+      "id": "graduation-cap-toss",
+      "category": "graduation",
+      "decoded": "https://invite.waraq.example.test/i/graduation-cap-toss",
+      "pngBytes": 169463,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10096
+    },
+    {
+      "id": "golden-diploma",
+      "category": "graduation",
+      "decoded": "https://invite.waraq.example.test/i/golden-diploma",
+      "pngBytes": 160034,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10059
+    },
+    {
+      "id": "midnight-academy",
+      "category": "graduation",
+      "decoded": "https://invite.waraq.example.test/i/midnight-academy",
+      "pngBytes": 164301,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9756
+    },
+    {
+      "id": "confetti-walk",
+      "category": "graduation",
+      "decoded": "https://invite.waraq.example.test/i/confetti-walk",
+      "pngBytes": 163897,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9798
+    },
+    {
+      "id": "classic-university",
+      "category": "graduation",
+      "decoded": "https://invite.waraq.example.test/i/classic-university",
+      "pngBytes": 158332,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10139
+    },
+    {
+      "id": "photo-timeline",
+      "category": "graduation",
+      "decoded": "https://invite.waraq.example.test/i/photo-timeline",
+      "pngBytes": 165382,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9942
+    },
+    {
+      "id": "luxury-black-and-gold",
+      "category": "graduation",
+      "decoded": "https://invite.waraq.example.test/i/luxury-black-and-gold",
+      "pngBytes": 163116,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9949
+    },
+    {
+      "id": "neon-future",
+      "category": "graduation",
+      "decoded": "https://invite.waraq.example.test/i/neon-future",
+      "pngBytes": 161467,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9556
+    },
+    {
+      "id": "editorial-graduation",
+      "category": "graduation",
+      "decoded": "https://invite.waraq.example.test/i/editorial-graduation",
+      "pngBytes": 166554,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 10269
+    },
+    {
+      "id": "starry-achievement",
+      "category": "graduation",
+      "decoded": "https://invite.waraq.example.test/i/starry-achievement",
+      "pngBytes": 162187,
+      "dimensions": [
+        1800,
+        2400
+      ],
+      "svgBytes": 9852
+    }
+  ],
+  "errors": [],
+  "physicalPhoneTested": false,
+  "fixture": "Synthetic HTTPS .example.test links only; no public deployment"
+}

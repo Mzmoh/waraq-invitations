@@ -144,11 +144,12 @@ async function boot() {
     return renderGuest(app,id);
   }
   siteChrome();
-  if(['admin','dashboard','create'].includes(page)){
+  if(['admin','staff','dashboard','create'].includes(page)){
     const response=await fetch('/api/control/config');if(response.ok){const value=await response.json();if(value.enabled)controlConfig=value;}
   }
-  if (page === 'dashboard' || page === 'admin' || page === 'auth' || page === 'login') {
-    if(controlConfig?.enabled&&(page==='admin'||(page==='dashboard'&&!id))){const {renderControlCenter}=await import('./control-center.js');return renderControlCenter(app,controlConfig,{admin:page==='admin'});}
+  if((page==='admin'&&id==='login')||(page==='staff'&&id==='accept')){const{renderAdministrativeLogin}=await import('./administration.js');return renderAdministrativeLogin(app,{accept:page==='staff'});}
+  if (page === 'dashboard' || page === 'admin' || page === 'staff' || page === 'auth' || page === 'login') {
+    if(controlConfig?.enabled&&(['admin','staff'].includes(page)||(page==='dashboard'&&!id))){const {renderControlCenter}=await import('./control-center.js');return renderControlCenter(app,controlConfig,{admin:['admin','staff'].includes(page)});}
     const {renderDashboard,renderAdmin,renderAuth} = await import('./dashboard.js');
     if (page === 'dashboard') return renderDashboard(app,page === 'dashboard' && id === 'invitations' ? item : undefined,controlConfig);
     if (page === 'admin') return renderAdmin(app);

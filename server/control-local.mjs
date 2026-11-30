@@ -1,6 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import {transaction} from './store.mjs';
 import {fail} from './validation.mjs';
+import {localAdministration} from './administration-local.mjs';
 
 export function localControl(db){
  const one=(s,...a)=>db.prepare(s).get(...a),all=(s,...a)=>db.prepare(s).all(...a),run=(s,...a)=>db.prepare(s).run(...a);
@@ -9,7 +10,7 @@ export function localControl(db){
   controlEnabled:()=>!!one('SELECT enabled FROM control_policy WHERE id=1')?.enabled,
   controlAction:(action,target,b,user)=>transaction(db,()=>{
    const stamp=Date.now(),actor=one('SELECT id,role FROM users WHERE id=?',user.id);if(!actor)fail(401,'AUTH_REQUIRED','سجل الدخول.');
-   if(!['request','cancel','archive','read'].includes(action)&&actor.role!=='admin')fail(403,'FORBIDDEN','هذا الإجراء لمسؤول المنصة.');
+   if(!['request','cancel','archive','read'].includes(action)||(action==='read'&&localAdministration(db).administrativeActor(user._sessionHash)?.principal==='staff'))localAdministration(db).requireAdministrativeAction(user.id,user._sessionHash,action);
    if(!one('SELECT enabled FROM control_policy WHERE id=1').enabled)fail(403,'CONTROL_DISABLED','إدارة الإيجار غير مفعلة.');
    const audit=(kind,object,reason='',details={})=>run('INSERT INTO admin_audit_events VALUES(?,?,?,?,?,?,?)',randomUUID(),user.id,kind,object,reason,JSON.stringify(details),stamp);
    const notify=(owner,request,message)=>run('INSERT INTO notifications VALUES(?,?,?,?,?,NULL)',randomUUID(),owner,request,message,stamp);
@@ -22,7 +23,7 @@ export function localControl(db){
     const id=randomUUID(),snapshot=JSON.stringify({templateId:i.templateId,templateDefinition:JSON.parse(v.definition),data:JSON.parse(i.data),settings:JSON.parse(i.settings)});
     run("INSERT INTO publication_requests(id,invitation,owner,days,note,snapshot,pin_hash,price_amount,price_currency,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)",id,target,user.id,b.days,b.note,snapshot,i.pinHash,price.amount,settings.currency,stamp);
     run('INSERT INTO request_assets SELECT ?,asset FROM invitation_assets WHERE invitation=?',id,target);
-    for(const admin of all("SELECT id FROM users WHERE role='admin'"))notify(admin.id,id,'طلب نشر جديد بانتظار المراجعة.');
+    for(const admin of all("SELECT u.id FROM users u LEFT JOIN admin_identities i ON i.user_id=u.id WHERE (i.kind='owner' AND i.status='active') OR (u.role='admin' AND i.user_id IS NULL AND NOT EXISTS(SELECT 1 FROM admin_identities WHERE kind='owner')) OR (i.kind='staff' AND i.status='active' AND EXISTS(SELECT 1 FROM staff_permissions p WHERE p.user_id=u.id AND p.permission='requests.read') AND EXISTS(SELECT 1 FROM staff_permissions p WHERE p.user_id=u.id AND p.permission='notifications.read'))"))notify(admin.id,id,'طلب نشر جديد بانتظار المراجعة.');
     return {id,status:'pending'};
    }
    if(['approve','reject','cancel'].includes(action)){
@@ -38,11 +39,11 @@ export function localControl(db){
     }
     audit('request_'+state,r.id,b.reason||'',{invitation:r.invitation,days:r.days,financial_status:b.financialVerified?'manual_verified':r.financial_status});notify(r.owner,r.id,action==='approve'?'تمت الموافقة وبدأ إيجار دعوتك.':action==='reject'?'رُفض طلب النشر: '+b.reason:'أُلغي طلب النشر.');return {id:r.id,status:state};
    }
-   if(action==='archive'){
-    const i=one('SELECT id FROM invitations WHERE id=? AND owner=?',target,user.id);if(!i)fail(404,'NOT_FOUND','الدعوة غير متوفرة.');
+   if(['archive','invitation_manage'].includes(action)){
+    const i=action==='invitation_manage'?one('SELECT id FROM invitations WHERE id=?',target):one('SELECT id FROM invitations WHERE id=? AND owner=?',target,user.id);if(!i)fail(404,'NOT_FOUND','الدعوة غير متوفرة.');
     run("UPDATE invitation_leases SET status='revoked',version=version+1 WHERE invitation=? AND status='active'",target);
     run("UPDATE publication_requests SET status='cancelled',decided_at=?,decided_by=?,reason='أرشفة الدعوة',version=version+1 WHERE invitation=? AND status='pending'",stamp,user.id,target);
-    run("UPDATE invitations SET status='archived',updatedAt=? WHERE id=?",new Date(stamp).toISOString(),target);audit('owner_archived',target,'أرشفة الدعوة وإيقاف رابطها.');return {ok:true};
+    run("UPDATE invitations SET status='archived',updatedAt=? WHERE id=?",new Date(stamp).toISOString(),target);audit(action==='invitation_manage'?'staff_archived':'owner_archived',target,'أرشفة الدعوة وإيقاف رابطها.');return {ok:true};
    }
    if(['extend','revoke'].includes(action)){
     const l=one('SELECT * FROM invitation_leases WHERE id=?',target);if(!l)fail(404,'NOT_FOUND','الإيجار غير متوفر.');if(l.status!=='active'||l.version!==b.version)conflict();

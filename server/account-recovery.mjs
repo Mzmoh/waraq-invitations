@@ -13,7 +13,7 @@ export function recoveryHandler(db,auth,{origin,deliver}={}) {
       const email=purpose==='reset'?str(body.email,254,3).toLowerCase():(await auth.user(req))?.email;
       if(!email)fail(401,'AUTH_REQUIRED','Sign in to continue.');
       const user=await db.one('SELECT id,email FROM users WHERE email=?',email);
-      if(user){
+      if(user&&!await db.adminEnrolled?.(user.id)){
         const token=randomBytes(32).toString('base64url');
         await db.batch([['DELETE FROM account_tokens WHERE expires<=? OR (userId=? AND purpose=?)',Date.now(),user.id,purpose],['INSERT INTO account_tokens VALUES (?,?,?,?)',hash(token),user.id,purpose,Date.now()+1800000]]);
         try {await deliver({to:user.email,purpose,url:new URL('/auth?mode='+purpose+'#token='+token,origin).href});}
@@ -23,7 +23,7 @@ export function recoveryHandler(db,auth,{origin,deliver}={}) {
     }
     const token=str(body.token,100,32),purpose=action==='reset'?'reset':'verify',digest=hash(token);
     const row=await db.one('SELECT userId FROM account_tokens WHERE hash=? AND purpose=? AND expires>?',digest,purpose,Date.now());
-    if(!row)fail(400,'TOKEN_INVALID','This link is invalid or expired. Request a new email.');
+    if(!row||await db.adminEnrolled?.(row.userId))fail(400,'TOKEN_INVALID','This link is invalid or expired. Request a new email.');
     if(purpose==='reset'){
       if(typeof body.password!=='string'||body.password.length<8||body.password.length>128)invalid('Use a password of 8–128 characters.');
       const password=await auth.hashPassword(body.password),now=Date.now();

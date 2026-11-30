@@ -27,7 +27,9 @@ export async function createAuth(db,{secure=false}={}) {
   const pinValue=(row,expires)=>mac([row.id,row.pinHash,expires].join('|'));
   return {
     hashPassword,passwordMatches,
-    user:req=>db.one('SELECT u.id,u.email,u.role FROM sessions s JOIN users u ON u.id=s.userId WHERE s.hash=? AND s.expires>?',digest(cookie(req,'invite_session')),Date.now()),
+    sessionHash:req=>digest(cookie(req,'invite_session')),
+    user:async req=>{const hash=digest(cookie(req,'invite_session'));let user=await db.one('SELECT u.id,u.email,u.role FROM sessions s JOIN users u ON u.id=s.userId WHERE s.hash=? AND s.expires>?',hash,Date.now());if(!user)return null;if(db.administrativeUser)user=await db.administrativeUser(user,hash);else user={...user,principal:user.role==='admin'?'legacy-owner':'customer',permissions:[]};if(user)Object.defineProperty(user,'_sessionHash',{value:hash});return user;},
+    administrativeSession:async(req,res,account)=>{const value=token(),seconds=8*3600;await db.adminCommand('login',account.user_id,{version:account.version,hash:digest(value),expires:Date.now()+seconds*1000},digest(cookie(req,'invite_session')));set(res,'invite_session',value,seconds);},
     logout:async(req,res)=>{
       await db.run('DELETE FROM sessions WHERE hash=?',digest(cookie(req,'invite_session')));
       set(res,'invite_session','',0);
