@@ -121,7 +121,7 @@ html.control-center-page body .header-cta{background:transparent;color:#fff5f1;b
 }
 @media(prefers-reduced-motion:reduce){.cc,.cc *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .cc-login{display:block;max-width:560px;margin:48px auto;padding:24px}
-.cc-login h1{font-family:Amiri,serif;font-size:44px}
+.cc-login h1{font-family:'Waraq Amiri',serif;font-size:44px}
 .cc-login .cc-form{display:grid;gap:20px}
 .cc-login label{display:grid;gap:8px}.cc-login input{min-height:48px}
 .cc-permissions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;border:1px solid var(--cc-border)}
@@ -131,3 +131,15 @@ html.control-center-page body .header-cta{background:transparent;color:#fff5f1;b
 .cc-invitation-note{border:1px solid var(--cc-border);padding:16px}.cc-invitation-note textarea{min-height:100px;direction:ltr}
 .waraq-share-card{display:block;max-width:100%;width:360px;height:auto;margin:0 auto 24px}
 @media(max-width:600px){.cc-permissions{grid-template-columns:1fr}.cc-login{margin:24px 12px;padding:8px}}
+
+@media(min-width:1101px){
+ .cc .cc-staff-table{table-layout:fixed}
+ .cc-staff-table th:nth-child(1){width:24%}.cc-staff-table th:nth-child(2){width:12%}.cc-staff-table th:nth-child(3){width:24%}.cc-staff-table th:nth-child(4){width:16%}.cc-staff-table th:nth-child(5){width:24%}
+ .cc-staff-table td:nth-child(2),.cc-staff-table th:nth-child(2){overflow-wrap:normal;word-break:normal}
+ .cc-staff-table td:first-child bdi{display:block}
+}
+@media(min-width:701px) and (max-width:1100px){
+ .cc .cc-staff-table,.cc-staff-table tbody,.cc-staff-table tr,.cc-staff-table td{display:block;width:100%}
+ .cc-staff-table thead{display:none}.cc-staff-table tr{padding-block:16px;border-bottom:1px solid var(--cc-border)}
+ .cc-staff-table td{border:0;padding:8px 4px}.cc-staff-table td::before{content:attr(data-label);color:var(--cc-muted);margin-inline-end:12px}
+}
