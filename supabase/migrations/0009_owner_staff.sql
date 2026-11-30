@@ -25,7 +25,7 @@ CREATE OR REPLACE FUNCTION waraq_private.current_uid() RETURNS text LANGUAGE sql
 $$;
 CREATE FUNCTION waraq_private.owner_uid() RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
  SELECT u.id FROM waraq_private.users u WHERE u.id=waraq_private.current_uid() AND
- (EXISTS(SELECT 1 FROM waraq_private.admin_identities i WHERE i.user_id=u.id AND i.kind='owner') OR (u.role='admin' AND NOT EXISTS(SELECT 1 FROM waraq_private.admin_identities WHERE kind='owner')))
+ (EXISTS(SELECT 1 FROM waraq_private.admin_identities i WHERE i.user_id=u.id AND i.kind='owner') OR (u.role='admin' AND NOT EXISTS(SELECT 1 FROM waraq_private.admin_identities owner_identity WHERE owner_identity.kind='owner')))
 $$;
 CREATE OR REPLACE FUNCTION waraq_private.is_admin() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$ SELECT waraq_private.owner_uid() IS NOT NULL $$;
 CREATE FUNCTION waraq_private.has_permission(p text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
@@ -126,7 +126,7 @@ BEGIN
   rid:=pg_catalog.gen_random_uuid()::text;snap:=jsonb_build_object('templateId',i.templateid,'templateDefinition',v.definition::jsonb,'data',i.data::jsonb,'settings',i.settings::jsonb);
   INSERT INTO waraq_private.publication_requests(id,invitation,owner,days,note,snapshot,pin_hash,price_amount,price_currency,created_at) VALUES(rid,i.id,uid,days,coalesce(b->>'note',''),snap::text,i.pinhash,(price->>'amount')::integer,cfg->>'currency',stamp);
   INSERT INTO waraq_private.request_assets SELECT rid,asset FROM waraq_private.invitation_assets WHERE invitation=i.id;
-  FOR admin_id IN SELECT u.id FROM waraq_private.users u LEFT JOIN waraq_private.admin_identities a ON a.user_id=u.id WHERE (a.kind='owner' AND a.status='active') OR (u.role='admin' AND a.user_id IS NULL AND NOT EXISTS(SELECT 1 FROM waraq_private.admin_identities WHERE kind='owner')) OR (a.kind='staff' AND a.status='active' AND EXISTS(SELECT 1 FROM waraq_private.staff_permissions p WHERE p.user_id=u.id AND p.permission='requests.read') AND EXISTS(SELECT 1 FROM waraq_private.staff_permissions p WHERE p.user_id=u.id AND p.permission='notifications.read')) LOOP PERFORM waraq_private.control_notify(admin_id,rid,'طلب نشر جديد بانتظار المراجعة.');END LOOP;
+  FOR admin_id IN SELECT u.id FROM waraq_private.users u LEFT JOIN waraq_private.admin_identities a ON a.user_id=u.id WHERE (a.kind='owner' AND a.status='active') OR (u.role='admin' AND a.user_id IS NULL AND NOT EXISTS(SELECT 1 FROM waraq_private.admin_identities owner_identity WHERE owner_identity.kind='owner')) OR (a.kind='staff' AND a.status='active' AND EXISTS(SELECT 1 FROM waraq_private.staff_permissions p WHERE p.user_id=u.id AND p.permission='requests.read') AND EXISTS(SELECT 1 FROM waraq_private.staff_permissions p WHERE p.user_id=u.id AND p.permission='notifications.read')) LOOP PERFORM waraq_private.control_notify(admin_id,rid,'طلب نشر جديد بانتظار المراجعة.');END LOOP;
   RETURN jsonb_build_object('id',rid,'status','pending');
  ELSIF kind IN('approve','reject','cancel') THEN
   SELECT * INTO r FROM waraq_private.publication_requests WHERE id=target;IF NOT FOUND OR (kind='cancel' AND r.owner<>uid) THEN RAISE EXCEPTION 'CONTROL_NOT_FOUND';END IF;
