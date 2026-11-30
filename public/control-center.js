@@ -1,4 +1,4 @@
-import {animateSurface} from './purpose-motion.js';
+const animateSurface=(...args)=>import('./purpose-motion.js').then(m=>m.animateSurface(...args)).catch(()=>{});
 let currentUser;const can=p=>['owner','legacy-owner'].includes(currentUser?.principal)||currentUser?.permissions?.includes(p);
 const labels={draft:'مسودة',private:'معاينة خاصة',pending:'بانتظار المراجعة',approved:'موافق عليه',active:'نشطة',expired:'منتهية',rejected:'مرفوضة',cancelled:'ملغاة',revoked:'معطلة',superseded:'إيجار سابق',published:'منشور',hidden:'مخفي',manual_unverified:'بانتظار التحقق اليدوي',manual_verified:'تم التحقق يدويًا'};
 import {delayedSkeleton,optimisticChange} from './async-ui.js';
