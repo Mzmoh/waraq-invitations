@@ -13,6 +13,7 @@ node_modules/
 dist/
 test-results/
 playwright-report/
+supabase/.temp/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal

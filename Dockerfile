@@ -1,6 +1,7 @@
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 WORKDIR /app
-COPY package.json ./
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 COPY public ./public
 COPY server ./server
 COPY scripts/backup.mjs scripts/encrypted-backup.mjs scripts/safe-output.mjs ./scripts/

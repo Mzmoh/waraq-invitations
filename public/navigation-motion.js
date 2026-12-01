@@ -1,4 +1,7 @@
 // Load administration styles early, only on routes that can render its panels.
+// The home scene is critical on the home route; administration never needs its
+// WebGL/motion module graph before showing real account data.
+if(location.pathname==='/')for(const href of ['/home-cinematic.js','/cinematic-motion.js','/cinematic-ui.js','/glass-motion.js']){const module=document.createElement('link');module.rel='modulepreload';module.href=href;document.head.append(module);}
 if(/^\/(?:admin|staff|dashboard)\/?$/.test(location.pathname))document.documentElement.classList.add('control-center-page');
 if(/^\/(?:admin|staff|dashboard|create)(?:\/|$)/.test(location.pathname)){
  const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='/control-center.css';sheet.setAttribute('blocking','render');document.head.append(sheet);

@@ -24,17 +24,21 @@ export async function createAuth(db,{secure=false}={}) {
     const entry=name+'='+value+'; Path=/; HttpOnly; SameSite=Lax; Max-Age='+seconds+(secure?'; Secure':'');
     res.setHeader('Set-Cookie',[...(res.getHeader('Set-Cookie')||[]),entry]);
   }
+  async function clearFactor(req,res){const value=cookie(req,'invite_mfa');if(value){await db.factorCancel?.(digest(value));set(res,'invite_mfa','',0);}}
   const pinValue=(row,expires)=>mac([row.id,row.pinHash,expires].join('|'));
   return {
     hashPassword,passwordMatches,
+    factorHash:req=>digest(cookie(req,'invite_mfa')),
+    beginFactor:async(req,res,account,factor)=>{const value=token();await db.factorCommand('challenge',account.user_id,{version:account.version,generation:Number(factor.generation),challengeHash:digest(value),expires:Date.now()+300000},digest(cookie(req,'invite_session')));if(cookie(req,'invite_session')){await db.run('DELETE FROM sessions WHERE hash=?',digest(cookie(req,'invite_session')));set(res,'invite_session','',0);}set(res,'invite_mfa',value,300);},
+    finishFactor:async(req,res,proof)=>{const value=token(),seconds=8*3600;await db.factorCommand('complete','',{...proof,challengeHash:digest(cookie(req,'invite_mfa')),sessionHash:digest(value),sessionExpires:Date.now()+seconds*1000},digest(cookie(req,'invite_session')));set(res,'invite_session',value,seconds);set(res,'invite_mfa','',0);},
     sessionHash:req=>digest(cookie(req,'invite_session')),
     user:async req=>{const hash=digest(cookie(req,'invite_session'));let user=await db.one('SELECT u.id,u.email,u.role FROM sessions s JOIN users u ON u.id=s.userId WHERE s.hash=? AND s.expires>?',hash,Date.now());if(!user)return null;if(db.administrativeUser)user=await db.administrativeUser(user,hash);else user={...user,principal:user.role==='admin'?'legacy-owner':'customer',permissions:[]};if(user)Object.defineProperty(user,'_sessionHash',{value:hash});return user;},
-    administrativeSession:async(req,res,account)=>{const value=token(),seconds=8*3600;await db.adminCommand('login',account.user_id,{version:account.version,hash:digest(value),expires:Date.now()+seconds*1000},digest(cookie(req,'invite_session')));set(res,'invite_session',value,seconds);},
-    logout:async(req,res)=>{
+    administrativeSession:async(req,res,account)=>{await clearFactor(req,res);const value=token(),seconds=8*3600;await db.adminCommand('login',account.user_id,{version:account.version,hash:digest(value),expires:Date.now()+seconds*1000},digest(cookie(req,'invite_session')));set(res,'invite_session',value,seconds);},
+    logout:async(req,res)=>{await clearFactor(req,res);
       await db.run('DELETE FROM sessions WHERE hash=?',digest(cookie(req,'invite_session')));
       set(res,'invite_session','',0);
     },
-    session:async(req,res,id)=>{
+    session:async(req,res,id)=>{await clearFactor(req,res);
       const value=token(),seconds=14*86400;
       await db.batch([
         ['DELETE FROM sessions WHERE hash=? OR expires<=?',digest(cookie(req,'invite_session')),Date.now()],

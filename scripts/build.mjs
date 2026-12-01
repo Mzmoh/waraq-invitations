@@ -15,7 +15,7 @@ if (templates.length !== 80 || counts.size !== 8 || [...counts.values()].some(co
   throw new Error('The release requires eight categories of ten distinct templates.');
 }
 mkdirSync('dist',{recursive:true});
-for (const name of ['public','server']) cpSync(name,`dist/${name}`,{recursive:true});
+for (const name of ['public','server','package.json','package-lock.json']) cpSync(name,`dist/${name}`,{recursive:true});
 readFileSync('dist/server/index.mjs');
 console.log('Built Node application in dist/ with 80 covers.');
 

@@ -1,16 +1,20 @@
+import {ownerFactorService} from './totp-service.mjs';
 import {randomUUID,randomBytes,createHash} from 'node:crypto';
 import {permissions,presets,cleanUsername,cleanPermissions,strongPassword,isOwner} from './administration-policy.mjs';
 import {fail,str,integer} from './validation.mjs';
 const digest=value=>createHash('sha256').update(value).digest('hex');
-export function administration(db,auth){
+export function administration(db,auth,options={}){
+ const factors=ownerFactorService(db,auth,options);
  return async(req,res,path,body)=>{
   const method=req.method,ip=req.clientAddress||req.socket.remoteAddress||'local',hash=auth.sessionHash(req);
   if(!db.adminCommand)fail(503,'ADMINISTRATION_UNAVAILABLE','تحتاج هذه البيئة هجرة الإدارة المعتمدة.');
+  if(path==='/api/administration/factor/verify'&&method==='POST')return factors.verifyLogin(req,res,body);
   if(path==='/api/administration/login'&&method==='POST'){
    await auth.limit('admin-login:ip|'+ip,12,900);const username=cleanUsername(body.username);await auth.limit('admin-login:user|'+username,8,900);
    const credential=await db.adminCredential(username),pass=typeof body.password==='string'&&body.password.length<=128?body.password:'';
    const valid=await auth.passwordMatches(pass,credential?.password||'0'.repeat(32)+'.'+'0'.repeat(128));
    if(!valid||!credential||credential.status!=='active')fail(401,'BAD_CREDENTIALS','تحقق من اسم المستخدم وكلمة المرور.');
+   if(credential.kind==='owner'&&await factors.startLogin(req,res,credential))return{mfaRequired:true};
    await auth.administrativeSession(req,res,credential);return {ok:true,kind:credential.kind};
   }
   if(path==='/api/administration/accept'&&method==='POST'){
@@ -20,12 +24,14 @@ export function administration(db,auth){
   const user=await auth.user(req);if(!user)fail(401,'AUTH_REQUIRED','سجّل الدخول الإداري للمتابعة.');
   if(!isOwner(user))fail(403,'OWNER_ONLY','إدارة الموظفين والأمان متاحة لمالك المنصة فقط.');
   if(path==='/api/administration/staff'&&method==='GET')return {items:await db.staffList(hash),permissions,presets};
-  if(path==='/api/administration/security'&&method==='GET')return {username:user.username||'',twoFactor:{enabled:false,status:'not_configured'}};
+  if(path==='/api/administration/security'&&method==='GET')return {username:user.username||'',twoFactor:await factors.status(user,req)};
   if(path==='/api/administration/security'&&method==='POST'){
    await auth.limit('owner-security|'+user.id,6,900);const credential=await db.adminCredential(user.username||'');if(!credential||!await auth.passwordMatches(str(body.currentPassword,128,1),credential.password))fail(401,'REAUTH_REQUIRED','أعد إدخال كلمة المرور الحالية.');
    strongPassword(body.password);
-   const result=await db.adminCommand('security',user.id,{version:credential.version,username:cleanUsername(body.username),password:await auth.hashPassword(body.password)},hash);await auth.logout(req,res);return result;
+   const values={username:cleanUsername(body.username),password:await auth.hashPassword(body.password)};if(await factors.sensitiveSecurity(user,req,res,body,credential,values))return{ok:true};
+   const result=await db.adminCommand('security',user.id,{version:credential.version,...values},hash);await auth.logout(req,res);return result;
   }
+  if(path.startsWith('/api/administration/factor/')&&method==='POST')return factors.route(user,req,res,path.split('/').at(-1),body);
   const [,,,,id,action]=path.split('/');
   if(id&&action==='activity'&&method==='GET')return {items:await db.staffActivity(str(id,100,1),hash)};
   const token=randomBytes(32).toString('base64url'),invite={inviteHash:digest(token),expires:Date.now()+86400000};

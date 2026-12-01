@@ -13,6 +13,8 @@ services:
       MAIL_PROVIDER: ${MAIL_PROVIDER:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       MAIL_FROM: ${MAIL_FROM:-}
+      WARAQ_CONTROL_CENTER: ${WARAQ_CONTROL_CENTER:-false}
+      WARAQ_TOTP_KEY: ${WARAQ_TOTP_KEY:-}
     volumes:
       - waraq_data:/app/var
     networks:

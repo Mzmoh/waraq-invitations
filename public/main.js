@@ -1,4 +1,3 @@
-import {renderCinematicHome} from './home-cinematic.js';
 import { templates } from './templates/catalog.js';
 
 const categories = [
@@ -73,7 +72,7 @@ function cards(list,eagerCount=0) {
   </a></article>`).join('');
 }
 
-function home() { return renderCinematicHome(app,{gallery,t,icon,occasionTiles,cards}); }
+async function home() { const{renderCinematicHome}=await import('./home-cinematic.js');return renderCinematicHome(app,{gallery,t,icon,occasionTiles,cards}); }
 function browse() {
   const category = occasions.find(c=>c[0]===id);
   if (id && !category) return missing();
@@ -165,7 +164,7 @@ async function boot() {
   }
   await getCatalog();
   if (!page) {
-    home();
+    await home();
     const extra=document.createElement('div');extra.className='wrap';
     extra.innerHTML=`<section class="studio-section"><h2>${t('تفاصيل تليق بمناسبتك','Everything for your occasion')}</h2><div class="template-grid">${[
       [t('معاينة متحركة','Animated preview'),t('جرّب القالب قبل الاختيار، وعدّل مع معاينة مباشرة.','Try the design before choosing and customize with a live preview.')],

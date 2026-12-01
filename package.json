@@ -29,11 +29,12 @@
     "test:e2e:photos": "node tests/photo-browser.mjs"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.5.17",
     "esbuild": "0.27.0",
-    "playwright": "1.62.1",
-    "@electric-sql/pglite": "0.5.17"
+    "playwright": "1.62.1"
   },
   "dependencies": {
+    "otplib": "13.6.0",
     "pg": "8.16.3"
   }
 }
