@@ -20,7 +20,7 @@ function ownerFields(row) {
   return {...invitation,id:row.id,status:row.status,updatedAt:row.updatedAt,responseCount:row.responseCount,linkActive:row.status==='published' && Boolean(row.linkActive)};
 }
 export function portableAPI(db,auth,mail={},options={}) {
-  const control=controlCenter(db,auth,options),adminAPI=administration(db,auth);
+  const control=controlCenter(db,auth,options),adminAPI=administration(db,auth,options);
   const recover=recoveryHandler(db,auth,mail);
   const shareURL=row=>{try{return canonicalInvitationURL(new URL('/i/'+row.slug,options.publicOrigin).href);}catch{return null;}};
   const ownerInfo=row=>({...ownerFields(row),shareUrl:shareURL(row)});

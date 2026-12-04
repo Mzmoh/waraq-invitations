@@ -1,3 +1,4 @@
+import {localFactors} from './totp-local.mjs';
 import {randomUUID} from 'node:crypto';
 import {transaction} from './store.mjs';
 import {fail} from './validation.mjs';
@@ -8,6 +9,7 @@ export function localAdministration(db){
  function profile(user,hash){
   const i=identity(user.id);
   if(!i)return {...user,principal:user.role==='admin'&&!one("SELECT 1 FROM admin_identities WHERE kind='owner'")?'legacy-owner':'customer',permissions:[]};
+  if(one('SELECT enabled FROM owner_factors WHERE user_id=?',user.id)?.enabled&&!one('SELECT hash FROM factor_sessions WHERE hash=? AND generation=(SELECT generation FROM owner_factors WHERE user_id=?)',hash,user.id))return null;
   if(i.status!=='active'||!one('SELECT hash FROM admin_sessions WHERE hash=? AND user_id=? AND version=?',hash,user.id,i.version))return null;
   return {...user,principal:i.kind,username:i.username,name:i.name,permissions:i.kind==='owner'?permissions:all('SELECT permission FROM staff_permissions WHERE user_id=? ORDER BY permission',user.id).map(p=>p.permission)};
  }
@@ -16,6 +18,7 @@ export function localAdministration(db){
   const stamp=Date.now(),user=actor(hash),i=identity(target);
   const audit=(action,id,details={})=>run('INSERT INTO admin_audit_events VALUES(?,?,?,?,?,?,?)',randomUUID(),user.id,action,id,'',JSON.stringify(details),stamp);
   if(kind==='login'){
+   if(one('SELECT enabled FROM owner_factors WHERE user_id=?',target)?.enabled)fail(401,'MFA_REQUIRED','أكمل العامل الثاني.');
    if(!i||i.status!=='active'||i.version!==b.version)fail(401,'BAD_CREDENTIALS','تعذّر تسجيل الدخول.');
    run('DELETE FROM sessions WHERE hash=?',hash);run('INSERT INTO sessions VALUES(?,?,?)',b.hash,target,b.expires);run('INSERT INTO admin_sessions VALUES(?,?,?)',b.hash,target,i.version);run('UPDATE admin_identities SET last_login=? WHERE user_id=?',stamp,target);return {ok:true};
   }
@@ -35,6 +38,7 @@ export function localAdministration(db){
    run('INSERT INTO staff_invites VALUES(?,?,?)',b.inviteHash,target,b.expires);audit('staff_created',target,{permissions:b.permissions});return {id:target};
   }
   if(kind==='security'){
+   if(one('SELECT enabled FROM owner_factors WHERE user_id=?',target)?.enabled)fail(401,'MFA_REQUIRED','أعد التحقق بالعامل الثاني.');
    if(user.principal!=='owner'||target!==user.id||!i||i.version!==b.version)fail(409,'CONTROL_CONFLICT','أعد التحقق من هويتك.');
    if(one('SELECT 1 FROM admin_identities WHERE username=? AND user_id<>?',b.username,target))fail(409,'IDENTITY_IN_USE','اسم المستخدم مستخدم.');
    run('UPDATE admin_identities SET username=?,version=version+1 WHERE user_id=?',b.username,target);run('UPDATE users SET password=? WHERE id=?',b.password,target);run('DELETE FROM sessions WHERE userId=?',target);run('DELETE FROM account_tokens WHERE userId=?',target);audit('owner_security_changed',target);return {ok:true};
@@ -52,6 +56,7 @@ export function localAdministration(db){
   run('DELETE FROM sessions WHERE userId=?',target);return {ok:true};
  });}
  return {
+  ...localFactors(db,actor),
   administrativeKinds:()=>Object.fromEntries(all('SELECT user_id,kind FROM admin_identities').map(r=>[r.user_id,r.kind])),
   administrativeUser:profile,administrativeActor:actor,
   adminCredential:username=>one('SELECT i.*,u.password,u.email,u.role FROM admin_identities i JOIN users u ON u.id=i.user_id WHERE i.username=?',username),

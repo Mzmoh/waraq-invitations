@@ -1,0 +1,15 @@
+import assert from'node:assert/strict';import{generate}from'otplib';
+export async function factorScenario(call,credentials,inspectEnabled=async()=>{}){
+ const login=await call('/administration/login','POST',credentials);assert.equal(login.status,200,JSON.stringify(login.body));const o=(p,m,b)=>call(p,m,b,login.cookie);
+ const started=await o('/administration/factor/setup','POST',{currentPassword:credentials.password});assert.equal(started.status,200,JSON.stringify(started.body));const secret=new URL(started.body.uri).searchParams.get('secret'),code=await generate({secret});assert.equal((await o('/administration/security')).body.twoFactor.enabled,false);
+ const confirmed=await o('/administration/factor/confirm','POST',{currentPassword:credentials.password,code});assert.equal(confirmed.status,200,JSON.stringify(confirmed.body));assert.equal(confirmed.body.recoveryCodes.length,10);assert.equal((await o('/me')).body.user,null);
+ await inspectEnabled();
+ const pending=await call('/administration/login','POST',credentials);assert.equal(pending.body.mfaRequired,true);assert.equal((await call('/control/admin/overview','GET',undefined,pending.cookie)).status,401);assert.equal((await call('/administration/factor/verify','POST',{code},pending.cookie)).status,401);
+ const codes=confirmed.body.recoveryCodes,race=await Promise.all(Array.from({length:4},()=>call('/administration/factor/verify','POST',{code:codes[0],recovery:true},pending.cookie)));const statuses=race.map(r=>r.status).sort();assert.deepEqual(statuses,[200,401,401,401]);const session=race.find(r=>r.status===200).cookie;
+ assert.equal((await call('/administration/staff','GET',undefined,session)).status,200);assert.equal((await call('/administration/security','POST',{username:credentials.username,currentPassword:credentials.password,password:'Synthetic-MFA-Replacement!Passphrase'},session)).status,401);
+ const rotated=await call('/administration/factor/regenerate','POST',{currentPassword:credentials.password,code:codes[1],recovery:true},session);assert.equal(rotated.status,200,JSON.stringify(rotated.body));assert.equal(rotated.body.recoveryCodes.length,10);assert.equal((await call('/me','GET',undefined,session)).body.user,null);
+ const next=await call('/administration/login','POST',credentials);assert.equal((await call('/administration/factor/verify','POST',{code:codes[2],recovery:true},next.cookie)).status,401,'Old recovery codes are revoked');
+ const completed=await call('/administration/factor/verify','POST',{code:rotated.body.recoveryCodes[0],recovery:true},next.cookie);assert.equal(completed.status,200,JSON.stringify(completed.body));
+ const finalSession=completed.cookie;assert.equal((await call('/administration/factor/recover-device','POST',{currentPassword:credentials.password},finalSession)).status,200);assert.equal((await call('/me','GET',undefined,finalSession)).body.user,null);
+ return{statuses,setupConfirmed:true,replayDenied:true,pendingDenied:true,recoveryRotated:true,sensitivePasswordOnlyDenied:true};
+}

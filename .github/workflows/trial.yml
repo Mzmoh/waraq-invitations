@@ -6,6 +6,23 @@ on:
 permissions:
   contents: read
 jobs:
+  container:
+    name: Node 26 production container
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t waraq-release-check .
+      - run: docker run -d --name waraq-release-check -e PUBLIC_ORIGIN=https://release.example.test waraq-release-check
+      - name: Verify isolated production startup and dependency graph
+        run: |
+          for attempt in $(seq 1 20); do
+            if docker exec waraq-release-check node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - if: always()
+        run: docker rm -f waraq-release-check || true
   trial:
     name: trial (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
@@ -19,7 +36,41 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - run: npm install --ignore-scripts
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
       - run: npm test
       - run: npm run test:trial
+      - run: npm run build
+      - run: npm run build:hosting
+      - run: npm run test:hosting
       - run: npm run build:trial
+  postgres:
+    name: PostgreSQL 18 (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [24, 26]
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: waraq_refinement_20261201
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/trial/control-center.test.mjs
+        env:
+          WARAQ_TEST_POSTGRES: postgres://postgres@127.0.0.1:5432/waraq_refinement_20261201

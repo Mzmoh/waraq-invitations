@@ -4,6 +4,7 @@ import {localAdministration} from './administration-local.mjs';
 
 export function localDatabase(db) {
   return {
+    persistAudio:true,
     ...localControl(db),
     ...localAdministration(db),
     readMany:statements=>statements.map(([sql,...args])=>db.prepare(sql).all(...args)),
