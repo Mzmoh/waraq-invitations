@@ -1,0 +1,30 @@
+{
+  "steps": [
+    "Customer registration, template, image/audio upload, PIN and private rental request through UI",
+    "Password reauthentication, pairing, first OTP confirmation, old-session revocation and real fresh TOTP login through UI",
+    "Restricted mobile staff approval; customer QR; independent guest PIN, private image/audio authorization and RSVP",
+    "Expired lease blocks guest/media without cron; renewal approved; explicit revocation; staff permission removal immediately invalidates session"
+  ],
+  "a11y": [
+    {
+      "label": "owner-setup-desktop",
+      "violations": []
+    },
+    {
+      "label": "pending-factor-mobile",
+      "violations": []
+    },
+    {
+      "label": "staff-approved-mobile",
+      "violations": []
+    },
+    {
+      "label": "owner-enabled-security",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "interactions": [],
+  "secretMasking": "All [data-sensitive] surfaces masked before rendering. No OTP, pairing URI, recovery values or sessions written to evidence.",
+  "physicalPhoneTested": false
+}

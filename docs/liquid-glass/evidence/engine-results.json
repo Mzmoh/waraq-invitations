@@ -1,0 +1,169 @@
+{
+  "results": [
+    {
+      "browser": "Chrome",
+      "version": "158.0.8127.37",
+      "kind": "a",
+      "mode": "backdrop",
+      "difference": {
+        "fraction": 0.03569604086845466,
+        "meanRgbError": 0.8768731375053215
+      },
+      "frameP50": 16.700000000000045,
+      "frameP95": 16.800000000000182,
+      "lateFrames": 0,
+      "samples": 100,
+      "status": "PASS",
+      "forms": {
+        "enabled": "on",
+        "amount": "40"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "version": "158.0.8127.37",
+      "kind": "b",
+      "mode": "known-source-svg",
+      "difference": {
+        "fraction": 0.05335249042145594,
+        "meanRgbError": 1.6956577266922095
+      },
+      "frameP50": 16.700000000000045,
+      "frameP95": 16.800000000000182,
+      "lateFrames": 0,
+      "samples": 100,
+      "status": "PASS",
+      "forms": null
+    },
+    {
+      "browser": "Chrome",
+      "version": "158.0.8127.37",
+      "kind": "css",
+      "mode": "css-blur-only",
+      "difference": {
+        "fraction": 0,
+        "meanRgbError": 0
+      },
+      "frameP50": 16.700000000000045,
+      "frameP95": 16.800000000000182,
+      "lateFrames": 0,
+      "samples": 100,
+      "status": "PASS",
+      "forms": null
+    },
+    {
+      "browser": "Firefox",
+      "version": "153.0",
+      "kind": "a",
+      "mode": "css",
+      "difference": {
+        "fraction": 0,
+        "meanRgbError": 0
+      },
+      "frameP50": 16.660000000000082,
+      "frameP95": 16.68000000000029,
+      "lateFrames": 0,
+      "samples": 100,
+      "status": "PASS",
+      "forms": {
+        "enabled": "on",
+        "amount": "40"
+      }
+    },
+    {
+      "browser": "Firefox",
+      "version": "153.0",
+      "kind": "b",
+      "mode": "known-source-svg",
+      "difference": {
+        "fraction": 0.04888250319284802,
+        "meanRgbError": 1.4989570029799915
+      },
+      "frameP50": 16.660000000000082,
+      "frameP95": 16.68000000000029,
+      "lateFrames": 0,
+      "samples": 100,
+      "status": "PASS",
+      "forms": null
+    },
+    {
+      "browser": "Firefox",
+      "version": "153.0",
+      "kind": "css",
+      "mode": "css-blur-only",
+      "difference": {
+        "fraction": 0,
+        "meanRgbError": 0
+      },
+      "frameP50": 16.660000000000082,
+      "frameP95": 18.68000000000029,
+      "lateFrames": 0,
+      "samples": 100,
+      "status": "PASS",
+      "forms": null
+    },
+    {
+      "browser": "WebKit",
+      "version": "26.5",
+      "kind": "a",
+      "mode": "css",
+      "difference": {
+        "fraction": 0,
+        "meanRgbError": 0
+      },
+      "frameP50": 20,
+      "frameP95": 22,
+      "lateFrames": 0,
+      "samples": 100,
+      "status": "PASS",
+      "forms": {
+        "enabled": "on",
+        "amount": "40"
+      }
+    },
+    {
+      "browser": "WebKit",
+      "version": "26.5",
+      "kind": "b",
+      "mode": "known-source-svg",
+      "difference": {
+        "fraction": 0.03374840357598978,
+        "meanRgbError": 1.379033631332482
+      },
+      "frameP50": 30,
+      "frameP95": 34,
+      "lateFrames": 5,
+      "samples": 100,
+      "status": "PASS",
+      "forms": null
+    },
+    {
+      "browser": "WebKit",
+      "version": "26.5",
+      "kind": "css",
+      "mode": "css-blur-only",
+      "difference": {
+        "fraction": 0,
+        "meanRgbError": 0
+      },
+      "frameP50": 14,
+      "frameP95": 16,
+      "lateFrames": 0,
+      "samples": 100,
+      "status": "PASS",
+      "forms": null
+    }
+  ],
+  "sizes": {
+    "a": {
+      "raw": 118861,
+      "gzip": 35810
+    },
+    "b": {
+      "raw": 88155,
+      "gzip": 22803
+    }
+  },
+  "physicalSafariOrPhone": false,
+  "claim": "Pixel differences verify an optical change; human review of bending and video is still required. A uses Chromium page backdrop; B uses an explicitly aligned known source."
+}

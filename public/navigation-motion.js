@@ -1,4 +1,11 @@
 // Load administration styles early, only on routes that can render its panels.
+// Appearance is a local display preference. Invitation artwork is deliberately
+// outside the platform material scope.
+if(!/^\/i\//.test(location.pathname)){
+ let preference='auto',opaque='false';try{preference=localStorage.getItem('waraq-appearance')||'auto';opaque=localStorage.getItem('waraq-opaque')||'false';}catch{}
+ if(!['auto','light','dark'].includes(preference))preference='auto';
+ document.documentElement.dataset.wqPreference=preference;document.documentElement.dataset.wqTheme=preference==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):preference;document.documentElement.dataset.wqOpaque=opaque;
+}
 // The home scene is critical on the home route; administration never needs its
 // WebGL/motion module graph before showing real account data.
 if(location.pathname==='/')for(const href of ['/home-cinematic.js','/cinematic-motion.js','/cinematic-ui.js','/glass-motion.js']){const module=document.createElement('link');module.rel='modulepreload';module.href=href;document.head.append(module);}

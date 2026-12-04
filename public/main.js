@@ -33,9 +33,10 @@ let templateDefinitions=[];
 function siteChrome() {
   header.innerHTML = `<a class="jump" href="#app">${t('انتقل إلى المحتوى','Skip to content')}</a>
   <div class="wrap header-inner">${brand}
-    <nav aria-label="${t('التنقل الرئيسي','Main navigation')}">
-      <a href="/occasions"${active('occasions')}>${t('القوالب','Templates')}</a>
-      <a href="/dashboard"${active('dashboard')}>${t('دعواتي','My invitations')}</a>
+    <nav class="wq-navigation" aria-label="${t('التنقل الرئيسي','Main navigation')}">
+      <a href="/"${!page?' aria-current="page"':''}>${icon('m3 10 9-7 9 7v10H3ZM9 20v-7h6v7',19)}<span>${t('الرئيسية','Home')}</span></a>
+      <a href="/occasions"${active('occasions')}>${icon('M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',19)}<span>${t('القوالب','Templates')}</span></a>
+      <a href="/dashboard"${active('dashboard')}>${icon('M3 5h18v14H3ZM3 5l9 8 9-8',19)}<span>${t('دعواتي','My invitations')}</span></a>
     </nav>
     <div class="nav-actions"><button class="lang-button" type="button" lang="${t('en','ar')}" aria-label="${t('EN — Switch to English','عربي — التبديل إلى العربية')}">${t('EN','عربي')}</button>
     <a class="studio-button header-cta" href="/occasions">${t('أنشئ دعوتك','Create invitation')}</a></div>
@@ -193,7 +194,7 @@ const booted=boot().catch(error=>{
   console.error(error);
   app.innerHTML = `<div class="wrap studio-content" role="alert"><h1>${t('تعذّر تحميل الصفحة','Could not load page')}</h1><button class="studio-button" type="button">${t('أعد المحاولة','Try again')}</button></div>`;
   app.querySelector('button').onclick=()=>location.reload();
-}).finally(()=>{app.setAttribute('aria-busy','false');document.dispatchEvent(new Event('waraq:page-ready'));});
+}).finally(()=>{app.setAttribute('aria-busy','false');document.dispatchEvent(new Event('waraq:page-ready'));if(document.documentElement.dataset.wqTheme)import('./liquid-glass.js').then(m=>m.enhanceLiquidGlass()).catch(()=>{});});
 // A template must be ready for the incoming shared-element snapshot. Other
 // routes keep their existing immediate loading shell and asynchronous boot.
 if(page==='templates')await booted;

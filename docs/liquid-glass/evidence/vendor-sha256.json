@@ -1,0 +1,14 @@
+[
+  {
+    "path": "public/vendor/glassy-liquid/glassy-liquid-0.1.0.min.js",
+    "sha256": "547ddd34fd30556f74ceb29a916bb20fb0a11efbe7126beb36d10b32aa381192"
+  },
+  {
+    "path": "dev/liquid-glass/vendor/gentpan/components.js",
+    "sha256": "954254094bc8451b45d465e8f8d4713328af428ff0c2ab73d03d270d410d96d8"
+  },
+  {
+    "path": "dev/liquid-glass/vendor/gentpan/liquid-glass.js",
+    "sha256": "9176c0ccd5b6fc1d7f662d7706c5ce5ef80fb9b360638c01edff8989463e54b1"
+  }
+]
