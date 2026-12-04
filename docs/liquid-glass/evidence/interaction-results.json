@@ -1,0 +1,10 @@
+{
+  "steps": [
+    "Normal-motion native navigation lens and geometric joining bridge recorded",
+    "Real navigation and Back restore route and selected location",
+    "Actual native slider drag, disabled state, programmatic value, pointer cancellation and Space toggle",
+    "Native appearance popover, Escape focus, dark and opaque materials",
+    "Mobile keyboard navigation and reduced segmented motion"
+  ],
+  "errors": []
+}

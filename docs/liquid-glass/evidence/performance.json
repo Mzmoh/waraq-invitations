@@ -1,0 +1,765 @@
+{
+  "conditions": {
+    "chrome": "158.0.8127.37",
+    "node": "v26.13.0",
+    "cpu": 4,
+    "network": "150ms, 1.6Mbps down / .75Mbps up",
+    "cache": "disabled",
+    "samples": 3,
+    "mode": "normal motion; OS light (baseline has no light design)"
+  },
+  "rows": [
+    {
+      "width": 1440,
+      "route": "/",
+      "beforeLcp": 1148,
+      "afterLcp": 1116,
+      "rangeBefore": "1128–1516",
+      "rangeAfter": "1100–1496",
+      "beforeCls": 0.007093905756642402,
+      "afterCls": 0.007980767675527432,
+      "beforeP95": 16.80000000000109,
+      "afterP95": 16.80000000000109,
+      "beforeLate": 0,
+      "afterLate": 0
+    },
+    {
+      "width": 1440,
+      "route": "/create/royal-navy-wax-seal",
+      "beforeLcp": 3792,
+      "afterLcp": 3824,
+      "rangeBefore": "3792–3828",
+      "rangeAfter": "3784–3844",
+      "beforeCls": 0.0022696729435713126,
+      "afterCls": 0.0022604060380624603,
+      "beforeP95": 16.80000000000109,
+      "afterP95": 16.80000000000109,
+      "beforeLate": 0,
+      "afterLate": 0
+    },
+    {
+      "width": 1440,
+      "route": "/admin?view=requests",
+      "beforeLcp": 1240,
+      "afterLcp": 1292,
+      "rangeBefore": "1236–1248",
+      "rangeAfter": "1288–1304",
+      "beforeCls": 0.015335835758875994,
+      "afterCls": 0.016864207913582785,
+      "beforeP95": 16.80000000000109,
+      "afterP95": 16.80000000000109,
+      "beforeLate": 0,
+      "afterLate": 0
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "beforeLcp": 1100,
+      "afterLcp": 1096,
+      "rangeBefore": "1100–1108",
+      "rangeAfter": "1084–1104",
+      "beforeCls": 0.030261177418495634,
+      "afterCls": 0.03036594009695291,
+      "beforeP95": 16.80000000000109,
+      "afterP95": 16.80000000000109,
+      "beforeLate": 0,
+      "afterLate": 0
+    },
+    {
+      "width": 390,
+      "route": "/create/royal-navy-wax-seal",
+      "beforeLcp": 3732,
+      "afterLcp": 3744,
+      "rangeBefore": "3728–3732",
+      "rangeAfter": "3744–3748",
+      "beforeCls": 0.00025181786703601107,
+      "afterCls": 0.0010569996981319696,
+      "beforeP95": 16.80000000000109,
+      "afterP95": 16.80000000000109,
+      "beforeLate": 0,
+      "afterLate": 0
+    },
+    {
+      "width": 390,
+      "route": "/admin?view=requests",
+      "beforeLcp": 1376,
+      "afterLcp": 1424,
+      "rangeBefore": "1372–1384",
+      "rangeAfter": "1408–1428",
+      "beforeCls": 0.01181757085020243,
+      "afterCls": 0.012126500106541658,
+      "beforeP95": 16.80000000000109,
+      "afterP95": 16.80000000000109,
+      "beforeLate": 0,
+      "afterLate": 0
+    }
+  ],
+  "before": [
+    {
+      "width": 1440,
+      "route": "/",
+      "sample": 0,
+      "lcp": 1516,
+      "cls": 0.0072274523362623865,
+      "longTasks": [
+        120,
+        371,
+        539
+      ],
+      "renderer": "webgl",
+      "bytes": 603853,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.899999999999636,
+        "lateFrames": 2,
+        "samples": 103
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "sample": 1,
+      "lcp": 1128,
+      "cls": 0.007093905756642402,
+      "longTasks": [
+        106,
+        58,
+        213
+      ],
+      "renderer": "webgl",
+      "bytes": 603853,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "sample": 2,
+      "lcp": 1148,
+      "cls": 0.007093905756642402,
+      "longTasks": [
+        116,
+        223
+      ],
+      "renderer": "webgl",
+      "bytes": 603853,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/create/royal-navy-wax-seal",
+      "sample": 0,
+      "lcp": 3828,
+      "cls": 0.0022696729435713126,
+      "longTasks": [
+        101,
+        140
+      ],
+      "bytes": 464870,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.899999999999636,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/create/royal-navy-wax-seal",
+      "sample": 1,
+      "lcp": 3792,
+      "cls": 0.0006891265254426576,
+      "longTasks": [
+        102,
+        141
+      ],
+      "bytes": 464870,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/create/royal-navy-wax-seal",
+      "sample": 2,
+      "lcp": 3792,
+      "cls": 0.0022696729435713126,
+      "longTasks": [
+        123,
+        131
+      ],
+      "bytes": 464870,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/admin?view=requests",
+      "sample": 0,
+      "lcp": 1248,
+      "cls": 0.015335835758875994,
+      "longTasks": [
+        108
+      ],
+      "bytes": 627686,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/admin?view=requests",
+      "sample": 1,
+      "lcp": 1240,
+      "cls": 0.015335835758875994,
+      "longTasks": [
+        104
+      ],
+      "bytes": 627686,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/admin?view=requests",
+      "sample": 2,
+      "lcp": 1236,
+      "cls": 0.015335835758875994,
+      "longTasks": [
+        102
+      ],
+      "bytes": 627686,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "sample": 0,
+      "lcp": 1108,
+      "cls": 0.030261177418495634,
+      "longTasks": [
+        90,
+        207
+      ],
+      "renderer": "webgl",
+      "bytes": 603853,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "sample": 1,
+      "lcp": 1100,
+      "cls": 0.030261177418495634,
+      "longTasks": [
+        94,
+        216
+      ],
+      "renderer": "webgl",
+      "bytes": 603853,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "sample": 2,
+      "lcp": 1100,
+      "cls": 0.03025190110270616,
+      "longTasks": [
+        98,
+        210
+      ],
+      "renderer": "webgl",
+      "bytes": 603853,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/create/royal-navy-wax-seal",
+      "sample": 0,
+      "lcp": 3728,
+      "cls": 0.00025181786703601107,
+      "longTasks": [
+        90,
+        94
+      ],
+      "bytes": 464870,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/create/royal-navy-wax-seal",
+      "sample": 1,
+      "lcp": 3732,
+      "cls": 0.00025181786703601107,
+      "longTasks": [
+        93,
+        95
+      ],
+      "bytes": 464870,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/create/royal-navy-wax-seal",
+      "sample": 2,
+      "lcp": 3732,
+      "cls": 0.00025181786703601107,
+      "longTasks": [
+        90,
+        98
+      ],
+      "bytes": 464870,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/admin?view=requests",
+      "sample": 0,
+      "lcp": 1372,
+      "cls": 0.01181757085020243,
+      "longTasks": [
+        96
+      ],
+      "bytes": 627686,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/admin?view=requests",
+      "sample": 1,
+      "lcp": 1384,
+      "cls": 0.01181757085020243,
+      "longTasks": [
+        91
+      ],
+      "bytes": 627686,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.899999999999636,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/admin?view=requests",
+      "sample": 2,
+      "lcp": 1376,
+      "cls": 0.01181757085020243,
+      "longTasks": [
+        92
+      ],
+      "bytes": 627686,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    }
+  ],
+  "after": [
+    {
+      "width": 1440,
+      "route": "/",
+      "sample": 0,
+      "lcp": 1496,
+      "cls": 0.007980767675527432,
+      "longTasks": [
+        119,
+        415,
+        60,
+        524
+      ],
+      "renderer": "webgl",
+      "bytes": 649131,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 2,
+        "samples": 102
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "sample": 1,
+      "lcp": 1100,
+      "cls": 0.007980767675527432,
+      "longTasks": [
+        112,
+        221
+      ],
+      "renderer": "webgl",
+      "bytes": 649131,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "sample": 2,
+      "lcp": 1116,
+      "cls": 0.007980767675527432,
+      "longTasks": [
+        117,
+        210
+      ],
+      "renderer": "webgl",
+      "bytes": 649131,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/create/royal-navy-wax-seal",
+      "sample": 0,
+      "lcp": 3824,
+      "cls": 0.0022603380784498865,
+      "longTasks": [
+        125,
+        112,
+        54
+      ],
+      "bytes": 509721,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/create/royal-navy-wax-seal",
+      "sample": 1,
+      "lcp": 3784,
+      "cls": 0.0022604060380624603,
+      "longTasks": [
+        109,
+        104,
+        55
+      ],
+      "bytes": 509721,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/create/royal-navy-wax-seal",
+      "sample": 2,
+      "lcp": 3844,
+      "cls": 0.002260661156290611,
+      "longTasks": [
+        116,
+        110,
+        58
+      ],
+      "bytes": 509721,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/admin?view=requests",
+      "sample": 0,
+      "lcp": 1292,
+      "cls": 0.016864207913582785,
+      "longTasks": [
+        120,
+        53
+      ],
+      "bytes": 672729,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.899999999999636,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/admin?view=requests",
+      "sample": 1,
+      "lcp": 1288,
+      "cls": 0.016864207913582785,
+      "longTasks": [
+        117,
+        52
+      ],
+      "bytes": 672729,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 1440,
+      "route": "/admin?view=requests",
+      "sample": 2,
+      "lcp": 1304,
+      "cls": 0.016864207913582785,
+      "longTasks": [
+        116,
+        51
+      ],
+      "bytes": 672729,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "sample": 0,
+      "lcp": 1104,
+      "cls": 0.03036594009695291,
+      "longTasks": [
+        91,
+        215
+      ],
+      "renderer": "webgl",
+      "bytes": 649131,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "sample": 1,
+      "lcp": 1096,
+      "cls": 0.03036594009695291,
+      "longTasks": [
+        86,
+        212
+      ],
+      "renderer": "webgl",
+      "bytes": 649131,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "sample": 2,
+      "lcp": 1084,
+      "cls": 0.03036594009695291,
+      "longTasks": [
+        83,
+        211
+      ],
+      "renderer": "webgl",
+      "bytes": 649131,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/create/royal-navy-wax-seal",
+      "sample": 0,
+      "lcp": 3744,
+      "cls": 0.0010569996981319696,
+      "longTasks": [
+        87,
+        84,
+        55
+      ],
+      "bytes": 509721,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/create/royal-navy-wax-seal",
+      "sample": 1,
+      "lcp": 3744,
+      "cls": 0.0010569302684849777,
+      "longTasks": [
+        82,
+        86,
+        53
+      ],
+      "bytes": 509721,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.899999999999636,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/create/royal-navy-wax-seal",
+      "sample": 2,
+      "lcp": 3748,
+      "cls": 0.0010574675935790896,
+      "longTasks": [
+        95,
+        88,
+        51
+      ],
+      "bytes": 509721,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/admin?view=requests",
+      "sample": 0,
+      "lcp": 1408,
+      "cls": 0.012126500106541658,
+      "longTasks": [
+        84,
+        58
+      ],
+      "bytes": 672729,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/admin?view=requests",
+      "sample": 1,
+      "lcp": 1428,
+      "cls": 0.012126500106541658,
+      "longTasks": [
+        95,
+        58
+      ],
+      "bytes": 672729,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.80000000000109,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    },
+    {
+      "width": 390,
+      "route": "/admin?view=requests",
+      "sample": 2,
+      "lcp": 1424,
+      "cls": 0.012126500106541658,
+      "longTasks": [
+        85,
+        55
+      ],
+      "bytes": 672729,
+      "motion": {
+        "p50": 16.700000000000728,
+        "p95": 16.899999999999636,
+        "lateFrames": 0,
+        "samples": 120
+      }
+    }
+  ]
+}

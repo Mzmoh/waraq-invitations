@@ -1,0 +1,1110 @@
+{
+  "results": [
+    {
+      "route": "/admin?view=overview",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=accounts",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=invitations",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=requests",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=templates",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=notifications",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=settings",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=audit",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=leases",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=staff",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=security",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=overview",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=invitations",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=requests",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=notifications",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard/invitations/075431fd-bebf-4cd5-a5d8-b0fb8fc4d7ea",
+      "width": 1440,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=overview",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=accounts",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=invitations",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=requests",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=templates",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=notifications",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=settings",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=audit",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=leases",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=staff",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=security",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=overview",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=invitations",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=requests",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=notifications",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard/invitations/075431fd-bebf-4cd5-a5d8-b0fb8fc4d7ea",
+      "width": 1440,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=overview",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=accounts",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=invitations",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=requests",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=templates",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=notifications",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=settings",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=audit",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=leases",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=staff",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=security",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=overview",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=invitations",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=requests",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=notifications",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard/invitations/075431fd-bebf-4cd5-a5d8-b0fb8fc4d7ea",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=overview",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=accounts",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=invitations",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=requests",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=templates",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=notifications",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=settings",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=audit",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=leases",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=staff",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/admin?view=security",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=overview",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=invitations",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=requests",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard?view=notifications",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "route": "/dashboard/invitations/075431fd-bebf-4cd5-a5d8-b0fb8fc4d7ea",
+      "width": 390,
+      "theme": "dark",
+      "status": "PASS"
+    },
+    {
+      "template": "minimal-signature",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "luxury-monogram",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "midnight-glass",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "art-deco",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "vintage-postcard",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "paper-cut",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "botanical-scroll",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "modern-neon",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "cinema-frames",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "premium-ticket",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "golden-crescent",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "lantern-nights",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "starry-sky",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "mashrabiya-gate",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "emerald-velvet",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "moon-phases",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "blue-arabesque",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "iftar-gathering",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "pearl-ramadan",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "calligraphy-reveal",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "golden-eid",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "eidiyah-envelope",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "festive-arch",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "blush-crescent",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "eid-confetti",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "pearl-lantern",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "pastel-balloons",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "garden-blossoms",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "family-greeting",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "midnight-eid",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "kaaba-elegance",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "arafat-dawn",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "kiswah-inspired",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "white-and-gold",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "hajj-mabroor-calligraphy",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "makkah-silhouette",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "zamzam-pearl",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "golden-geometry",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "pilgrim-journey",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "sacred-minimal",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "golden-takbeer",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "desert-morning",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "emerald-eid",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "baghdad-tradition",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "family-celebration",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "henna-geometry",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "moonlit-gathering",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "ivory-lanterns",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "joyful-eid",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "royal-arabesque",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "royal-navy-wax-seal",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "blush-floral-envelope",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "sepia-ballroom",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "ivory-lace",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "botanical-wedding",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "midnight-and-gold",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "modern-editorial",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "pearl-and-ribbon",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "cinematic-monogram",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "destination-wedding",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "clouds-and-stars",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "baby-blue-lullaby",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "rose-petals",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "tiny-footsteps",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "little-safari",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "moon-and-cradle",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "watercolor-animals",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "pastel-rainbow",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "elegant-birth-announcement",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "baby-photo-album",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "graduation-cap-toss",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "golden-diploma",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "midnight-academy",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "confetti-walk",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "classic-university",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "photo-timeline",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "luxury-black-and-gold",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "neon-future",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "editorial-graduation",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "template": "starry-achievement",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "route": "/occasions",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/occasions/general",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/occasions/ramadan",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/occasions/fitr",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/occasions/hajj",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/occasions/adha",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/occasions/wedding",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/occasions/baby",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/occasions/graduation",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/auth",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/auth?mode=register",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "route": "/not-a-real-page",
+      "width": 390,
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "browser": "Firefox",
+      "route": "/",
+      "status": "PASS",
+      "inspect": {
+        "controls": 0,
+        "navigations": 1,
+        "engines": [
+          "css"
+        ],
+        "theme": "light"
+      }
+    },
+    {
+      "browser": "Firefox",
+      "route": "/occasions",
+      "status": "PASS",
+      "inspect": {
+        "controls": 0,
+        "navigations": 1,
+        "engines": [
+          "css"
+        ],
+        "theme": "light"
+      }
+    },
+    {
+      "browser": "Firefox",
+      "route": "/create/royal-navy-wax-seal",
+      "status": "PASS",
+      "inspect": {
+        "controls": 0,
+        "navigations": 1,
+        "engines": [
+          "css"
+        ],
+        "theme": "light"
+      }
+    },
+    {
+      "browser": "Firefox",
+      "route": "/auth",
+      "status": "PASS",
+      "inspect": {
+        "controls": 0,
+        "navigations": 1,
+        "engines": [
+          "css"
+        ],
+        "theme": "light"
+      }
+    },
+    {
+      "browser": "Firefox",
+      "route": "/admin/login",
+      "status": "PASS",
+      "inspect": {
+        "controls": 0,
+        "navigations": 1,
+        "engines": [],
+        "theme": "light"
+      }
+    },
+    {
+      "browser": "WebKit",
+      "route": "/",
+      "status": "PASS",
+      "inspect": {
+        "controls": 0,
+        "navigations": 1,
+        "engines": [],
+        "theme": "light"
+      }
+    },
+    {
+      "browser": "WebKit",
+      "route": "/occasions",
+      "status": "PASS",
+      "inspect": {
+        "controls": 0,
+        "navigations": 1,
+        "engines": [
+          "css"
+        ],
+        "theme": "light"
+      }
+    },
+    {
+      "browser": "WebKit",
+      "route": "/create/royal-navy-wax-seal",
+      "status": "PASS",
+      "inspect": {
+        "controls": 0,
+        "navigations": 1,
+        "engines": [],
+        "theme": "light"
+      }
+    },
+    {
+      "browser": "WebKit",
+      "route": "/auth",
+      "status": "PASS",
+      "inspect": {
+        "controls": 0,
+        "navigations": 1,
+        "engines": [],
+        "theme": "light"
+      }
+    },
+    {
+      "browser": "WebKit",
+      "route": "/admin/login",
+      "status": "PASS",
+      "inspect": {
+        "controls": 0,
+        "navigations": 1,
+        "engines": [],
+        "theme": "light"
+      }
+    }
+  ],
+  "audits": [
+    {
+      "route": "/admin?view=templates",
+      "width": 1440,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=settings",
+      "width": 1440,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=staff",
+      "width": 1440,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=security",
+      "width": 1440,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/dashboard/invitations/075431fd-bebf-4cd5-a5d8-b0fb8fc4d7ea",
+      "width": 1440,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=templates",
+      "width": 1440,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=settings",
+      "width": 1440,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=staff",
+      "width": 1440,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=security",
+      "width": 1440,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/dashboard/invitations/075431fd-bebf-4cd5-a5d8-b0fb8fc4d7ea",
+      "width": 1440,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=templates",
+      "width": 390,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=settings",
+      "width": 390,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=staff",
+      "width": 390,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=security",
+      "width": 390,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/dashboard/invitations/075431fd-bebf-4cd5-a5d8-b0fb8fc4d7ea",
+      "width": 390,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=templates",
+      "width": 390,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=settings",
+      "width": 390,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=staff",
+      "width": 390,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/admin?view=security",
+      "width": 390,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/dashboard/invitations/075431fd-bebf-4cd5-a5d8-b0fb8fc4d7ea",
+      "width": 390,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/occasions",
+      "width": 390,
+      "theme": "light",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "physicalDevices": false
+}

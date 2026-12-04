@@ -1,0 +1,15 @@
+{
+  "label": "liquid-v2-context",
+  "chrome": "158.0.8127.37",
+  "cpu": 4,
+  "network": "150ms,1.6/.75Mbps",
+  "results": [],
+  "contextLoss": {
+    "actualExtension": true,
+    "fallback": "light",
+    "titleEditable": true,
+    "replayUsable": true,
+    "catalogUsable": true,
+    "errors": []
+  }
+}

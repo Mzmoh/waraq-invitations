@@ -1,0 +1,138 @@
+{
+  "generated": "2026-12-04T17:15:51.655Z",
+  "fixture": "isolated synthetic data; no production access",
+  "files": [
+    {
+      "source": "test-results/liquid-glass/before/home-1440-light-ar.png",
+      "file": "before-home.png",
+      "bytes": 1376702,
+      "sha256": "f76b558ce362ff7aace9465ae08ea7edd78fbeb40abcdedb7e8e7d498bb3b1e6"
+    },
+    {
+      "source": "test-results/liquid-glass/after/home-1440-light-ar.png",
+      "file": "after-home.png",
+      "bytes": 1067765,
+      "sha256": "028e251f468fb492d11f86b4d991ac0bdb51cf8541f5e530b6359bb374e027d3"
+    },
+    {
+      "source": "test-results/liquid-glass/before/editor-1440-light-ar.png",
+      "file": "before-editor.png",
+      "bytes": 249811,
+      "sha256": "3724cc88d75d281f8cc476f32bcdd5e383e25e93bfaf11ff5842526db1db2a17"
+    },
+    {
+      "source": "test-results/liquid-glass/after/editor-1440-light-ar.png",
+      "file": "after-editor.png",
+      "bytes": 221930,
+      "sha256": "3539b509a1757dd78459c1f129f46d84c29929eac812f9418e1eeeee7bc5d3bd"
+    },
+    {
+      "source": "test-results/liquid-glass/before/requests-390-light-ar.png",
+      "file": "before-requests.png",
+      "bytes": 90621,
+      "sha256": "23da5a5f2a3527c0113d9ea37008dee8890a8f74377ed75f73bc34d2595266c7"
+    },
+    {
+      "source": "test-results/liquid-glass/after/requests-390-light-ar.png",
+      "file": "after-requests.png",
+      "bytes": 120955,
+      "sha256": "0435e20663a23506b5c55108b81603603005d899559a94f67ca2ef5f1961af27"
+    },
+    {
+      "source": "test-results/liquid-glass/after/editor-390-dark-ar.png",
+      "file": "dark-editor-mobile.png",
+      "bytes": 67413,
+      "sha256": "9b0694fcf20005d17cfe43b94cb87fea207cc438f8fa02e86bd4c3552b9a8c23"
+    },
+    {
+      "source": "test-results/liquid-glass/interaction/pressed-native-slider.png",
+      "file": "pressed-native-slider.png",
+      "bytes": 191094,
+      "sha256": "f91c32344814ad39f0f51bb1be1223a94f572ca47bfea2bf9c881c553c51410a"
+    },
+    {
+      "source": "test-results/liquid-glass/rollout/-admin-view-settings-390-light.png",
+      "file": "settings-mobile.png",
+      "bytes": 97048,
+      "sha256": "cb6ee3e189b53b2ef48b185c53183dfcf59697ba9632e88a3c4e5b89c9ad855d"
+    },
+    {
+      "source": "test-results/liquid-glass/interaction/frame-2.2.png",
+      "file": "webgl-readable-frame.png",
+      "bytes": 473367,
+      "sha256": "81fc95724de8b725237a030c44854ac9728fdcbf7feaa2ee836df8596583842b"
+    },
+    {
+      "source": "test-results/liquid-glass/interaction/native-motion.webm",
+      "file": "native-motion.webm",
+      "bytes": 1201078,
+      "sha256": "e2c03b4b9b3e7388fe2273dcc61ffe104cb55ebcc6aca35215e5bebf9c8e81f8"
+    },
+    {
+      "source": "test-results/cinematic-kit/mobile.webm",
+      "file": "mobile.webm",
+      "bytes": 175287,
+      "sha256": "32ea9a1c8d219f6e5306a35715ea04ed188b33e8f52f7801a76d2c00fc7b6716"
+    },
+    {
+      "source": "test-results/cinematic-kit/desktop.webm",
+      "file": "desktop.webm",
+      "bytes": 1751761,
+      "sha256": "91805073cafa75e01b9052b8bbe0f615a3f3a919b601673e990e05deef454859"
+    },
+    {
+      "source": "test-results/liquid-glass/engines/engine-comparison.webm",
+      "file": "engine-comparison.webm",
+      "bytes": 873741,
+      "sha256": "ca45b9625e8699060f14983a83a9aa7e773e6d5e2d2d1b177f0f4582b07fbcfb"
+    },
+    {
+      "source": "test-results/liquid-glass/engines/Chrome-comparison.png",
+      "file": "engine-comparison.png",
+      "bytes": 386091,
+      "sha256": "a4437a66343b8e5f724ec1fb269cda7166abfaaa9882a9f1965b3644059ec8ad"
+    },
+    {
+      "source": "test-results/unslop/liquid-v2-context/context-loss.webm",
+      "file": "context-loss.webm",
+      "bytes": 88264,
+      "sha256": "469b3b459d132e3f59fb7aceab67d815b1e56e529d740a274457b52516db6cf4"
+    },
+    {
+      "source": "test-results/unslop/liquid-v2-context/context-loss.json",
+      "file": "context-loss.json",
+      "bytes": 301,
+      "sha256": "90edbb0f165fbcc49029d678b883327a0f5ed6e07274432192a9ac7ed954d5e5"
+    },
+    {
+      "source": "test-results/liquid-glass/after/results.json",
+      "file": "browser-results.json",
+      "bytes": 8527,
+      "sha256": "8b747171fb0cdec41cd4b5e7ea1afea2ed021571ee5e2538ac15f0015c797d34"
+    },
+    {
+      "source": "test-results/liquid-glass/rollout/results.json",
+      "file": "rollout-results.json",
+      "bytes": 21867,
+      "sha256": "8ec7b54448c2d33a36c77c7a11d6751717ab3b96b2ffd1f6ad826275bcf451ea"
+    },
+    {
+      "source": "test-results/liquid-glass/engines/results.json",
+      "file": "engine-results.json",
+      "bytes": 3836,
+      "sha256": "305907bf68904a7ecaef8f5d8809e927ecdf2be8ad389ddac4ae2beaf9024dba"
+    },
+    {
+      "source": "test-results/liquid-glass/interaction/results.json",
+      "file": "interaction-results.json",
+      "bytes": 430,
+      "sha256": "a9a95990446be0b468ad136e965003e535fa5727493bf7c63086bcd05b9900c7"
+    },
+    {
+      "source": "test-results/production-readiness/browser/results.json",
+      "file": "business-results.json",
+      "bytes": 1054,
+      "sha256": "7328a3157039e2e1935eea74e6a5527e8e1e24a215206b49a65458dbae0c282f"
+    }
+  ]
+}
